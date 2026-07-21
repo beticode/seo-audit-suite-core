@@ -1,0 +1,194 @@
+{
+  "stage": "stage31-table-filtering-column-views",
+  "generated_at": "2026-07-21T18:50:39",
+  "summary": {
+    "score": 68,
+    "ok": false,
+    "message": "Bazı table view markerları eksik."
+  },
+  "metrics": {
+    "render_table_calls": 83,
+    "table_toolbar_css": true,
+    "saved_views_css": true,
+    "table_views_page": false,
+    "status_endpoint_frontend": true,
+    "manifest_endpoint_frontend": true,
+    "local_storage_keys": [
+      "seoAuditTableHiddenColumns",
+      "seoAuditTablePresets",
+      "seoAuditTableSearch",
+      "seoAuditTableViews"
+    ],
+    "input_delegation": false,
+    "change_delegation": true
+  },
+  "features": [
+    {
+      "id": "quick_search",
+      "title": "Tablo içi hızlı arama",
+      "scope": "Tüm renderTable() çıktıları"
+    },
+    {
+      "id": "column_visibility",
+      "title": "Kolon gizle/göster",
+      "scope": "Tablo anahtarı bazlı"
+    },
+    {
+      "id": "saved_views",
+      "title": "Local saved views",
+      "scope": "Tarayıcı localStorage"
+    },
+    {
+      "id": "virtualization_aware",
+      "title": "Virtual table uyumlu",
+      "scope": "Stage 30 windowing ile birlikte"
+    },
+    {
+      "id": "reset_controls",
+      "title": "Arama/kolon/görünüm sıfırlama",
+      "scope": "Tablo toolbar"
+    }
+  ],
+  "checks": [
+    {
+      "code": "table_view_state",
+      "title": "tableViews",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "table_search_state",
+      "title": "tableSearch",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "table_hidden_columns",
+      "title": "tableHiddenColumns",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "table_saved_views",
+      "title": "tableSavedViews",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "render_table_toolbar",
+      "title": "renderTableToolbar",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "apply_table_view_state",
+      "title": "applyTableViewState",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "save_table_view",
+      "title": "saveTableView",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "column_toggle_action",
+      "title": "tv-col-toggle",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "search_action",
+      "title": "tv-search",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "saved_view_action",
+      "title": "tv-save-view",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "table_toolbar_css",
+      "title": "Tablo toolbar CSS sınıfları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "saved_views_css",
+      "title": "Kolon/görünüm menüsü CSS sınıfları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "table_views_page",
+      "title": "Table Views ana ekranı",
+      "status": "fail",
+      "severity": "error",
+      "detail": "Eksik."
+    },
+    {
+      "code": "input_delegation",
+      "title": "Arama input event delegation",
+      "status": "fail",
+      "severity": "error",
+      "detail": "Eksik."
+    },
+    {
+      "code": "change_delegation",
+      "title": "Kolon checkbox change delegation",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    }
+  ],
+  "assets": [
+    {
+      "path": "static/assets/app.bundle.js",
+      "exists": true,
+      "size_bytes": 345933,
+      "gzip_bytes": 88740,
+      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+    },
+    {
+      "path": "static/assets/app.bundle.css",
+      "exists": true,
+      "size_bytes": 54872,
+      "gzip_bytes": 11628,
+      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+    },
+    {
+      "path": "templates/index.html",
+      "exists": true,
+      "size_bytes": 12803,
+      "gzip_bytes": 3231,
+      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+    },
+    {
+      "path": "static/assets/table-views-manifest.json",
+      "exists": true,
+      "size_bytes": 4861,
+      "gzip_bytes": 1252,
+      "sha256": "90795de9c513d18798f74513d04447f31365ab8842034afac1fbcdb3fc364bf5"
+    }
+  ],
+  "storage_keys": [
+    "seoAuditTableViews",
+    "seoAuditTableSearch",
+    "seoAuditTableHiddenColumns"
+  ]
+}

@@ -1,0 +1,45 @@
+.env
+__pycache__/
+*.pyc
+data/google_oauth_token.json
+data/google_oauth_state.json
+# Stage 12 local project/profile data
+data/projects/
+# Stage 14 manual batch runtime data
+data/batches/
+
+# Stage 15 report pack runtime data
+data/report_packs/
+
+# Stage 16 generated client delivery bundles
+data/report_bundles/
+data/white_label_bundles/
+# Stage 18 generated server-side PDFs
+data/pdf_exports/
+# Stage 19 QA regression runtime data
+data/qa_runs/
+# Stage 20 generated desktop/portable packages
+data/desktop_packages/
+data/exe_builds/
+build/
+dist/
+*.spec
+
+# Stage 22 generated desktop shell packages
+data/shell_packages/
+
+data/backups/
+data/local_settings/
+# Stage 24 recovery diagnostics runtime
+data/crash_reports/
+data/support_bundles/
+data/diagnostics/
+data/safe_mode/
+
+data/security_events/
+
+# Stage 52 job state SQLite store
+data/jobs.db
+data/jobs.db-wal
+data/jobs.db-shm
+data/coverage/

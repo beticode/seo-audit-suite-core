@@ -1,0 +1,594 @@
+[
+  {
+    "method": "GET",
+    "route": "/",
+    "path": "/",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/backups",
+    "path": "/api/backups",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/backups/<path:filename>",
+    "path": "/api/backups/missing-file.zip",
+    "status": 404,
+    "ok": true,
+    "detail": "Yedek dosyası bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/backups/<path:filename>/inspect",
+    "path": "/api/backups/missing-file.zip/inspect",
+    "status": 404,
+    "ok": true,
+    "detail": "Yedek dosyası bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/backups/plan",
+    "path": "/api/backups/plan",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/batches",
+    "path": "/api/batches",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/batches/<batch_id>",
+    "path": "/api/batches/missing-batch",
+    "status": 404,
+    "ok": true,
+    "detail": "Batch bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/batches/<batch_id>/export",
+    "path": "/api/batches/missing-batch/export",
+    "status": 404,
+    "ok": true,
+    "detail": "Batch bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/compare/<job_id>",
+    "path": "/api/compare/missing-job",
+    "status": 404,
+    "ok": true,
+    "detail": "Sonuç bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/control-registry",
+    "path": "/api/control-registry",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/desktop/packages",
+    "path": "/api/desktop/packages",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/desktop/packages/<path:filename>",
+    "path": "/api/desktop/packages/missing-file.zip",
+    "status": 404,
+    "ok": true,
+    "detail": "Desktop package bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/desktop/status",
+    "path": "/api/desktop/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/exe/builds",
+    "path": "/api/exe/builds",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/exe/builds/<path:filename>",
+    "path": "/api/exe/builds/missing-file.zip",
+    "status": 404,
+    "ok": true,
+    "detail": "EXE build paketi bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/exe/status",
+    "path": "/api/exe/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/explorer/<job_id>",
+    "path": "/api/explorer/missing-job",
+    "status": 404,
+    "ok": true,
+    "detail": "Sonuç bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/export/<job_id>",
+    "path": "/api/export/missing-job",
+    "status": 404,
+    "ok": true,
+    "detail": "Sonuç bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/frontend-assets/manifest",
+    "path": "/api/frontend-assets/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/frontend-assets/status",
+    "path": "/api/frontend-assets/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/health",
+    "path": "/api/health",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/help/controls",
+    "path": "/api/help/controls",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/history-files/<job_id>",
+    "path": "/api/history-files/missing-job",
+    "status": 404,
+    "ok": true,
+    "detail": "Sonuç bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/jobs",
+    "path": "/api/jobs",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/lazy-modules/manifest",
+    "path": "/api/lazy-modules/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/lazy-modules/status",
+    "path": "/api/lazy-modules/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/local-settings",
+    "path": "/api/local-settings",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/offline-assets/manifest",
+    "path": "/api/offline-assets/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/offline-assets/status",
+    "path": "/api/offline-assets/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/production/checklist",
+    "path": "/api/production/checklist",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/production/events",
+    "path": "/api/production/events",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/production/status",
+    "path": "/api/production/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/projects",
+    "path": "/api/projects",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/projects/<project_id>",
+    "path": "/api/projects/missing-project",
+    "status": 404,
+    "ok": true,
+    "detail": "Project bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/projects/<project_id>/effective-settings",
+    "path": "/api/projects/missing-project/effective-settings",
+    "status": 404,
+    "ok": true,
+    "detail": "Project bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/projects/<project_id>/export",
+    "path": "/api/projects/missing-project/export",
+    "status": 404,
+    "ok": true,
+    "detail": "Project bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/qa/runs",
+    "path": "/api/qa/runs",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/qa/runs/<run_id>",
+    "path": "/api/qa/runs/missing-run",
+    "status": 404,
+    "ok": true,
+    "detail": "QA run bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/qa/runs/<run_id>/export",
+    "path": "/api/qa/runs/missing-run/export",
+    "status": 404,
+    "ok": true,
+    "detail": "QA run bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/qa/status",
+    "path": "/api/qa/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/recovery/crashes",
+    "path": "/api/recovery/crashes",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/recovery/crashes/<crash_id>",
+    "path": "/api/recovery/crashes/missing-crash",
+    "status": 404,
+    "ok": true,
+    "detail": "Crash raporu bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/recovery/crashes/<crash_id>/export",
+    "path": "/api/recovery/crashes/missing-crash/export",
+    "status": 404,
+    "ok": true,
+    "detail": "Crash raporu bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/recovery/diagnostics",
+    "path": "/api/recovery/diagnostics",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/recovery/safe-mode",
+    "path": "/api/recovery/safe-mode",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/recovery/status",
+    "path": "/api/recovery/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/report-packs",
+    "path": "/api/report-packs",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/report-packs/<pack_id>",
+    "path": "/api/report-packs/missing-pack",
+    "status": 404,
+    "ok": true,
+    "detail": "Report pack bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/report-packs/<pack_id>/bundle",
+    "path": "/api/report-packs/missing-pack/bundle",
+    "status": 404,
+    "ok": true,
+    "detail": "Report pack bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/report-packs/<pack_id>/export",
+    "path": "/api/report-packs/missing-pack/export",
+    "status": 404,
+    "ok": true,
+    "detail": "Report pack bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/report-packs/<pack_id>/white-label/export",
+    "path": "/api/report-packs/missing-pack/white-label/export",
+    "status": 404,
+    "ok": true,
+    "detail": "Report pack bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/shell/packages",
+    "path": "/api/shell/packages",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/shell/packages/<path:filename>",
+    "path": "/api/shell/packages/missing-file.zip",
+    "status": 404,
+    "ok": true,
+    "detail": "Shell paketi bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/shell/status",
+    "path": "/api/shell/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/status/<job_id>",
+    "path": "/api/status/missing-job",
+    "status": 404,
+    "ok": true,
+    "detail": "Job bulunamadı."
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-export/export",
+    "path": "/api/table-export/export",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-export/manifest",
+    "path": "/api/table-export/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-export/status",
+    "path": "/api/table-export/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-presets/export",
+    "path": "/api/table-presets/export",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-presets/manifest",
+    "path": "/api/table-presets/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-presets/status",
+    "path": "/api/table-presets/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-views/export",
+    "path": "/api/table-views/export",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-views/manifest",
+    "path": "/api/table-views/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/table-views/status",
+    "path": "/api/table-views/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/team-preset-library/export",
+    "path": "/api/team-preset-library/export",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/team-preset-library/manifest",
+    "path": "/api/team-preset-library/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/team-preset-library/status",
+    "path": "/api/team-preset-library/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/ui-performance/export",
+    "path": "/api/ui-performance/export",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/ui-performance/manifest",
+    "path": "/api/ui-performance/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/ui-performance/status",
+    "path": "/api/ui-performance/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/ui-state/export",
+    "path": "/api/ui-state/export",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/ui-state/manifest",
+    "path": "/api/ui-state/manifest",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/api/ui-state/status",
+    "path": "/api/ui-state/status",
+    "status": 200,
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "method": "GET",
+    "route": "/favicon.ico",
+    "path": "/favicon.ico",
+    "status": 204,
+    "ok": true,
+    "detail": ""
+  }
+]

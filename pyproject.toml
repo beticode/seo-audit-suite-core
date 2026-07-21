@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seo-audit-suite-core"
+version = "1.3.2"
+description = "Dört skorlu, kanıt türü ve dürüst önem seviyeleri kullanan yerel SEO crawler ve audit paketi."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Proprietary"}
+authors = [{name = "SEO Audit Suite Maintainers"}]
+keywords = ["seo", "audit", "crawler", "e-e-a-t", "ymyl", "accessibility", "wcag", "trust", "llm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Framework :: Flask",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+dependencies = [
+  "flask>=3.0.0,<4.0",
+  "requests>=2.31.0,<3.0",
+  "beautifulsoup4>=4.12.0,<5.0",
+  "defusedxml>=0.7.1,<1.0",
+  "chardet>=5.2.0,<6.0",
+  "gunicorn>=22.0.0,<24.0",
+]
+
+[project.optional-dependencies]
+render = []
+package = ["pyinstaller>=6.5.0,<7.0"]
+desktop = ["pywebview>=5.3.0"]
+dotenv = ["python-dotenv>=1.0.0"]
+dev = [
+  "ruff>=0.5.0",
+  "mypy>=1.10.0",
+  "coverage>=7.5.0",
+]
+
+[project.scripts]
+seo-audit = "web_app:app.run"
+
+[tool.setuptools]
+py-modules = [
+  "web_app",
+  "services.llm_client",
+  "core.audit_models",
+  "services.url_safety",
+  "frontend.help_controls",
+  "core.issue_builder",
+  "core.crawler_engine",
+  "core.app_settings",
+  "core.audit_helpers",
+  "core.audit_worker",
+  "core.control_policy",
+  "services.indexnow_service",
+  "analyzers.technical_seo_analyzer",
+  "analyzers.content_quality_analyzer",
+  "analyzers.accessibility_static_analyzer",
+  "analyzers.link_image_analyzer",
+  "analyzers.structured_data_analyzer",
+  "analyzers.security_privacy_analyzer",
+  "analyzers.onpage_head_analyzer",
+  "analyzers.content_trust_analyzer",
+  "services.render_compare_service",
+  "services.pagespeed_crux_service",
+  "services.analytics_log_service",
+  "services.authority_serp_service",
+  "reports.report_export_helpers",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["E501", "S101"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = false
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = ["tests/*", "scripts/*", "data/*"]

@@ -1,0 +1,218 @@
+{
+  "stage": "stage34-team-preset-library-project-shared-views",
+  "generated_at": "2026-07-21T18:50:44",
+  "summary": {
+    "score": 90,
+    "ok": false,
+    "message": "Bazı team preset library markerları eksik."
+  },
+  "metrics": {
+    "library_action_count": 7,
+    "library_actions": [
+      "team-preset-library-apply",
+      "team-preset-library-clear-all",
+      "team-preset-library-delete",
+      "team-preset-library-export-json",
+      "team-preset-library-import-json",
+      "team-preset-library-refresh",
+      "team-preset-library-save-current"
+    ],
+    "local_storage_key": true,
+    "project_level_present": true,
+    "publish_current_present": true,
+    "apply_library_present": true,
+    "export_import_present": true,
+    "library_page_present": false,
+    "status_endpoint_frontend": true,
+    "manifest_endpoint_frontend": true,
+    "preset_bridge_present": true,
+    "library_css": true
+  },
+  "features": [
+    {
+      "id": "project_shared_views",
+      "title": "Project-level shared views",
+      "scope": "Proje/site bazlı preset paketleri"
+    },
+    {
+      "id": "team_library",
+      "title": "Team preset library",
+      "scope": "Ekipte paylaşılabilir JSON preset bundle"
+    },
+    {
+      "id": "publish_current",
+      "title": "Publish current presets",
+      "scope": "Mevcut team/personal presetleri library bundle'a dönüştürür"
+    },
+    {
+      "id": "apply_library",
+      "title": "Apply library bundle",
+      "scope": "Kütüphane paketini aktif tablo presetlerine ekler"
+    },
+    {
+      "id": "safe_local_storage",
+      "title": "Secret-free local storage",
+      "scope": "API key/token saklamaz"
+    }
+  ],
+  "checks": [
+    {
+      "code": "library_state",
+      "title": "teamPresetLibrary",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_loader",
+      "title": "loadTeamPresetLibraryState",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_persist",
+      "title": "persistTeamPresetLibraryState",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_save_action",
+      "title": "team-preset-library-save-current",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_apply_action",
+      "title": "team-preset-library-apply",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_delete_action",
+      "title": "team-preset-library-delete",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_export_action",
+      "title": "team-preset-library-export-json",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_import_action",
+      "title": "team-preset-library-import-json",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_page",
+      "title": "Preset Library",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "library_storage_key",
+      "title": "seoAuditTeamPresetLibrary",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "project_scope",
+      "title": "project_key",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "project_level_present",
+      "title": "Project-level shared view scope hazır",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "publish_current_present",
+      "title": "Mevcut presetlerden library bundle oluşturma",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "apply_library_present",
+      "title": "Library bundle'ı tablo presetlerine uygulama",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "export_import_present",
+      "title": "Team library JSON export/import helperları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "library_page_present",
+      "title": "Preset Library ana ekranı",
+      "status": "fail",
+      "severity": "error",
+      "detail": "Eksik."
+    },
+    {
+      "code": "preset_bridge_present",
+      "title": "Stage 33 presetleriyle köprü",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    }
+  ],
+  "assets": [
+    {
+      "path": "static/assets/app.bundle.js",
+      "exists": true,
+      "size_bytes": 345933,
+      "gzip_bytes": 88740,
+      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+    },
+    {
+      "path": "static/assets/app.bundle.css",
+      "exists": true,
+      "size_bytes": 54872,
+      "gzip_bytes": 11628,
+      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+    },
+    {
+      "path": "templates/index.html",
+      "exists": true,
+      "size_bytes": 12803,
+      "gzip_bytes": 3231,
+      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+    },
+    {
+      "path": "static/assets/team-preset-library-manifest.json",
+      "exists": true,
+      "size_bytes": 5800,
+      "gzip_bytes": 1354,
+      "sha256": "3768de528f2dcd40ab37f94cfd871b1c2f87f8bf7f28ab90e42a189e1d01802d"
+    }
+  ],
+  "storage_keys": [
+    "seoAuditTeamPresetLibrary",
+    "seoAuditTablePresets"
+  ],
+  "export_formats": [
+    "json",
+    "md",
+    "csv"
+  ]
+}

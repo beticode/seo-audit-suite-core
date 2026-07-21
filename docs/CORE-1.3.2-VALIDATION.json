@@ -1,0 +1,16 @@
+{
+  "version": "1.3.2",
+  "tests": {
+    "pytest": "160 passed",
+    "javascript_syntax": "passed",
+    "python_compileall": "passed",
+    "frontend_text_list_hotfix": "passed"
+  },
+  "regressions": {
+    "repetition_reasons_type_mismatch": "fixed: backend string and frontend array representations are normalized by textList()",
+    "live_log_type_mismatch": "fixed: array or multiline string logs are normalized by logRows()",
+    "live_progress_registry": "passed: POST /api/audit and GET /api/status use the same in-memory worker registry",
+    "score_model": "passed: repeated template findings do not automatically zero a family score",
+    "status_colors": "passed: title/meta use good-warning-error; categorical measurements use blue"
+  }
+}

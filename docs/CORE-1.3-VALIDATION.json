@@ -1,0 +1,93 @@
+{
+  "version": "1.3.0",
+  "unit_tests": {
+    "passed": 145,
+    "failed": 0
+  },
+  "python_compileall": "passed",
+  "javascript_syntax": "passed",
+  "route_smoke": {
+    "/": 200,
+    "/api/health": 200,
+    "/api/control-registry": 200,
+    "/api/help/controls": 200,
+    "/api/indexnow/status": 200
+  },
+  "html_required_pages": "passed",
+  "registry": {
+    "total": 103,
+    "active": 98,
+    "disabled": 5,
+    "categories": {
+      "General": 20,
+      "Pagespeed": 13,
+      "SEO": 70
+    },
+    "sections": {
+      "General / Access": 1,
+      "General / Canonical": 6,
+      "General / Crawler": 4,
+      "General / HTTPS": 1,
+      "General / Indexing": 1,
+      "General / Privacy / Trust": 1,
+      "General / Redirects": 1,
+      "General / Sitemap": 3,
+      "General / Status Codes": 2,
+      "Pagespeed / Caching": 1,
+      "Pagespeed / Security": 11,
+      "Pagespeed / Server": 1,
+      "SEO / Accessibility": 6,
+      "SEO / Architecture": 3,
+      "SEO / Canonical": 1,
+      "SEO / Content": 6,
+      "SEO / Discovery": 1,
+      "SEO / Freshness": 3,
+      "SEO / Head": 6,
+      "SEO / Image SEO": 7,
+      "SEO / Indexing": 1,
+      "SEO / International": 6,
+      "SEO / Links": 5,
+      "SEO / On-Page": 13,
+      "SEO / Semantic": 1,
+      "SEO / Structured Data": 6,
+      "SEO / URL": 5
+    },
+    "severities": {
+      "disabled": 5,
+      "error": 13,
+      "manual_review": 18,
+      "measurement": 31,
+      "notice": 7,
+      "warning": 29
+    },
+    "score_families": {
+      "accessibility": 9,
+      "content_quality": 32,
+      "security_privacy": 13,
+      "technical_seo": 49
+    },
+    "result_types": {
+      "critical": 13,
+      "disabled": 5,
+      "information": 7,
+      "manual_review": 18,
+      "measurement": 31,
+      "warning": 29
+    },
+    "evidence_types": {
+      "derived_metric": 31,
+      "deterministic": 51,
+      "heuristic": 16,
+      "manual_review": 5
+    },
+    "area_groups": {
+      "audit": 8,
+      "seo": 9,
+      "pagespeed": 7
+    }
+  },
+  "known_non_failing_warnings": [
+    "DummyWorker web_progress fixture warning",
+    "test SQLite ResourceWarning"
+  ]
+}

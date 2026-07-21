@@ -1,0 +1,250 @@
+/*
+ * SEO Audit Suite — Onboarding readiness + depth profile styles
+ * Self-contained. Uses CSS variable fallbacks so it works with or without
+ * the bundle's theme.
+ */
+
+/* ---------- Depth chip bar (sits above .control-tabs) ---------- */
+.depth-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 0 0 6px;
+  background: var(--surface-alt, rgba(15, 23, 42, 0.04));
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.depth-bar .depth-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.depth-chips {
+  display: inline-flex;
+  gap: 6px;
+}
+.depth-chip {
+  appearance: none;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.18));
+  background: var(--surface, #fff);
+  color: var(--text, #0f172a);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.depth-chip:hover {
+  background: var(--surface-hover, rgba(29, 78, 216, 0.06));
+  border-color: var(--accent, #1d4ed8);
+}
+.depth-chip.is-active {
+  background: var(--accent, #1d4ed8);
+  color: #fff;
+  border-color: var(--accent, #1d4ed8);
+}
+.depth-chip.is-default {
+  border-style: dashed;
+}
+.depth-hint {
+  font-size: 12px;
+  color: var(--text-muted, #475569);
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+/* ---------- Toast ---------- */
+#depthToastHost {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.depth-toast {
+  background: var(--surface-inverse, #0f172a);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  max-width: 360px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: depthToastIn 180ms ease forwards;
+  pointer-events: auto;
+}
+.depth-toast.is-out {
+  animation: depthToastOut 220ms ease forwards;
+}
+@keyframes depthToastIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes depthToastOut {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- Readiness / pre-flight modal ---------- */
+.rd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5vh 16px;
+  backdrop-filter: blur(2px);
+}
+.rd-modal {
+  background: var(--surface, #fff);
+  color: var(--text, #0f172a);
+  border-radius: 14px;
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
+  padding: 20px 22px;
+}
+.rd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.rd-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.rd-close {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted, #475569);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.rd-close:hover { background: rgba(15, 23, 42, 0.06); }
+
+.rd-lede {
+  margin: 4px 0 14px;
+  color: var(--text, #0f172a);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rd-table-wrap { border: 1px solid var(--border, rgba(15, 23, 42, 0.1)); border-radius: 10px; overflow: hidden; }
+.rd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rd-table th, .rd-table td {
+  text-align: left;
+  padding: 9px 12px;
+  vertical-align: top;
+  border-top: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+}
+.rd-table thead th {
+  background: var(--surface-alt, rgba(15, 23, 42, 0.04));
+  font-weight: 600;
+  border-top: none;
+}
+.rd-table .rd-cap { font-weight: 600; }
+.rd-table .rd-sub {
+  color: var(--text-muted, #475569);
+  font-size: 12px;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.rd-fix { color: var(--text-muted, #475569); font-size: 12px; line-height: 1.4; }
+.rd-muted { color: var(--text-muted, #94a3b8); }
+
+.rd-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rd-pill.rd-ok   { background: rgba(22, 163, 74, 0.14);  color: #15803d; }
+.rd-pill.rd-miss { background: rgba(234, 179, 8, 0.18);  color: #92400e; }
+.rd-pill.rd-warn { background: rgba(220, 38, 38, 0.15);  color: #b91c1c; }
+.rd-pill.rd-info { background: rgba(59, 130, 246, 0.15); color: #1d4ed8; }
+
+.rd-tips {
+  margin: 14px 0 4px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.08));
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--surface-alt, rgba(15, 23, 42, 0.03));
+}
+.rd-tips > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.rd-tips ul { margin: 10px 0 4px 18px; padding: 0; font-size: 13px; line-height: 1.55; }
+.rd-tips li { margin-bottom: 4px; }
+
+.rd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.rd-noshow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted, #475569);
+}
+.rd-btns { display: inline-flex; gap: 8px; }
+.rd-primary, .rd-secondary {
+  appearance: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.rd-primary {
+  background: var(--accent, #1d4ed8);
+  color: #fff;
+}
+.rd-primary:hover { filter: brightness(1.05); }
+.rd-secondary {
+  background: var(--surface, #fff);
+  color: var(--text, #0f172a);
+  border-color: var(--border, rgba(15, 23, 42, 0.18));
+}
+.rd-secondary:hover { background: var(--surface-hover, rgba(15, 23, 42, 0.04)); }
+
+/* Dark-ish themes: lift surface a touch — these are pure fallbacks */
+@media (prefers-color-scheme: dark) {
+  .rd-modal { background: var(--surface, #0f172a); color: var(--text, #e2e8f0); }
+  .rd-table thead th { background: var(--surface-alt, rgba(255, 255, 255, 0.04)); }
+  .rd-tips { background: var(--surface-alt, rgba(255, 255, 255, 0.03)); }
+  .rd-secondary { background: var(--surface, #1e293b); color: var(--text, #e2e8f0); }
+  .depth-bar { background: var(--surface-alt, rgba(255, 255, 255, 0.04)); }
+  .depth-chip { background: var(--surface, #1e293b); color: var(--text, #e2e8f0); }
+}

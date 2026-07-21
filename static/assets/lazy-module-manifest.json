@@ -1,0 +1,96 @@
+{
+  "stage": "stage47-backend-control-registry",
+  "strategy": "route-based dynamic import + backend-first control registry",
+  "modules": [
+    {
+      "path": "static/assets/modules/route-core.js",
+      "exists": true,
+      "size_bytes": 401,
+      "gzip_bytes": 270,
+      "sha256": "92513673189883915b857b946c3c339d29f738d7e8a7bf1d877e1d8b5573cf11",
+      "id": "core",
+      "routes": [
+        "dashboard",
+        "audit",
+        "seo",
+        "pagespeed",
+        "report",
+        "settings"
+      ],
+      "description": "Dashboard, audit, SEO, PageSpeed and report route activation metadata.",
+      "budget_gzip_bytes": 16000,
+      "within_budget": true
+    },
+    {
+      "path": "static/assets/modules/route-workflow.js",
+      "exists": true,
+      "size_bytes": 401,
+      "gzip_bytes": 269,
+      "sha256": "84ea4649373b257ef8414d55cb6d2716e9748563fb9d128be0270f3d29a5cbe4",
+      "id": "workflow",
+      "routes": [
+        "projects",
+        "batch",
+        "packs"
+      ],
+      "description": "Project, batch queue and report-pack workflow route activation metadata.",
+      "budget_gzip_bytes": 16000,
+      "within_budget": true
+    },
+    {
+      "path": "static/assets/modules/route-admin.js",
+      "exists": true,
+      "size_bytes": 543,
+      "gzip_bytes": 348,
+      "sha256": "4c7c88276083691cbb9eea73835ce56b61e3a26fbc63d422c5488084bafd8969",
+      "id": "admin",
+      "routes": [
+        "desktop",
+        "exe",
+        "shell",
+        "local",
+        "production",
+        "assets",
+        "offline",
+        "uibudget",
+        "lazy",
+        "recovery",
+        "qa",
+        "uistate",
+        "tableviews",
+        "tableexport",
+        "tablepresets",
+        "presetlibrary"
+      ],
+      "description": "Local admin, packaging, QA, recovery, UI state and diagnostics route activation metadata.",
+      "budget_gzip_bytes": 18000,
+      "within_budget": true
+    },
+    {
+      "path": "static/assets/modules/control-registry.js",
+      "exists": true,
+      "size_bytes": 52279,
+      "gzip_bytes": 5699,
+      "sha256": "1427f29681993058b0c2cff4312a12567f1fd1a7e3d71d89fef0cc30d007f223",
+      "id": "control-registry",
+      "routes": [
+        "audit",
+        "seo",
+        "pagespeed",
+        "report",
+        "settings"
+      ],
+      "description": "Static fallback snapshot for /api/control-registry; backend is the canonical source.",
+      "budget_gzip_bytes": 45000,
+      "within_budget": true
+    }
+  ],
+  "totals": {
+    "module_count": 4,
+    "existing_module_count": 4,
+    "total_size_bytes": 53624,
+    "total_gzip_bytes": 6586,
+    "over_budget_count": 0,
+    "missing_count": 0
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "stage": "stage33-saved-filter-presets-team-view-templates",
+  "generated_at": "2026-07-21T18:50:44",
+  "summary": {
+    "score": 88,
+    "ok": false,
+    "message": "Bazı table preset/template markerları eksik."
+  },
+  "metrics": {
+    "preset_action_count": 7,
+    "preset_actions": [
+      "table-presets-clear-all",
+      "table-presets-export-json",
+      "table-presets-import-json",
+      "table-presets-refresh",
+      "tv-apply-preset",
+      "tv-delete-preset",
+      "tv-save-preset"
+    ],
+    "local_storage_key": true,
+    "team_scope_present": true,
+    "export_import_present": true,
+    "toolbar_preset_buttons": true,
+    "preset_page_present": false,
+    "status_endpoint_frontend": true,
+    "manifest_endpoint_frontend": true,
+    "preset_css": true
+  },
+  "features": [
+    {
+      "id": "named_presets",
+      "title": "Named filter presets",
+      "scope": "Tablo anahtarı bazlı arama/kolon/sıralama"
+    },
+    {
+      "id": "team_templates",
+      "title": "Team view templates",
+      "scope": "JSON export/import ile ekip paylaşımı"
+    },
+    {
+      "id": "preset_apply",
+      "title": "Preset uygula",
+      "scope": "Aktif tabloya tek tıkla uygulanır"
+    },
+    {
+      "id": "preset_export",
+      "title": "Preset JSON dışa aktar",
+      "scope": "Secret içermez, localStorage temelli"
+    },
+    {
+      "id": "preset_import",
+      "title": "Preset JSON içe aktar",
+      "scope": "Prompt üzerinden JSON paste"
+    }
+  ],
+  "checks": [
+    {
+      "code": "preset_state",
+      "title": "tablePresets",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_loader",
+      "title": "loadTablePresetState",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_persist",
+      "title": "persistTablePresetState",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_save_action",
+      "title": "tv-save-preset",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_apply_action",
+      "title": "tv-apply-preset",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_delete_action",
+      "title": "tv-delete-preset",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_export_action",
+      "title": "table-presets-export-json",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_import_action",
+      "title": "table-presets-import-json",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_page",
+      "title": "Table Presets",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "preset_storage_key",
+      "title": "seoAuditTablePresets",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "team_scope_present",
+      "title": "Personal/team scope alanı hazır",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "export_import_present",
+      "title": "Preset JSON export/import helperları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "toolbar_preset_buttons",
+      "title": "Tablo toolbar preset butonları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "preset_page_present",
+      "title": "Table Presets ana ekranı",
+      "status": "fail",
+      "severity": "error",
+      "detail": "Eksik."
+    },
+    {
+      "code": "preset_css",
+      "title": "Preset UI CSS sınıfları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    }
+  ],
+  "assets": [
+    {
+      "path": "static/assets/app.bundle.js",
+      "exists": true,
+      "size_bytes": 345933,
+      "gzip_bytes": 88740,
+      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+    },
+    {
+      "path": "static/assets/app.bundle.css",
+      "exists": true,
+      "size_bytes": 54872,
+      "gzip_bytes": 11628,
+      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+    },
+    {
+      "path": "templates/index.html",
+      "exists": true,
+      "size_bytes": 12803,
+      "gzip_bytes": 3231,
+      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+    },
+    {
+      "path": "static/assets/table-presets-manifest.json",
+      "exists": true,
+      "size_bytes": 5084,
+      "gzip_bytes": 1265,
+      "sha256": "a4ef385deec37c124089cffe2737f437e04aaf45d84e76b57c8c5c820375641f"
+    }
+  ],
+  "storage_keys": [
+    "seoAuditTablePresets"
+  ],
+  "export_formats": [
+    "json",
+    "md",
+    "csv"
+  ]
+}

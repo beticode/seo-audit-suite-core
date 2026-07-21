@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>{{ app_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/app.bundle.css') }}">
+</head>
+<body data-edition="core" class="core-flat-ui core-topnav-ui">
+<div class="core-top-shell">
+  <header class="core-header">
+    <div class="core-brandline">
+      <div class="core-brand">
+        <div class="core-logo" aria-hidden="true">S</div>
+        <div class="core-brand-copy">
+          <strong>SEO Audit Core</strong>
+          <span>103 tanımlı kontrol · Harici bildirim yalnız isteğe bağlı</span>
+        </div>
+      </div>
+      <nav class="main-tabs core-topnav" aria-label="Üst menü">
+        <button type="button" class="tab active" data-page="dashboard" data-title="Genel Bakış" data-subtitle="Tarama durumu, skorlar ve öncelikli aksiyonlar">Genel Bakış</button>
+        <button type="button" class="tab" data-page="audit" data-title="Teknik Denetim" data-subtitle="Tarama, indexleme, mimari, durum kodları ve erişilebilirlik">Teknik Denetim</button>
+        <button type="button" class="tab" data-page="seo" data-title="İçerik ve SEO" data-subtitle="On-page, içerik, schema, görseller ve uluslararası SEO">İçerik ve SEO</button>
+        <button type="button" class="tab" data-page="siteindex" data-title="Site Index Debug" data-subtitle="site: sorguları ve index sinyalleri">Site Index Debug</button>
+        <button type="button" class="tab" data-page="indexnow" data-title="IndexNow" data-subtitle="Bing ve katılımcı motorlara isteğe bağlı URL bildirimi">IndexNow</button>
+        <button type="button" class="tab" data-page="report" data-title="Rapor" data-subtitle="Bulgular, önem dereceleri ve dışa aktarma">Rapor</button>
+        <button type="button" class="tab" data-page="recent" data-title="Geçmiş" data-subtitle="Önceki taramalar ve değişim karşılaştırmaları">Geçmiş</button>
+        <button type="button" class="tab" data-page="projects" data-title="Projeler" data-subtitle="Site profilleri, segmentler ve tarama ayarları">Projeler</button>
+        <button type="button" class="tab" data-page="batch" data-title="Kuyruk" data-subtitle="Birden fazla URL veya projeyi sıraya alın">Kuyruk</button>
+        <button type="button" class="tab" data-page="settings" data-title="Ayarlar" data-subtitle="Crawler, analiz, rapor ve arayüz tercihleri">Ayarlar</button>
+        <button type="button" class="tab" data-page="help" data-title="Yardım" data-subtitle="Kontrol sözlüğü ve kullanım rehberi">Yardım</button>
+      </nav>
+    </div>
+    <div class="core-header-actions">
+      <div class="core-header-copy">
+        <strong id="workspaceTitle">Genel Bakış</strong>
+        <span id="workspaceSubtitle">Tarama durumu, skorlar ve öncelikli aksiyonlar</span>
+      </div>
+      <span class="core-privacy-chip"><span></span>Yerel analiz</span>
+      <button type="button" id="focusAuditBtn" class="secondary">Yeni Denetim</button>
+    </div>
+  </header>
+
+  <main class="core-main">
+    <section class="audit-launch" id="auditLaunch">
+      <div class="audit-launch-head compact-head">
+        <div>
+          <h2>Denetim Başlat</h2>
+          <p>Başlangıç URL’sini girin, kapsamı seçin ve taramayı başlatın.</p>
+        </div>
+        <div class="audit-launch-badges"><span>98 aktif + 5 kapalı</span><span>Yerel crawler</span><span>robots + sitemap</span></div>
+      </div>
+
+      <div class="audit-primary-grid">
+        <label class="flat-field flat-url"><span>Başlangıç URL</span><div class="flat-input-icon"><b>⌕</b><input id="urlInput" placeholder="https://example.com/" autocomplete="url"></div></label>
+        <label class="flat-field"><span>Maksimum URL</span><select id="maxPages"><option>1</option><option>5</option><option>25</option><option>50</option><option selected>100</option><option>200</option><option>500</option><option>1000</option></select></label>
+        <div class="audit-main-actions">
+          <button id="startBtn" class="core-primary-btn" title="Seçili ayarlarla denetimi başlat"><span>▶</span> Denetimi Başlat</button>
+          <button id="stopBtn" class="danger is-hidden" title="Çalışan taramayı iptal et">Durdur</button>
+          <button id="exportBtn" class="secondary is-hidden" title="Sonucu JSON olarak indir">Sonucu İndir</button>
+        </div>
+      </div>
+
+      <details class="audit-options" id="auditOptions">
+        <summary><span>Gelişmiş tarama ayarları</span><small>Kapsam, kaynak, bekleme ve proje profili</small></summary>
+        <div class="audit-options-body">
+          <div class="audit-option-section">
+            <div class="audit-option-title"><b>Tarama Kapsamı</b><span>URL keşfi ve sınırlar</span></div>
+            <div class="flat-grid">
+              <label class="flat-field"><span>Kapsam modu</span><select id="scopeMode"><option value="all">Tüm site</option><option value="subfolder">Alt klasör</option><option value="contains">URL içerir</option><option value="regex">Regex</option><option value="single">Tek sayfa</option></select></label>
+              <label class="flat-field"><span>Kapsam değeri</span><input id="scopeValue" placeholder="/blog, ifade veya regex"></label>
+              <label class="flat-field"><span>Denetim profili</span><select id="coreAuditProfile"><option value="quick">Hızlı Ön Kontrol</option><option value="seo" selected>Standart SEO</option><option value="deep">Derin Yerel Tarama</option><option value="custom">Özel Ayarlar</option></select></label>
+              <label class="flat-field"><span>Tarama kaynağı</span><select id="crawlMode"><option value="hybrid" selected>Hybrid: sitemap + link</option><option value="links">Yalnız link crawl</option><option value="sitemap">Yalnız sitemap</option></select></label>
+              <label class="flat-field"><span>İstek aralığı</span><select id="crawlDelay"><option value="100">100 ms</option><option value="350" selected>350 ms</option><option value="750">750 ms</option><option value="1500">1500 ms</option></select></label>
+            </div>
+            <div class="flat-check-row">
+              <label class="flat-switch"><input id="respectRobots" type="checkbox" checked><span></span><b>robots.txt kurallarına uy</b></label>
+              <label class="flat-switch"><input id="includeSubs" type="checkbox"><span></span><b>Alt alan adlarını dahil et</b></label>
+            </div>
+          </div>
+          <div class="audit-option-section">
+            <div class="audit-option-title"><b>İçerik ve Proje</b><span>Opsiyonel hedefleme</span></div>
+            <div class="flat-grid flat-grid-3">
+              <label class="flat-field flat-span-2"><span>Hedef anahtar kelimeler</span><input id="keywords" placeholder="Virgülle ayırın: veteriner fakültesi, tercih..."></label>
+              <label class="flat-field"><span>Proje</span><select id="projectSelect"><option value="">Proje seçilmedi</option></select></label>
+              <label class="flat-field"><span>Profil</span><select id="profileSelect"><option value="">Profil seçilmedi</option></select></label>
+              <div class="flat-inline-actions flat-span-2"><button type="button" class="secondary" data-action="project-apply">Profili Uygula</button><button type="button" class="secondary" data-action="project-save">Yeni Proje</button><button type="button" class="secondary" data-action="project-save-profile">Profili Kaydet</button></div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <div class="core-page-stack">
+      <section id="dashboard" class="page active">
+        <div id="dashboardContent" class="hero-empty core-empty-state"><div class="core-empty-icon">◎</div><h3>İlk denetiminizi başlatın</h3><p>URL alanına site adresini girin ve “Denetimi Başlat” düğmesine basın.</p></div>
+      </section>
+
+      <section id="audit" class="page"><div class="page-heading compact-page-heading"><h2>Teknik Denetim</h2></div><div class="sub-tabs" id="auditSubtabs"></div><div id="auditContent" class="hero-empty">Önce denetim başlatın.</div></section>
+      <section id="seo" class="page"><div class="page-heading compact-page-heading"><h2>İçerik ve SEO</h2></div><div class="sub-tabs" id="seoSubtabs"></div><div id="seoContent" class="hero-empty">Önce denetim başlatın.</div></section>
+      <section id="siteindex" class="page"><div class="page-heading compact-page-heading"><h2>Site Index Debug</h2></div><div id="siteIndexContent" class="hero-empty">Önce denetim başlatın.</div></section>
+      <section id="indexnow" class="page"><div class="page-heading compact-page-heading"><h2>IndexNow Bildirim Merkezi</h2></div><div id="indexNowContent" class="hero-empty">IndexNow durumu yükleniyor…</div></section>
+      <section id="report" class="page"><div class="page-heading compact-page-heading"><h2>Rapor</h2></div><div id="reportContent" class="hero-empty">Önce denetim başlatın.</div></section>
+      <section id="recent" class="page"><div class="page-heading compact-page-heading"><h2>Tarama Geçmişi</h2></div><div id="recentContent" class="hero-empty">Son taramalar yükleniyor…</div></section>
+      <section id="projects" class="page"><div class="page-heading compact-page-heading"><h2>Projeler</h2></div><div class="sub-tabs" id="projectSubtabs"></div><div id="projectContent" class="hero-empty">Proje ayarları yükleniyor…</div></section>
+      <section id="batch" class="page"><div class="page-heading compact-page-heading"><h2>Kuyruk</h2></div><div class="sub-tabs" id="batchSubtabs"></div><div id="batchContent" class="hero-empty">Toplu tarama kuyruğu yükleniyor…</div></section>
+      <section id="packs" class="page"><div class="page-heading compact-page-heading"><h2>Rapor Paketleri</h2></div><div class="sub-tabs" id="packSubtabs"></div><div id="packContent" class="hero-empty">Rapor paketleri yükleniyor…</div></section>
+      <section id="settings" class="page"><div class="page-heading compact-page-heading"><h2>Ayarlar</h2></div><div class="sub-tabs" id="settingsSubtabs"></div><div id="settingsContent" class="hero-empty">Ayar görünümü yükleniyor…</div></section>
+      <section id="local" class="page"><div class="page-heading compact-page-heading"><h2>Yerel Yedekleme</h2></div><div id="localContent" class="hero-empty">Yerel ayarlar yükleniyor…</div></section>
+      <section id="recovery" class="page"><div class="page-heading compact-page-heading"><h2>Kurtarma Merkezi</h2></div><div id="recoveryContent" class="hero-empty">Kurtarma durumu yükleniyor…</div></section>
+      <section id="qa" class="page"><div class="page-heading compact-page-heading"><h2>Sistem Kontrolü</h2></div><div id="qaContent" class="hero-empty">QA durumu yükleniyor…</div></section>
+      <section id="help" class="page"><div class="page-heading compact-page-heading"><h2>Yardım ve Kontrol Sözlüğü</h2></div><div id="helpContent" class="hero-empty">Kontrol sözlüğü yükleniyor…</div></section>
+
+      <section id="pagespeed" class="page core-hidden-page"><div class="sub-tabs" id="psSubtabs"></div><div id="pagespeedContent"></div></section>
+      <section id="desktop" class="page core-hidden-page"><div id="desktopContent"></div></section>
+      <section id="exe" class="page core-hidden-page"><div id="exeContent"></div></section>
+      <section id="shell" class="page core-hidden-page"><div id="shellContent"></div></section>
+      <section id="production" class="page core-hidden-page"><div id="productionContent"></div></section>
+      <section id="assets" class="page core-hidden-page"><div id="assetContent"></div></section>
+      <section id="offline" class="page core-hidden-page"><div id="offlineContent"></div></section>
+      <section id="uibudget" class="page core-hidden-page"><div id="uiBudgetContent"></div></section>
+      <section id="lazy" class="page core-hidden-page"><div id="lazyModuleContent"></div></section>
+      <section id="uistate" class="page core-hidden-page"><div id="uiStateContent"></div></section>
+      <section id="tableviews" class="page core-hidden-page"><div id="tableViewsContent"></div></section>
+      <section id="tableexport" class="page core-hidden-page"><div id="tableExportContent"></div></section>
+      <section id="tablepresets" class="page core-hidden-page"><div id="tablePresetsContent"></div></section>
+      <section id="presetlibrary" class="page core-hidden-page"><div id="teamPresetLibraryContent"></div></section>
+    </div>
+  </main>
+</div>
+<script defer src="{{ url_for('static', filename='assets/app.bundle.js') }}"></script>
+</body>
+</html>

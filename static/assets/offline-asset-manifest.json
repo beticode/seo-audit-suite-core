@@ -1,0 +1,51 @@
+{
+  "stage": "stage27-local-fonts-offline-assets",
+  "generated_at": 1784659844,
+  "offline_ready": true,
+  "assets": {
+    "css": {
+      "exists": true,
+      "path": "static/assets/app.bundle.css",
+      "size_bytes": 54872,
+      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801",
+      "modified_at": 1784659712.989
+    },
+    "js": {
+      "exists": true,
+      "path": "static/assets/app.bundle.js",
+      "size_bytes": 345933,
+      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5",
+      "modified_at": 1784659743.121699
+    },
+    "frontend_manifest": {
+      "exists": true,
+      "path": "static/assets/asset-manifest.json",
+      "size_bytes": 784,
+      "sha256": "27d38a1ecbcf9c1336916dea93bc2b5ed8c925953e486707a66198498bb1a821",
+      "modified_at": 1784659844.2253597
+    }
+  },
+  "dependencies": {
+    "remote_dependency_count": 0,
+    "remote_dependencies": [],
+    "preconnect_count": 0,
+    "preconnect_tags": [],
+    "google_font_dependency_count": 0,
+    "google_font_dependencies": [],
+    "font_face_count": 0,
+    "local_font_reference_count": 0,
+    "local_font_references": [],
+    "remote_font_reference_count": 0,
+    "remote_font_references": [],
+    "uses_system_font_stack": true,
+    "uses_system_mono_stack": true
+  },
+  "font_strategy": {
+    "mode": "system-font-stack",
+    "font_binaries_included": false,
+    "sans_stack": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif",
+    "mono_stack": "'SFMono-Regular', Consolas, 'Liberation Mono', 'Cascadia Mono', 'Courier New', monospace",
+    "note": "Stage 27 remote font stylesheetlerini kaldırır; font dosyası paketlemez. UI işletim sistemi font yığınıyla offline çalışır."
+  },
+  "recommended_csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+}

@@ -1,0 +1,183 @@
+{
+  "stage": "stage32-advanced-table-export-filtered-export",
+  "generated_at": "2026-07-21T18:50:39",
+  "summary": {
+    "score": 72,
+    "ok": false,
+    "message": "Bazı filtered table export markerları eksik."
+  },
+  "metrics": {
+    "client_export_actions": [
+      "tv-export-csv",
+      "tv-export-json",
+      "tv-export-md"
+    ],
+    "client_export_action_count": 3,
+    "download_blob_present": true,
+    "table_export_registry": true,
+    "filtered_rows_snapshot": true,
+    "toolbar_export_buttons": true,
+    "table_export_page": false,
+    "status_endpoint_frontend": true,
+    "manifest_endpoint_frontend": true,
+    "export_endpoint_frontend": true,
+    "csv_export_helper": true,
+    "json_export_helper": true,
+    "markdown_export_helper": true
+  },
+  "features": [
+    {
+      "id": "active_view_csv",
+      "title": "Aktif görünümü CSV dışa aktar",
+      "scope": "Arama + sıralama + görünen kolonlar"
+    },
+    {
+      "id": "active_view_json",
+      "title": "Aktif görünümü JSON dışa aktar",
+      "scope": "Tablo metadata + satırlar"
+    },
+    {
+      "id": "active_view_markdown",
+      "title": "Aktif görünümü Markdown tablo olarak dışa aktar",
+      "scope": "Hızlı paylaşım / dokümantasyon"
+    },
+    {
+      "id": "registry",
+      "title": "Render edilen tablolar için export registry",
+      "scope": "Geçerli UI oturumu"
+    },
+    {
+      "id": "virtualization_aware",
+      "title": "Virtual table uyumlu export",
+      "scope": "Ekranda görünen DOM değil, filtrelenmiş veri export edilir"
+    }
+  ],
+  "checks": [
+    {
+      "code": "export_registry",
+      "title": "tableExportRegistry",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "export_helpers",
+      "title": "exportVisibleTable",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "export_csv_action",
+      "title": "tv-export-csv",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "export_json_action",
+      "title": "tv-export-json",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "export_md_action",
+      "title": "tv-export-md",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "filtered_export_note",
+      "title": "Filtered Export",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "table_export_page",
+      "title": "Table Export",
+      "status": "fail",
+      "severity": "error",
+      "detail": "Beklenen export marker bulunamadı."
+    },
+    {
+      "code": "download_blob",
+      "title": "downloadBlob",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Marker bulundu."
+    },
+    {
+      "code": "download_blob_present",
+      "title": "downloadBlob helper mevcut",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "registry_snapshot",
+      "title": "Aktif tablo görünümü snapshot olarak tutuluyor",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "toolbar_export_buttons",
+      "title": "CSV/JSON/Markdown export butonları toolbar içinde",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    },
+    {
+      "code": "table_export_page",
+      "title": "Table Export ana ekranı",
+      "status": "fail",
+      "severity": "error",
+      "detail": "Eksik."
+    },
+    {
+      "code": "client_export_helpers",
+      "title": "Client-side CSV/JSON/Markdown helperları",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
+    }
+  ],
+  "assets": [
+    {
+      "path": "static/assets/app.bundle.js",
+      "exists": true,
+      "size_bytes": 345933,
+      "gzip_bytes": 88740,
+      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+    },
+    {
+      "path": "static/assets/app.bundle.css",
+      "exists": true,
+      "size_bytes": 54872,
+      "gzip_bytes": 11628,
+      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+    },
+    {
+      "path": "templates/index.html",
+      "exists": true,
+      "size_bytes": 12803,
+      "gzip_bytes": 3231,
+      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+    },
+    {
+      "path": "static/assets/table-export-manifest.json",
+      "exists": true,
+      "size_bytes": 4813,
+      "gzip_bytes": 1315,
+      "sha256": "1ce2ff118d522c78bc4d1486b8df34898032bf713b8b6e4fa1f576ca152d30a7"
+    }
+  ],
+  "formats": [
+    "csv",
+    "json",
+    "md"
+  ]
+}

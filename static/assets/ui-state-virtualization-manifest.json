@@ -1,0 +1,104 @@
+{
+  "stage": "stage30-frontend-state-store-ui-virtualization",
+  "strategy": "central UIStore + threshold-based virtual table rendering",
+  "thresholds": {
+    "virtual_threshold_rows": 150,
+    "virtual_page_size_rows": 100,
+    "estimated_dom_warning_rows": 250,
+    "estimated_dom_error_rows": 1000
+  },
+  "assets": [
+    {
+      "path": "static/assets/app.bundle.js",
+      "exists": true,
+      "size_bytes": 345933,
+      "gzip_bytes": 88740,
+      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+    },
+    {
+      "path": "static/assets/app.bundle.css",
+      "exists": true,
+      "size_bytes": 54872,
+      "gzip_bytes": 11628,
+      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+    },
+    {
+      "path": "templates/index.html",
+      "exists": true,
+      "size_bytes": 12803,
+      "gzip_bytes": 3231,
+      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+    }
+  ],
+  "metrics": {
+    "render_table_call_markers": 83,
+    "direct_tbody_loop_markers": 3,
+    "virtualized_render_table": true,
+    "central_ui_store": true
+  },
+  "checks": [
+    {
+      "code": "ui_store_present",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Merkezi UIStore yardımcı katmanı app.bundle.js içinde mevcut.",
+      "evidence": {}
+    },
+    {
+      "code": "virtual_table_present",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Büyük tablolar için virtualized renderTable katmanı mevcut.",
+      "evidence": {}
+    },
+    {
+      "code": "virtual_actions_present",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "+100 / tümünü göster / sıfırla eylemleri bağlı.",
+      "evidence": {}
+    },
+    {
+      "code": "ui_state_panel_present",
+      "status": "warn",
+      "severity": "warning",
+      "detail": "UI State paneli template içinde mevcut.",
+      "evidence": {}
+    },
+    {
+      "code": "ui_state_endpoint_calls",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Frontend UI State endpointlerini çağırıyor.",
+      "evidence": {}
+    },
+    {
+      "code": "virtual_css_present",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Virtual table yardımcı CSS sınıfları mevcut.",
+      "evidence": {}
+    },
+    {
+      "code": "render_table_uses_virtual",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "renderTable fonksiyonu büyük veri setlerinde virtual table katmanına yönlendiriliyor.",
+      "evidence": {}
+    },
+    {
+      "code": "no_document_write",
+      "status": "pass",
+      "severity": "notice",
+      "detail": "document.write kullanımı yok; CSP ve UI performans açısından temiz.",
+      "evidence": {}
+    }
+  ],
+  "summary": {
+    "ok": true,
+    "score": 92,
+    "warnings": 1,
+    "failures": 0,
+    "message": "UI state/virtualization katmanı hazır."
+  }
+}

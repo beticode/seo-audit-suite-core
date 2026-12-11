@@ -146,6 +146,43 @@ def csp_directives(csp_value: str) -> set[str]:
     return dirs
 
 
+def csp_directive_map(csp_value: str) -> dict[str, list[str]]:
+    """Parse a CSP header into {directive: [source tokens]} (first occurrence wins, per spec)."""
+    result: dict[str, list[str]] = {}
+    for part in (csp_value or "").split(";"):
+        tokens = part.strip().split()
+        if not tokens:
+            continue
+        name = tokens[0].lower()
+        if name not in result:
+            result[name] = [t.lower() for t in tokens[1:]]
+    return result
+
+
+def csp_script_weakness(csp_value: str) -> tuple[bool, bool]:
+    """(unsafe_inline, unsafe_eval) for SCRIPT execution only.
+
+    Only script-src / script-src-elem / script-src-attr (falling back to default-src)
+    decide whether inline scripts run. 'unsafe-inline' in style-src is a low-risk,
+    common setting and is not reported here. A nonce, hash or 'strict-dynamic' makes
+    browsers ignore 'unsafe-inline' (CSP Level 2+), so it is not counted as weak then.
+    """
+    directives = csp_directive_map(csp_value)
+    script_keys = [k for k in ("script-src", "script-src-elem", "script-src-attr") if k in directives]
+    if not script_keys and "default-src" in directives:
+        script_keys = ["default-src"]
+    unsafe_inline = False
+    unsafe_eval = False
+    for key in script_keys:
+        sources = directives[key]
+        neutralised = any(t.startswith("'nonce-") or t.startswith("'sha256-") or t.startswith("'sha384-") or t.startswith("'sha512-") or t == "'strict-dynamic'" for t in sources)
+        if "'unsafe-inline'" in sources and not neutralised:
+            unsafe_inline = True
+        if "'unsafe-eval'" in sources:
+            unsafe_eval = True
+    return unsafe_inline, unsafe_eval
+
+
 def get_http_version(response: Any) -> str:
     version = getattr(getattr(response, "raw", None), "version", None)
     mapping = {10: "HTTP/1.0", 11: "HTTP/1.1", 20: "HTTP/2", 30: "HTTP/3"}
@@ -168,6 +205,61 @@ def extract_parameter_keys(url: str) -> list[str]:
         if key:
             keys.append(key)
     return keys
+
+
+# Mixed content = an HTTPS page that LOADS a sub-resource over plain HTTP.
+# Ordinary navigation links (<a href="http://...">), canonical/alternate links,
+# XML namespaces (xmlns="http://www.w3.org/...") and form actions are NOT mixed
+# content; form actions have their own "insecure_form_actions" check.
+MIXED_CONTENT_SRC_TAGS = {
+    "img": ("src", "srcset", "data-src"),
+    "source": ("src", "srcset"),
+    "script": ("src",),
+    "iframe": ("src",),
+    "frame": ("src",),
+    "embed": ("src",),
+    "audio": ("src",),
+    "video": ("src", "poster"),
+    "track": ("src",),
+    "object": ("data",),
+    "input": ("src",),  # <input type="image">
+}
+MIXED_CONTENT_LINK_RELS = {
+    "stylesheet", "icon", "shortcut", "apple-touch-icon", "apple-touch-icon-precomposed",
+    "mask-icon", "preload", "modulepreload", "prefetch", "manifest",
+}
+_CSS_HTTP_URL_RE = re.compile(r"url\(\s*['\"]?(http://[^'\")\s]+)", re.I)
+_CSS_HTTP_IMPORT_RE = re.compile(r"@import\s+['\"](http://[^'\"]+)", re.I)
+
+
+def _http_urls_in_attr(value: str, is_srcset: bool) -> list[str]:
+    value = (value or "").strip()
+    if not value:
+        return []
+    candidates = [part.strip().split()[0] for part in value.split(",") if part.strip()] if is_srcset else [value]
+    return [c for c in candidates if c.lower().startswith("http://")]
+
+
+def find_mixed_content_resources(soup: BeautifulSoup) -> list[str]:
+    """Return HTTP sub-resource URLs that an HTTPS page would load (deduplicated, in order)."""
+    found: list[str] = []
+    for tag_name, attrs in MIXED_CONTENT_SRC_TAGS.items():
+        for el in soup.find_all(tag_name):
+            for attr in attrs:
+                found.extend(_http_urls_in_attr(str(el.get(attr) or ""), attr.endswith("srcset")))
+    for el in soup.find_all("link"):
+        rels = el.get("rel") or []
+        if isinstance(rels, str):
+            rels = rels.split()
+        if {str(r).lower() for r in rels} & MIXED_CONTENT_LINK_RELS:
+            found.extend(_http_urls_in_attr(str(el.get("href") or ""), False))
+    for el in soup.find_all(style=True):
+        found.extend(_CSS_HTTP_URL_RE.findall(str(el.get("style") or "")))
+    for el in soup.find_all("style"):
+        css = el.get_text() or ""
+        found.extend(_CSS_HTTP_URL_RE.findall(css))
+        found.extend(_CSS_HTTP_IMPORT_RE.findall(css))
+    return list(dict.fromkeys(found))
 
 
 def apply_initial_security_cache_headers(page: PageResult, response: Any) -> None:
@@ -199,8 +291,7 @@ def apply_initial_security_cache_headers(page: PageResult, response: Any) -> Non
     page.csp_report_only_found = bool(csp_ro)
     csp_text = " ".join([csp_header, csp_ro]).lower()
     csp_dirs = csp_directives(csp_header)
-    page.csp_unsafe_inline = "'unsafe-inline'" in csp_text or "unsafe-inline" in csp_text
-    page.csp_unsafe_eval = "'unsafe-eval'" in csp_text or "unsafe-eval" in csp_text
+    page.csp_unsafe_inline, page.csp_unsafe_eval = csp_script_weakness(csp_header)
     page.csp_missing_default_src = bool(page.csp_found and "default-src" not in csp_dirs)
     page.csp_missing_frame_ancestors = bool(page.csp_found and "frame-ancestors" not in csp_dirs)
     page.csp_missing_object_src = bool(page.csp_found and "object-src" not in csp_dirs)

@@ -545,8 +545,8 @@ def _jobs_diagnostics_snapshot() -> dict[str, Any]:
                     "job_id": jid,
                     "status": w.web_status,
                     "progress": w.web_progress,
-                    "started_at_ts": w.started_at_ts,
-                    "finished_at_ts": w.finished_at_ts,
+                    "started_at_ts": getattr(w, "started_at_ts", None),
+                    "finished_at_ts": getattr(w, "finished_at_ts", None),
                     "error": bool(w.web_error),
                 }
                 for jid, w in list(JOBS.items())[-30:]

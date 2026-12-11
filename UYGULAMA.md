@@ -1,4 +1,4 @@
-# SEO Audit Core 1.3.2 Kullanımı
+# SEO Audit Core 1.3.4 Kullanımı
 
 ## Denetim başlatma
 

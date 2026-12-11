@@ -19,23 +19,20 @@
         </div>
       </div>
       <nav class="main-tabs core-topnav" aria-label="Üst menü">
-        <button type="button" class="tab active" data-page="dashboard" data-title="Genel Bakış" data-subtitle="Tarama durumu, skorlar ve öncelikli aksiyonlar">Genel Bakış</button>
-        <button type="button" class="tab" data-page="audit" data-title="Teknik Denetim" data-subtitle="Tarama, indexleme, mimari, durum kodları ve erişilebilirlik">Teknik Denetim</button>
-        <button type="button" class="tab" data-page="seo" data-title="İçerik ve SEO" data-subtitle="On-page, içerik, schema, görseller ve uluslararası SEO">İçerik ve SEO</button>
-        <button type="button" class="tab" data-page="siteindex" data-title="Site Index Debug" data-subtitle="site: sorguları ve index sinyalleri">Site Index Debug</button>
-        <button type="button" class="tab" data-page="indexnow" data-title="IndexNow" data-subtitle="Bing ve katılımcı motorlara isteğe bağlı URL bildirimi">IndexNow</button>
-        <button type="button" class="tab" data-page="report" data-title="Rapor" data-subtitle="Bulgular, önem dereceleri ve dışa aktarma">Rapor</button>
-        <button type="button" class="tab" data-page="recent" data-title="Geçmiş" data-subtitle="Önceki taramalar ve değişim karşılaştırmaları">Geçmiş</button>
-        <button type="button" class="tab" data-page="projects" data-title="Projeler" data-subtitle="Site profilleri, segmentler ve tarama ayarları">Projeler</button>
-        <button type="button" class="tab" data-page="batch" data-title="Kuyruk" data-subtitle="Birden fazla URL veya projeyi sıraya alın">Kuyruk</button>
-        <button type="button" class="tab" data-page="settings" data-title="Ayarlar" data-subtitle="Crawler, analiz, rapor ve arayüz tercihleri">Ayarlar</button>
-        <button type="button" class="tab" data-page="help" data-title="Yardım" data-subtitle="Kontrol sözlüğü ve kullanım rehberi">Yardım</button>
+        <button type="button" class="tab active" data-page="dashboard" data-title="Özet" data-subtitle="Durum, en önemli işler ve genel görünüm">Özet</button>
+        <button type="button" class="tab" data-page="actions" data-title="Yapılacaklar" data-subtitle="Öncelik, sorumlu ve efora göre görev listesi">Yapılacaklar</button>
+        <button type="button" class="tab" data-page="findings" data-title="Bulgular" data-subtitle="Teknik, içerik, erişilebilirlik ve performans bulguları">Bulgular</button>
+        <button type="button" class="tab" data-page="pages" data-title="Sayfalar" data-subtitle="Sayfa gezgini, dağılımlar ve tüm URL'ler">Sayfalar</button>
+        <button type="button" class="tab" data-page="report" data-title="Geçmiş ve Rapor" data-subtitle="Rapor, dışa aktarma, trend ve geçmiş taramalar">Geçmiş ve Rapor</button>
+        <details class="nav-tools"><summary class="tab" aria-label="Araçlar menüsü">Araçlar ▾</summary><div class="nav-tools-panel"><button type="button" class="tab tool" data-page="projects" data-title="Projeler" data-subtitle="Site profilleri, segmentler ve tarama ayarları">Projeler</button><button type="button" class="tab tool" data-page="batch" data-title="Kuyruk" data-subtitle="Birden fazla URL veya projeyi sıraya alın">Kuyruk</button><button type="button" class="tab tool" data-page="siteindex" data-title="Site Index Debug" data-subtitle="site: sorguları ve index sinyalleri">Site Index Debug</button><button type="button" class="tab tool" data-page="indexnow" data-title="IndexNow" data-subtitle="Bing ve katılımcı motorlara isteğe bağlı URL bildirimi">IndexNow</button></div></details>
+        <button type="button" class="tab tab-icon" data-page="settings" data-title="Ayarlar" data-subtitle="Crawler, analiz, rapor ve arayüz tercihleri" title="Ayarlar" aria-label="Ayarlar">⚙</button>
+        <button type="button" class="tab tab-icon" data-page="help" data-title="Yardım" data-subtitle="Kontrol sözlüğü ve kullanım rehberi" title="Yardım" aria-label="Yardım">?</button>
       </nav>
     </div>
     <div class="core-header-actions">
       <div class="core-header-copy">
-        <strong id="workspaceTitle">Genel Bakış</strong>
-        <span id="workspaceSubtitle">Tarama durumu, skorlar ve öncelikli aksiyonlar</span>
+        <strong id="workspaceTitle">Özet</strong>
+        <span id="workspaceSubtitle">Durum, en önemli işler ve genel görünüm</span>
       </div>
       <span class="core-privacy-chip"><span></span>Yerel analiz</span>
       <button type="button" id="focusAuditBtn" class="secondary">Yeni Denetim</button>
@@ -97,12 +94,12 @@
         <div id="dashboardContent" class="hero-empty core-empty-state"><div class="core-empty-icon">◎</div><h3>İlk denetiminizi başlatın</h3><p>URL alanına site adresini girin ve “Denetimi Başlat” düğmesine basın.</p></div>
       </section>
 
-      <section id="audit" class="page"><div class="page-heading compact-page-heading"><h2>Teknik Denetim</h2></div><div class="sub-tabs" id="auditSubtabs"></div><div id="auditContent" class="hero-empty">Önce denetim başlatın.</div></section>
-      <section id="seo" class="page"><div class="page-heading compact-page-heading"><h2>İçerik ve SEO</h2></div><div class="sub-tabs" id="seoSubtabs"></div><div id="seoContent" class="hero-empty">Önce denetim başlatın.</div></section>
       <section id="siteindex" class="page"><div class="page-heading compact-page-heading"><h2>Site Index Debug</h2></div><div id="siteIndexContent" class="hero-empty">Önce denetim başlatın.</div></section>
       <section id="indexnow" class="page"><div class="page-heading compact-page-heading"><h2>IndexNow Bildirim Merkezi</h2></div><div id="indexNowContent" class="hero-empty">IndexNow durumu yükleniyor…</div></section>
-      <section id="report" class="page"><div class="page-heading compact-page-heading"><h2>Rapor</h2></div><div id="reportContent" class="hero-empty">Önce denetim başlatın.</div></section>
-      <section id="recent" class="page"><div class="page-heading compact-page-heading"><h2>Tarama Geçmişi</h2></div><div id="recentContent" class="hero-empty">Son taramalar yükleniyor…</div></section>
+      <section id="actions" class="page"><div class="page-heading compact-page-heading"><h2>Yapılacaklar</h2></div><div id="actionsContent" class="hero-empty">Önce denetim başlatın.</div></section>
+      <section id="findings" class="page"><div class="page-heading compact-page-heading"><h2>Bulgular</h2></div><div class="sub-tabs grouped" id="findingsSubtabs"></div><div id="findingsViews" class="hero-empty">Önce denetim başlatın.</div><div id="issueListContent" class="is-hidden"></div><div id="auditContent" class="hero-empty is-hidden">Önce denetim başlatın.</div><div id="seoContent" class="hero-empty is-hidden">Önce denetim başlatın.</div></section>
+      <section id="pages" class="page"><div class="page-heading compact-page-heading"><h2>Sayfalar</h2></div><div id="pagesViews" class="hero-empty">Önce denetim başlatın.</div><div id="pagesTable"></div></section>
+      <section id="report" class="page"><div class="page-heading compact-page-heading"><h2>Geçmiş ve Rapor</h2></div><div class="sub-tabs" id="reportSubtabs"></div><div id="reportContent" class="hero-empty">Önce denetim başlatın.</div><div id="trendContent" class="is-hidden"></div><div id="recentContent" class="hero-empty is-hidden">Son taramalar yükleniyor…</div></section>
       <section id="projects" class="page"><div class="page-heading compact-page-heading"><h2>Projeler</h2></div><div class="sub-tabs" id="projectSubtabs"></div><div id="projectContent" class="hero-empty">Proje ayarları yükleniyor…</div></section>
       <section id="batch" class="page"><div class="page-heading compact-page-heading"><h2>Kuyruk</h2></div><div class="sub-tabs" id="batchSubtabs"></div><div id="batchContent" class="hero-empty">Toplu tarama kuyruğu yükleniyor…</div></section>
       <section id="packs" class="page"><div class="page-heading compact-page-heading"><h2>Rapor Paketleri</h2></div><div class="sub-tabs" id="packSubtabs"></div><div id="packContent" class="hero-empty">Rapor paketleri yükleniyor…</div></section>

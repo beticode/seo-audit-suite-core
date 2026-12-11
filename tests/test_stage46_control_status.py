@@ -133,7 +133,7 @@ class Stage46ControlStatusTest(unittest.TestCase):
         # APP_VERSION definition moved to core/app_settings.py during the
         # web_app.py decomposition; web_app now imports it.
         app_settings = (ROOT / "core" / "app_settings.py").read_text(encoding="utf-8")
-        self.assertIn('APP_VERSION = "1.3.2-core-policy-v3.1"', app_settings)
+        self.assertIn('APP_VERSION = "1.3.4-core-policy-v3.1"', app_settings)
 
 
 if __name__ == "__main__":

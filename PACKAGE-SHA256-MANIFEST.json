@@ -1,8 +1,8 @@
 {
   "product": "SEO Audit Core",
-  "version": "1.3.2",
-  "generated_at": "2026-07-21T18:51:11.986638+00:00",
-  "file_count": 207,
+  "version": "1.3.4",
+  "generated_at": "2026-11-29T17:33:14.872022+00:00",
+  "file_count": 212,
   "files": [
     {
       "path": ".env.example",
@@ -26,8 +26,8 @@
     },
     {
       "path": "EDITION-MANIFEST.json",
-      "size_bytes": 4602,
-      "sha256": "23c7a16bce75381001c4ad74229637536b7586ef9282fad4ef3a6e9ce5390ccb"
+      "size_bytes": 4953,
+      "sha256": "9017fc8d255f5274702ac0a22965ff1fe8c4f5d35d33082e960c2fb5d018bc9b"
     },
     {
       "path": "INSTALL-WINDOWS.bat",
@@ -37,12 +37,12 @@
     {
       "path": "KURULUM.md",
       "size_bytes": 1367,
-      "sha256": "19870e55d8f7315f123877b2b94d9955ecceb5d69b5ac62983973413fbb46f21"
+      "sha256": "62057046396355b5e3dd9ba3953c2aedead9231114dba39671ce3aaf9a32f58f"
     },
     {
       "path": "README.md",
-      "size_bytes": 3626,
-      "sha256": "bbd8deff8adda1ee17b36170d3ddd413f263e9bc5d3681ce99d02a6d6e1dc69c"
+      "size_bytes": 5206,
+      "sha256": "c582ae607935313f8fde556720f72fc2b2f6573516248ce23175ed74b100ec73"
     },
     {
       "path": "SEOAuditSuite.spec",
@@ -62,7 +62,7 @@
     {
       "path": "UYGULAMA.md",
       "size_bytes": 2986,
-      "sha256": "5a479a764dd3ec73682def93741ab0881fea1d2a2906c8a9c5c4460bf389e878"
+      "sha256": "c28d21ebbb5a4d487a6178173bfa095db1b3fe8ad880c35e46d9ac02d2dd8471"
     },
     {
       "path": "analyzers/__init__.py",
@@ -117,7 +117,7 @@
     {
       "path": "core/app_settings.py",
       "size_bytes": 5400,
-      "sha256": "6b346b3d5993dcfa054aeca7c73fd86c8c8544921d991de597773a726101b856"
+      "sha256": "116cb26fa739ba397d012d731be6edf95f8ac9c8e8bdc3014d3f11920a46269c"
     },
     {
       "path": "core/audit_config.py",
@@ -136,8 +136,8 @@
     },
     {
       "path": "core/audit_worker.py",
-      "size_bytes": 219399,
-      "sha256": "2c0693623e0bdbd10c8992aa2d12808fcb145fe1034acf08ab08720597b05e0e"
+      "size_bytes": 219413,
+      "sha256": "9c9b06f13df0631bec3e698a6187de4b38be58c9f3b65830765b16eb99ef5278"
     },
     {
       "path": "core/control_policy.py",
@@ -215,14 +215,14 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "data/jobs/.gitkeep",
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "path": "data/jobs.db",
       "size_bytes": 20480,
       "sha256": "f185b19a10685984cb4fed006e1a3518892a4ff7376feb16479ef7d0df0545d8"
+    },
+    {
+      "path": "data/jobs/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "data/llm_cache/.gitkeep",
@@ -330,6 +330,16 @@
       "sha256": "6ed56be867d7d9897c16ac50b92ab05a766e3da33dec55e56126c85842e95384"
     },
     {
+      "path": "docs/CHANGELOG_CORE_1.3.3.md",
+      "size_bytes": 933,
+      "sha256": "0c2fa28e0721a9e84abe8eb7b8b572023fcfcac84f907ce9941b2f6b289ab375"
+    },
+    {
+      "path": "docs/CHANGELOG_CORE_1.3.4.md",
+      "size_bytes": 1937,
+      "sha256": "4b5eff3fcb78c01f3b8ae856b346d540f9676ce76b0a7add4cb52a50f5a010ae"
+    },
+    {
       "path": "docs/CHANGELOG_EDITION_UI_1.1.md",
       "size_bytes": 393,
       "sha256": "44d3fa323f911a8e11adaf48fa7c86c5a53cf6c59ddb05ee785bf0d656548fd5"
@@ -416,8 +426,8 @@
     },
     {
       "path": "frontend/audit_control_registry.py",
-      "size_bytes": 19209,
-      "sha256": "c483f7de9842e93d7ef5c69bdc3dc908f9c466aacaee981cd74382166aecd26c"
+      "size_bytes": 19223,
+      "sha256": "62c530f12277a61be9d21af0257e1e07e1e5c62faa315448c9dfb85c1c4e11fa"
     },
     {
       "path": "frontend/frontend_assets.py",
@@ -426,8 +436,8 @@
     },
     {
       "path": "frontend/frontend_lazy_modules.py",
-      "size_bytes": 5316,
-      "sha256": "eefeb6cc8a62de3960d5639cb2b55f0757517791afdb4c9e0d5c85b343e5f6aa"
+      "size_bytes": 5744,
+      "sha256": "7ab3c4db84de21a3679d0b744fc515b821aa4591fc7387d71044a2642f3cd592"
     },
     {
       "path": "frontend/frontend_state_virtualization.py",
@@ -516,13 +526,13 @@
     },
     {
       "path": "ops/qa_test_harness.py",
-      "size_bytes": 36057,
-      "sha256": "331282940ef2cf8c9f64a457d90e98b9260bd6b2781e0d9552508ef5189ea73e"
+      "size_bytes": 36136,
+      "sha256": "b01444a30fe6bd4955d987ddad6a421d99812687cf501fe48d9895b6747e4b5b"
     },
     {
       "path": "pyproject.toml",
       "size_bytes": 2457,
-      "sha256": "6a402eb568f57daea4bbcc2b6bf9ee3134c4ba4c0fd174a724b92bedfe7fc2dd"
+      "sha256": "96f93b7ff18c3e3d8c7f56eb6986d4a8208dd7e884f24f38e1f8fdb0e63988a0"
     },
     {
       "path": "pytest.ini",
@@ -771,28 +781,38 @@
     },
     {
       "path": "static/assets/app.bundle.css",
-      "size_bytes": 54872,
-      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+      "size_bytes": 57134,
+      "sha256": "45d59ac25606415b9f5f0437168c2636c38f4938008538046ffee6e4d3cb9cf1"
     },
     {
       "path": "static/assets/app.bundle.js",
-      "size_bytes": 345933,
-      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+      "size_bytes": 367356,
+      "sha256": "4aed7056b2e392a303b89b1ff48e8503a28aa6402d7059d08094709d8e3c4001"
     },
     {
       "path": "static/assets/asset-manifest.json",
-      "size_bytes": 784,
-      "sha256": "27d38a1ecbcf9c1336916dea93bc2b5ed8c925953e486707a66198498bb1a821"
+      "size_bytes": 789,
+      "sha256": "c6d1dc8e1052ce2afa00f2469516913c766a090e4bb0c90980932bf7dfd06bbb"
     },
     {
       "path": "static/assets/lazy-module-manifest.json",
-      "size_bytes": 2664,
-      "sha256": "7c6dade7309092f9e2c3e87b29701baadbbe3def79bb8806918dd2b50ab0dc9c"
+      "size_bytes": 3573,
+      "sha256": "0b1d4c4a79f57d5c33b08f1df5f41fc0fae242372d90bf77bbd10c7614f7a551"
+    },
+    {
+      "path": "static/assets/modules/charts.css",
+      "size_bytes": 23959,
+      "sha256": "e5351ffab7ab86b06be383894c2b27a2dbfefc8df8269c0f456864ac543ba540"
+    },
+    {
+      "path": "static/assets/modules/charts.js",
+      "size_bytes": 71746,
+      "sha256": "e59c640a1ad629608a1122ce021b3a32d4fea7418474f62bc6c57adc13775f31"
     },
     {
       "path": "static/assets/modules/control-registry.js",
-      "size_bytes": 52279,
-      "sha256": "1427f29681993058b0c2cff4312a12567f1fd1a7e3d71d89fef0cc30d007f223"
+      "size_bytes": 52293,
+      "sha256": "2a00bb7d1a9d7528c990a02421f157d57bab45b194d54e78a9c5307d280cc4dc"
     },
     {
       "path": "static/assets/modules/depth-and-readiness.css",
@@ -821,48 +841,53 @@
     },
     {
       "path": "static/assets/offline-asset-manifest.json",
-      "size_bytes": 2033,
-      "sha256": "967de3df0646da83d976e61fcbf4a3d38c5dae9022e9c8942b08cd4c1d53b6b6"
+      "size_bytes": 2038,
+      "sha256": "a0e555bfe8248701e13edc31af2a2c69185c065cb181d72f19c349a04e595294"
     },
     {
       "path": "static/assets/table-export-manifest.json",
       "size_bytes": 4813,
-      "sha256": "8fc6b71a84e70534015dc0b6ccd619c749801e59abdd34e969495669bb29a118"
+      "sha256": "faf1baf73c40144e59a666f1306558ce79c020d38ec50bdf08fd4fd41ac9d7ab"
     },
     {
       "path": "static/assets/table-presets-manifest.json",
       "size_bytes": 5084,
-      "sha256": "4d6ad68376468f975505007b3714ce2b2afcbbdc5053dba67357a08b678ae007"
+      "sha256": "4a0ef221a4c392e7333dcec12a5951e31f1c50331c3d28e62a11cb643b4e7646"
     },
     {
       "path": "static/assets/table-views-manifest.json",
-      "size_bytes": 4861,
-      "sha256": "90f955911a3441c9d0274764d3996d67daca86bc460f5412602d1d038ed4f7f3"
+      "size_bytes": 4888,
+      "sha256": "fc5edb8e85f03541e27fcb68f57ba0db7ed7a45259b1641d705956f2607d1f86"
     },
     {
       "path": "static/assets/team-preset-library-manifest.json",
       "size_bytes": 5800,
-      "sha256": "0cbc7b12f2778365c945999e8bd779109def62cbc1ec379d81f28baad9b49162"
+      "sha256": "375169fd7aaa8baacf73c853578f7bf6ac3c70f2da0deb62571591455df66640"
     },
     {
       "path": "static/assets/ui-performance-manifest.json",
-      "size_bytes": 8270,
-      "sha256": "e4e5cdf1050425da88738fedcbb356a42ee8bd447af4a7dbe8507af6aac1192d"
+      "size_bytes": 8309,
+      "sha256": "445bad4ac6dd785cb5f494e511faeba9cd1fc6ff1071f4cb4f3ea6299b9afbc6"
     },
     {
       "path": "static/assets/ui-state-virtualization-manifest.json",
       "size_bytes": 2936,
-      "sha256": "fb77a1c00f5d87916898bdffd5b50f9faa7087f53895312182e643e1e56db909"
+      "sha256": "29477b09f9c267747ff213a6e179c53e55e41eefb596886cfa1f2b7ba937dc5f"
     },
     {
       "path": "templates/index.html",
-      "size_bytes": 12803,
-      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+      "size_bytes": 13383,
+      "sha256": "e726ed7e6729f71339f6ef4a8059e0149d92100ca737558cb65abf3747139688"
+    },
+    {
+      "path": "tests/test_134_navigation.py",
+      "size_bytes": 3378,
+      "sha256": "e0f0f8a97c7378c0e7be0c9bece26a65e82a0d085d1c4732d885a15a5f8aeb25"
     },
     {
       "path": "tests/test_core_120_contract.py",
       "size_bytes": 1236,
-      "sha256": "1405804d218d16f06e1d55bbb400caab69c4de473745dc4fffa8ab5146dd3fe6"
+      "sha256": "6fefe2618f14599eb41d393a20ff7ef5530c75b049980a266c12402c60bf4146"
     },
     {
       "path": "tests/test_core_122_live_progress.py",
@@ -912,7 +937,7 @@
     {
       "path": "tests/test_stage34_endpoints.py",
       "size_bytes": 1686,
-      "sha256": "e874c56be4c88a0f6070fae45459f6baddb8b352b1568ce71a1db65401112091"
+      "sha256": "93255a43d4927ab91f8565c5c399aaa6e80fe26bea9461473372f185689e3f56"
     },
     {
       "path": "tests/test_stage35_modularization.py",
@@ -966,13 +991,13 @@
     },
     {
       "path": "tests/test_stage45_menu_groups.py",
-      "size_bytes": 1476,
-      "sha256": "9c078b342c4ea89bd3e20a080a2447a6e55821f08a0d21483b766e88fc3beabb"
+      "size_bytes": 1482,
+      "sha256": "3871ba5b9840ae38a4819e35c8a0018da976aded069879833b4ee84e07640bef"
     },
     {
       "path": "tests/test_stage46_control_status.py",
       "size_bytes": 5731,
-      "sha256": "36f5645342a7e2a46ecab7dbb950141879b711fc147c071857b6739224b3b768"
+      "sha256": "c8566f29b5fca33ba14df6d0f30a9b358d98ecd11c17483a07472f58ce5c2232"
     },
     {
       "path": "tests/test_stage47_backend_control_registry.py",
@@ -982,7 +1007,7 @@
     {
       "path": "tests/test_stage48_route_blueprints.py",
       "size_bytes": 1466,
-      "sha256": "544351f9f576a1b7cb7bb93499d068f62fd7f39f44708873b6e9f849ba0456cd"
+      "sha256": "6aa4ebdf52374b4becf1df51dd21cd180b19b1f7a76746327e2801251db5f67d"
     },
     {
       "path": "tests/test_stage49_unified_llm_client.py",
@@ -1007,7 +1032,7 @@
     {
       "path": "tests/test_stage53_recent_reports.py",
       "size_bytes": 1065,
-      "sha256": "7c69820fb3b8e43db0b5dbe4854619e6381bb729b5003be09fd5d0c3ddfb457a"
+      "sha256": "dd2fa707bec4e232b1aba4874bf1edafae80def4a6244c400cd241e69b44ce4e"
     },
     {
       "path": "tests/test_stage54_google_oauth_ui.py",
@@ -1036,8 +1061,8 @@
     },
     {
       "path": "web_app.py",
-      "size_bytes": 30311,
-      "sha256": "984ab2be5b41a741c4740214a2293234a7c4fa18bb2fea4a3aa3c2207d7f8d09"
+      "size_bytes": 30347,
+      "sha256": "e7aff2d46cd219420f31f3bd203be2936aeb7adc3c71b29913d227135468d74a"
     }
   ]
 }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from analyzers.accessibility_static_analyzer import analyze_accessibility_signals_from_soup
 from analyzers.accessibility_static_analyzer import apply_accessibility_signals_to_page
+from analyzers.accessibility_static_analyzer import form_control_has_label
 from analyzers.content_quality_analyzer import cleaned_text_from_node
 from analyzers.content_quality_analyzer import tokenize_words
 from analyzers.content_trust_analyzer import apply_content_quality_and_trust_signals
@@ -13,6 +14,7 @@ from analyzers.security_privacy_analyzer import apply_consent_signals
 from analyzers.security_privacy_analyzer import apply_initial_security_cache_headers
 from analyzers.security_privacy_analyzer import apply_resource_signals
 from analyzers.security_privacy_analyzer import apply_security_privacy_score
+from analyzers.security_privacy_analyzer import find_mixed_content_resources
 from analyzers.structured_data_analyzer import apply_structured_data_signals
 from analyzers.technical_seo_analyzer import path_depth_for_url
 from bs4 import BeautifulSoup
@@ -96,6 +98,22 @@ import time
 import traceback
 from core.app_settings import ACCESSIBILITY_ALLOWED_MODES, ACCESSIBILITY_DEFAULT_MODE, ANALYTICS_ALLOWED_MODES, ANALYTICS_DEFAULT_MODE, AUTHORITY_SERP_ALLOWED_BACKLINK_PROVIDERS, AUTHORITY_SERP_ALLOWED_MODES, AUTHORITY_SERP_ALLOWED_SERP_PROVIDERS, AUTHORITY_SERP_DEFAULT_MODE, AUTHORITY_SERP_MAX_CSV_ROWS, BASE_DIR, CRAWL_DELAY, DEFAULT_TIMEOUT, DEFAULT_USER_AGENT, GA4_DEFAULT_DAYS, GSC_DEFAULT_DAYS, GSC_INSPECTION_MAX_DEFAULT, HISTORY_DIR, INDEX_ENGINES, JOB_STORE, LLM_ALLOWED_MODES, LLM_CACHE_DIR, LLM_SOURCE_FETCH_LIMIT, LLM_SOURCE_TEXT_LIMIT, LOGGER, MAX_CRAWL_DELAY, MAX_QUEUE_MULTIPLIER, MAX_REDIRECTS, MIN_CRAWL_DELAY, RENDER_ALLOWED_MODES, RENDER_DEFAULT_MODE, RENDER_DEFAULT_TIMEOUT_MS, RENDER_DEFAULT_WAIT_MS, RENDER_MAX_PAGES_DEFAULT, REPORT_CONTENT_SECTIONS, REPORT_CRITICAL_SECTIONS, REPORT_DEVELOPER_SECTIONS, REPORT_PRIORITY_CATEGORY_WEIGHT, REPORT_PRIORITY_SEVERITY_WEIGHT, REQUEST_TIMEOUT, SECURITY_PRIVACY_ALLOWED_MODES, SECURITY_PRIVACY_DEFAULT_MODE, SERP_DEFAULT_COUNTRY, SERP_DEFAULT_DEVICE, SERP_DEFAULT_ENGINE, SERP_MAX_KEYWORDS_DEFAULT, TRACKING_PARAM_KEYS
 from core.audit_helpers import build_llm_prompt, classify_request_exception, clean_for_prompt, contrast_ratio, decode_response_content, domain_key, extract_inline_style_map, extract_parameter_keys, gsc_auth_headers, hex_to_rgb, llm_cache_key, llm_model_default, normalize_gsc_site_url, normalized_base_path_url, safe_counter_value, safe_float, safe_int, safe_local_path, walk_dom_metrics
+
+
+def is_non_html_resource(page: PageResult) -> bool:
+    """Başarılı (2xx/3xx) ama HTML olmayan yanıtları işaretler (ör. sitemap.xml).
+
+    Bu kaynaklar sayfa listesine alınmaz; böylece title/H1/meta/viewport gibi
+    HTML'e özgü kontroller yanlış pozitif üretmez. Hata yanıtları (4xx/5xx) ve
+    istek hataları listede kalır ki kırık URL kontrolleri çalışmaya devam etsin.
+    """
+    status = page.status_code
+    if status is None or status >= 400:
+        return False
+    content_type = (page.content_type or "").lower()
+    if "html" in content_type:
+        return False
+    return True
 
 
 class AuditWorker:
@@ -327,6 +345,7 @@ class AuditWorker:
             "discovered": safe_counter_value(self.crawl_stats, "discovered"),
             "queue_peak": safe_counter_value(self.crawl_stats, "queue_peak"),
             "skipped_robots": safe_counter_value(self.crawl_stats, "skipped_robots"),
+            "skipped_non_html": safe_counter_value(self.crawl_stats, "skipped_non_html"),
             "skipped_unsafe": safe_counter_value(self.crawl_stats, "skipped_unsafe"),
             "fetch_errors": safe_counter_value(self.crawl_stats, "fetch_errors"),
             "timeouts": safe_counter_value(self.crawl_stats, "timeouts"),
@@ -546,11 +565,7 @@ class AuditWorker:
         for inp in inputs:
             if inp.get('type') in {'hidden','submit','button','reset'}:
                 continue
-            iid = inp.get('id')
-            labelled = bool(inp.get('aria-label') or inp.get('aria-labelledby'))
-            if iid and soup.find('label', attrs={'for': iid}):
-                labelled = True
-            if not labelled:
+            if not form_control_has_label(inp, soup):
                 page.form_label_issues += 1
         for form in soup.find_all('form'):
             action = (form.get('action') or '').strip()
@@ -577,7 +592,9 @@ class AuditWorker:
         page.service_worker_found = "serviceworker" in html_lower or "navigator.serviceworker.register" in html_lower
         page.maskable_icon_found = "maskable" in html_lower
 
-        page.mixed_content_count = len(re.findall(r"=[\"\']http://", html_lower)) if page.is_https else 0
+        mixed_urls = find_mixed_content_resources(soup) if page.is_https else []
+        page.mixed_content_count = len(mixed_urls)
+        page.mixed_content_urls = " | ".join(mixed_urls[:10])
         page.third_party_domains_count = len(third_party_domains)
         page.third_party_domains = ", ".join(sorted(third_party_domains)[:20])
 
@@ -761,7 +778,13 @@ class AuditWorker:
                 page.crawl_source = source
                 if page.load_time_ms is None:
                     page.load_time_ms = fetch_ms
-                pages.append(page)
+                if is_non_html_resource(page):
+                    # sitemap.xml, RSS/Atom, PDF vb. HTML belge değildir; title/H1/meta/head
+                    # kontrollerine sokulmaz. 4xx/5xx yanıtlar hata kontrolleri için listede kalır.
+                    self._stat("skipped_non_html")
+                    self._log(f"HTML olmayan kaynak sayfa analizinden çıkarıldı: {final} ({page.content_type or 'içerik türü yok'})")
+                else:
+                    pages.append(page)
                 all_links.extend(links)
                 all_images.extend(images)
 
@@ -1250,7 +1273,7 @@ class AuditWorker:
         ))
         dup_title_rows = [{"URL": p.final_url, "Title": p.title, "Uzunluk": p.title_length, "Grup Boyutu": title_counter[p.title]} for p in pages if p.title and title_counter[p.title] > 1]
         add(build_issue_group(
-            "duplicate_title", "warning", "SEO", "On-Page", "Duplicate title", "Aynı title birden fazla sayfada kullanıldığında konu ayrımı zayıflar.", "Her sayfa için benzersiz title yaz ve sayfa niyetini ayır.", ["URL", "Title", "Uzunluk", "Grup Boyutu"], dup_title_rows, dup_title_rows[0]["Title"] if dup_title_rows else ""
+            "duplicate_title", "warning", "SEO", "On-Page", "Tekrarlanan başlık (title)", "Aynı title birden fazla sayfada kullanıldığında konu ayrımı zayıflar.", "Her sayfa için benzersiz title yaz ve sayfa niyetini ayır.", ["URL", "Title", "Uzunluk", "Grup Boyutu"], dup_title_rows, dup_title_rows[0]["Title"] if dup_title_rows else ""
         ))
         add(build_issue_group(
             "missing_meta", "warning", "SEO", "On-Page", "Meta description eksik", "Meta description CTR üzerinde dolaylı etkiye sahiptir.", "Her önemli sayfa için açıklayıcı meta description ekle.", ["URL", "Title", "Meta Len"],
@@ -1258,7 +1281,7 @@ class AuditWorker:
         ))
         dup_meta_rows = [{"URL": p.final_url, "Meta Description": p.meta_description, "Uzunluk": p.meta_description_length, "Grup Boyutu": meta_counter[p.meta_description]} for p in pages if p.meta_description and meta_counter[p.meta_description] > 1]
         add(build_issue_group(
-            "duplicate_meta", "notice", "SEO", "On-Page", "Duplicate meta description", "Aynı açıklama farklı niyetleri ayrıştıramaz.", "Sayfa amacına göre özgün description kullan.", ["URL", "Meta Description", "Uzunluk", "Grup Boyutu"], dup_meta_rows, dup_meta_rows[0]["Meta Description"] if dup_meta_rows else ""
+            "duplicate_meta", "notice", "SEO", "On-Page", "Tekrarlanan meta açıklama", "Aynı açıklama farklı niyetleri ayrıştıramaz.", "Sayfa amacına göre özgün description kullan.", ["URL", "Meta Description", "Uzunluk", "Grup Boyutu"], dup_meta_rows, dup_meta_rows[0]["Meta Description"] if dup_meta_rows else ""
         ))
         add(build_issue_group(
             "missing_h1", "warning", "SEO", "On-Page", "H1 eksik", "H1 içeriğin ana konusunu netleştirir.", "Sayfa ana konusu için tek bir H1 ekle.", ["URL", "Title", "H1 Sayısı", "İlk H2"],
@@ -1326,7 +1349,7 @@ class AuditWorker:
             [{"URL": p.final_url, "Depth": p.depth, "Title": p.title or "-"} for p in pages if p.depth >= 4],
         ))
         add(build_issue_group(
-            "broken_internal_links", "error", "SEO", "Links", "Broken internal links", "Kırık iç linkler tarama ve kullanıcı deneyimini bozar.", "Hedef URL'leri düzelt veya kaldır.", ["Kaynak", "Hedef", "Text", "Kod"],
+            "broken_internal_links", "error", "SEO", "Links", "Kırık iç linkler", "Kırık iç linkler tarama ve kullanıcı deneyimini bozar.", "Hedef URL'leri düzelt veya kaldır.", ["Kaynak", "Hedef", "Text", "Kod"],
             [{"Kaynak": l.source_url, "Hedef": l.target_url, "Text": l.text or "-", "Kod": l.status_code or "-"} for l in links if l.scope == "Internal" and l.broken == "Yes"],
         ))
         add(build_issue_group(
@@ -1350,8 +1373,8 @@ class AuditWorker:
             [{"URL": p.final_url, "Title": p.title or "-", "Tracker": p.tracker_script_count, "Domains": p.tracker_domains or "-"} for p in pages if p.tracker_script_count > 0 and not p.cookie_consent_found],
         ))
         add(build_issue_group(
-            "mixed_content", "error", "Pagespeed", "Security", "Mixed content", "HTTPS sayfada HTTP kaynaklar güvenlik ve render sorunları yaratır.", "Tüm kaynakları HTTPS üzerinden servis et.", ["URL", "Mixed Count"],
-            [{"URL": p.final_url, "Mixed Count": p.mixed_content_count} for p in pages if p.mixed_content_count > 0],
+            "mixed_content", "error", "Pagespeed", "Security", "Mixed content", "HTTPS sayfada HTTP kaynaklar güvenlik ve render sorunları yaratır.", "Tüm kaynakları HTTPS üzerinden servis et.", ["URL", "Mixed Count", "HTTP Kaynaklar"],
+            [{"URL": p.final_url, "Mixed Count": p.mixed_content_count, "HTTP Kaynaklar": p.mixed_content_urls or "-"} for p in pages if p.mixed_content_count > 0],
         ))
         if self.security_privacy_mode != "off":
             security_low_rows = [{"URL": p.final_url, "Score": p.security_header_score, "Missing": p.security_missing_headers or "-", "Summary": p.security_privacy_summary or "-"} for p in pages if "html" in (p.content_type or "") and p.security_header_score < 80]
@@ -1562,7 +1585,7 @@ class AuditWorker:
         h1_counter = Counter([p.first_h1 for p in pages if p.first_h1])
         dup_h1_rows = [{"URL": p.final_url, "H1": p.first_h1, "Grup Boyutu": h1_counter[p.first_h1], "Title": p.title or "-"} for p in pages if p.first_h1 and h1_counter[p.first_h1] > 1]
         add(build_issue_group(
-            "duplicate_h1", "notice", "SEO", "On-Page", "Duplicate H1", "Aynı H1 birden fazla sayfada kullanıldığında konu ayrımı zayıflar.", "Her sayfanın H1'ını o URL'nin niyetine göre özgünleştir.", ["URL", "H1", "Grup Boyutu", "Title"], dup_h1_rows
+            "duplicate_h1", "notice", "SEO", "On-Page", "Tekrarlanan H1", "Aynı H1 birden fazla sayfada kullanıldığında konu ayrımı zayıflar.", "Her sayfanın H1'ını o URL'nin niyetine göre özgünleştir.", ["URL", "H1", "Grup Boyutu", "Title"], dup_h1_rows
         ))
         title_h1_rows = [{"URL": p.final_url, "Title": p.title or "-", "H1": p.first_h1 or "-", "Benzerlik": round(p.h1_title_similarity, 2)} for p in pages if p.title and p.first_h1 and p.h1_title_similarity < 0.25]
         add(build_issue_group(

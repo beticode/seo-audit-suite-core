@@ -275,6 +275,7 @@ class PageResult:
     service_worker_found: bool = False
     maskable_icon_found: bool = False
     mixed_content_count: int = 0
+    mixed_content_urls: str = ""
     third_party_domains_count: int = 0
     third_party_domains: str = ""
     cache_control: str = ""

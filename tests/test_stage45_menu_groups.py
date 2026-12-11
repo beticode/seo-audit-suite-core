@@ -12,7 +12,7 @@ class CoreTopNavigationTest(unittest.TestCase):
     def test_top_navigation_primary_pages(self):
         nav=self.html.split('<nav class="main-tabs core-topnav"',1)[1].split('</nav>',1)[0]
         pages=re.findall(r'data-page="([^"]+)"',nav)
-        self.assertEqual(pages,['dashboard','audit','seo','siteindex','indexnow','report','recent','projects','batch','settings','help'])
+        self.assertEqual(pages,['dashboard','actions','findings','pages','report','projects','batch','siteindex','indexnow','settings','help'])
 
     def test_enterprise_pages_are_not_visible_navigation(self):
         nav=self.html.split('<nav class="main-tabs core-topnav"',1)[1].split('</nav>',1)[0]

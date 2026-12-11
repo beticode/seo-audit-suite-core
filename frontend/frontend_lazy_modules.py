@@ -10,6 +10,8 @@ MODULE_DEFINITIONS: list[dict[str, Any]] = [
     {"id": "core", "path": "static/assets/modules/route-core.js", "routes": ["dashboard", "audit", "seo", "pagespeed", "report", "settings"], "description": "Dashboard, audit, SEO, PageSpeed and report route activation metadata.", "budget_gzip_bytes": 16_000},
     {"id": "workflow", "path": "static/assets/modules/route-workflow.js", "routes": ["projects", "batch", "packs"], "description": "Project, batch queue and report-pack workflow route activation metadata.", "budget_gzip_bytes": 16_000},
     {"id": "admin", "path": "static/assets/modules/route-admin.js", "routes": ["desktop", "exe", "shell", "local", "production", "assets", "offline", "uibudget", "lazy", "recovery", "qa", "uistate", "tableviews", "tableexport", "tablepresets", "presetlibrary"], "description": "Local admin, packaging, QA, recovery, UI state and diagnostics route activation metadata.", "budget_gzip_bytes": 18_000},
+    {"id": "charts", "path": "static/assets/modules/charts.js", "routes": ["charts"], "description": "Grafikler sayfası: inline SVG grafik bileşenleri; harici kütüphane ve ağ çağrısı yok.", "budget_gzip_bytes": 30_000},
+    {"id": "charts-css", "path": "static/assets/modules/charts.css", "routes": ["charts"], "description": "Grafikler sayfası stilleri (CSP uyumlu, inline style yok).", "budget_gzip_bytes": 12_000},
     {"id": "control-registry", "path": "static/assets/modules/control-registry.js", "routes": ["audit", "seo", "pagespeed", "report", "settings"], "description": "Static fallback snapshot for /api/control-registry; backend is the canonical source.", "budget_gzip_bytes": 45_000},
 ]
 MANIFEST_PATH = "static/assets/lazy-module-manifest.json"

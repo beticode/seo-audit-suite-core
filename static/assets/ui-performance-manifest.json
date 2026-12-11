@@ -1,6 +1,6 @@
 {
   "stage": "stage28-ui-performance-budget",
-  "generated_at": 1784483483,
+  "generated_at": 1795973594,
   "ok": true,
   "score": 94,
   "summary": "UI asset bütçeleri genel olarak sağlıklı; bundle boyutları ve offline/CSP uyumlu yapı korunuyor.",
@@ -20,46 +20,46 @@
     "css": {
       "exists": true,
       "path": "static/assets/app.bundle.css",
-      "size_bytes": 39797,
-      "gzip_bytes": 8811,
-      "line_count": 263,
-      "sha256": "9d3ab2282d15ec706c7c715d8743249c754a8a4dc25c9f61a1efa34bbd1590b3",
-      "modified_at": 1784482131.069602
+      "size_bytes": 57134,
+      "gzip_bytes": 12210,
+      "line_count": 353,
+      "sha256": "45d59ac25606415b9f5f0437168c2636c38f4938008538046ffee6e4d3cb9cf1",
+      "modified_at": 1795973592.7097478
     },
     "js": {
       "exists": true,
       "path": "static/assets/app.bundle.js",
-      "size_bytes": 332312,
-      "gzip_bytes": 83825,
-      "line_count": 3110,
-      "sha256": "7ecc96cc98251cb639e3feb4726f03ea7862ae88d3d25a3620128b191ebea621",
-      "modified_at": 1784482388.81451
+      "size_bytes": 367356,
+      "gzip_bytes": 95977,
+      "line_count": 3434,
+      "sha256": "4aed7056b2e392a303b89b1ff48e8503a28aa6402d7059d08094709d8e3c4001",
+      "modified_at": 1795973592.7089694
     },
     "html_template": {
       "exists": true,
       "path": "templates/index.html",
-      "size_bytes": 17196,
-      "gzip_bytes": 4318,
-      "line_count": 168,
-      "sha256": "d891de2f01612618a3ace3ff8bace760c0625c92d0c0511dd5e03e589eb0ccd4",
-      "modified_at": 1784482388.8085773
+      "size_bytes": 13383,
+      "gzip_bytes": 3383,
+      "line_count": 132,
+      "sha256": "e726ed7e6729f71339f6ef4a8059e0149d92100ca737558cb65abf3747139688",
+      "modified_at": 1795973592.6356921
     }
   },
   "totals": {
-    "asset_bytes": 372109,
-    "asset_gzip_bytes": 92636,
-    "asset_line_count": 3373
+    "asset_bytes": 424490,
+    "asset_gzip_bytes": 108187,
+    "asset_line_count": 3787
   },
-  "css_rule_count": 409,
+  "css_rule_count": 597,
   "css_complexity": {
-    "important_count": 37,
-    "universal_selector_count": 1,
+    "important_count": 121,
+    "universal_selector_count": 2,
     "transition_all_count": 1,
     "import_count": 0
   },
   "js_complexity": {
-    "function_count": 743,
-    "event_listener_count": 14
+    "function_count": 828,
+    "event_listener_count": 17
   },
   "js_smells": {
     "eval_usage": 0,
@@ -73,101 +73,101 @@
       "code": "ui_css_raw_budget",
       "title": "CSS raw bundle budget",
       "status": "pass",
-      "value": 39797,
+      "value": 57134,
       "limit": 160000,
       "unit": "bytes",
-      "percent": 24.9,
-      "detail": "39797 / 160000 bytes (24.9%)"
+      "percent": 35.7,
+      "detail": "57134 / 160000 bytes (35.7%)"
     },
     {
       "code": "ui_js_raw_budget",
       "title": "JS raw bundle budget",
       "status": "pass",
-      "value": 332312,
+      "value": 367356,
       "limit": 900000,
       "unit": "bytes",
-      "percent": 36.9,
-      "detail": "332312 / 900000 bytes (36.9%)"
+      "percent": 40.8,
+      "detail": "367356 / 900000 bytes (40.8%)"
     },
     {
       "code": "ui_total_raw_budget",
       "title": "Toplam raw asset budget",
       "status": "pass",
-      "value": 372109,
+      "value": 424490,
       "limit": 1100000,
       "unit": "bytes",
-      "percent": 33.8,
-      "detail": "372109 / 1100000 bytes (33.8%)"
+      "percent": 38.6,
+      "detail": "424490 / 1100000 bytes (38.6%)"
     },
     {
       "code": "ui_css_gzip_budget",
       "title": "CSS gzip budget",
       "status": "pass",
-      "value": 8811,
+      "value": 12210,
       "limit": 45000,
       "unit": "bytes",
-      "percent": 19.6,
-      "detail": "8811 / 45000 bytes (19.6%)"
+      "percent": 27.1,
+      "detail": "12210 / 45000 bytes (27.1%)"
     },
     {
       "code": "ui_js_gzip_budget",
       "title": "JS gzip budget",
       "status": "pass",
-      "value": 83825,
+      "value": 95977,
       "limit": 260000,
       "unit": "bytes",
-      "percent": 32.2,
-      "detail": "83825 / 260000 bytes (32.2%)"
+      "percent": 36.9,
+      "detail": "95977 / 260000 bytes (36.9%)"
     },
     {
       "code": "ui_total_gzip_budget",
       "title": "Toplam gzip asset budget",
       "status": "pass",
-      "value": 92636,
+      "value": 108187,
       "limit": 300000,
       "unit": "bytes",
-      "percent": 30.9,
-      "detail": "92636 / 300000 bytes (30.9%)"
+      "percent": 36.1,
+      "detail": "108187 / 300000 bytes (36.1%)"
     },
     {
       "code": "ui_html_template_budget",
       "title": "HTML template budget",
       "status": "pass",
-      "value": 17196,
+      "value": 13383,
       "limit": 80000,
       "unit": "bytes",
-      "percent": 21.5,
-      "detail": "17196 / 80000 bytes (21.5%)"
+      "percent": 16.7,
+      "detail": "13383 / 80000 bytes (16.7%)"
     },
     {
       "code": "ui_js_line_budget",
       "title": "JS satır budget",
       "status": "pass",
-      "value": 3110,
+      "value": 3434,
       "limit": 4500,
       "unit": "lines",
-      "percent": 69.1,
-      "detail": "3110 / 4500 lines (69.1%)"
+      "percent": 76.3,
+      "detail": "3434 / 4500 lines (76.3%)"
     },
     {
       "code": "ui_css_line_budget",
       "title": "CSS satır budget",
       "status": "pass",
-      "value": 263,
+      "value": 353,
       "limit": 2000,
       "unit": "lines",
-      "percent": 13.2,
-      "detail": "263 / 2000 lines (13.2%)"
+      "percent": 17.6,
+      "detail": "353 / 2000 lines (17.6%)"
     },
     {
       "code": "ui_css_rule_budget",
       "title": "CSS selector/rule budget",
       "status": "pass",
-      "value": 409,
+      "value": 597,
       "limit": 2000,
       "unit": "rules",
-      "percent": 20.4,
-      "detail": "409 / 2000 rules (20.4%)"
+      "percent": 29.8,
+      "detail": "597 / 2000 rules (29.8%)"
     },
     {
       "code": "ui_js_eval_usage",
@@ -223,21 +223,21 @@
       "code": "ui_css_important_count",
       "title": "important count",
       "status": "warn",
-      "value": 37,
+      "value": 121,
       "limit": 0,
       "unit": "count",
       "percent": null,
-      "detail": "37 eşleşme"
+      "detail": "121 eşleşme"
     },
     {
       "code": "ui_css_universal_selector_count",
       "title": "universal selector count",
       "status": "pass",
-      "value": 1,
+      "value": 2,
       "limit": 0,
       "unit": "count",
       "percent": null,
-      "detail": "1 eşleşme"
+      "detail": "2 eşleşme"
     },
     {
       "code": "ui_css_transition_all_count",
@@ -288,6 +288,11 @@
       "length": 363
     },
     {
+      "selector": ".info-tip:hover::after,.info-tip:focus::after",
+      "declaration_count": 16,
+      "length": 351
+    },
+    {
       "selector": "body[data-edition=\"core\"] .control-panel[data-panel=\"render\"],body[data-edition=\"core\"] .control-panel[data-panel=\"ai\"],body[data-edition=\"core\"] .control-panel[data-panel=\"google\"",
       "declaration_count": 1,
       "length": 333
@@ -321,11 +326,6 @@
       "selector": ".core-header",
       "declaration_count": 12,
       "length": 258
-    },
-    {
-      "selector": "input,select,button",
-      "declaration_count": 9,
-      "length": 255
     }
   ],
   "recommendations": [

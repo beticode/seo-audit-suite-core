@@ -1,5 +1,5 @@
 window.SEO_AUDIT_EDITION='core';
-const state = {data:null,jobId:null,currentPage:'dashboard',projectSub:'setup',batchSub:'queue',packSub:'builder',auditSub:'indexability',seoSub:'onpage',psSub:'cwv',settingsSub:'crawler',reportFilter:'all',issueIndex:0,projects:[],currentProject:null,currentProjectId:'',currentProfileId:'',batches:[],currentBatchId:'',reportPacks:[],currentPackId:'',qaRuns:[],currentQaRun:null,desktopStatus:null,desktopPackages:[],exeStatus:null,exePackages:[],shellStatus:null,shellPackages:[],localSettings:null,backups:[],selectedBackup:'',backupInspect:null,whiteLabelDefaults:{brand_name:'Veteriner Fakülte',accent_color:'#1d4ed8',secondary_color:'#0f172a'},recoveryStatus:null,diagnostics:null,crashes:[],currentCrash:null,productionStatus:null,productionChecklist:[],productionEvents:[],offlineStatus:null,uiPerformanceStatus:null,lazyModuleStatus:null,lazyModuleManifest:null,lazyRouteModules:{},lazyRouteLog:[],controlRegistryLoaded:false,controlRegistrySource:'lazy',controlRegistryVersion:null,uiStateStatus:null,uiStateManifest:null,virtualTableWindows:{},virtualTableDefaultPageSize:100,virtualTableThreshold:150,tableViewStatus:null,tableViewManifest:null,tableExportStatus:null,tableExportManifest:null,tablePresetsStatus:null,tablePresetsManifest:null,teamPresetLibraryStatus:null,teamPresetLibraryManifest:null,teamPresetLibrary:{},tableExportRegistry:{},tableExportLast:null,tableViews:{},tableSearch:{},tableHiddenColumns:{},tableSort:{},tableSavedViews:{},tablePresets:{},helpPayload:null,helpQuery:'',googleTokenStatus:null,googleOauthLastUrl:'',indexNowStatus:null,indexNowLoading:false};
+const state = {data:null,jobId:null,currentPage:'dashboard',chartsSub:'overview',chartsIssue:'',findingsSub:'v:findings',reportSub:'report',actionsFilter:null,pageQuery:'',pageSel:'',issueCode:'',projectSub:'setup',batchSub:'queue',packSub:'builder',auditSub:'indexability',seoSub:'onpage',psSub:'cwv',settingsSub:'crawler',reportFilter:'all',issueIndex:0,projects:[],currentProject:null,currentProjectId:'',currentProfileId:'',batches:[],currentBatchId:'',reportPacks:[],currentPackId:'',qaRuns:[],currentQaRun:null,desktopStatus:null,desktopPackages:[],exeStatus:null,exePackages:[],shellStatus:null,shellPackages:[],localSettings:null,backups:[],selectedBackup:'',backupInspect:null,whiteLabelDefaults:{brand_name:'Veteriner Fakülte',accent_color:'#1d4ed8',secondary_color:'#0f172a'},recoveryStatus:null,diagnostics:null,crashes:[],currentCrash:null,productionStatus:null,productionChecklist:[],productionEvents:[],offlineStatus:null,uiPerformanceStatus:null,lazyModuleStatus:null,lazyModuleManifest:null,lazyRouteModules:{},lazyRouteLog:[],controlRegistryLoaded:false,controlRegistrySource:'lazy',controlRegistryVersion:null,uiStateStatus:null,uiStateManifest:null,virtualTableWindows:{},virtualTableDefaultPageSize:100,virtualTableThreshold:150,tableViewStatus:null,tableViewManifest:null,tableExportStatus:null,tableExportManifest:null,tablePresetsStatus:null,tablePresetsManifest:null,teamPresetLibraryStatus:null,teamPresetLibraryManifest:null,teamPresetLibrary:{},tableExportRegistry:{},tableExportLast:null,tableViews:{},tableSearch:{},tableHiddenColumns:{},tableSort:{},tableSavedViews:{},tablePresets:{},helpPayload:null,helpQuery:'',googleTokenStatus:null,googleOauthLastUrl:'',indexNowStatus:null,indexNowLoading:false};
 
 // Stage 30: minimal central UI state helper. It keeps transient interface state in one place without adding a framework.
 const UIStore = {
@@ -38,12 +38,13 @@ window.fetch = function(input, init={}){
   return nativeFetch(input, init);
 };
 const auditTabs = [['discovery','Keşif'],['segments','Segmentler'],['compare','Tarama Karşılaştırma'],['indexability','Indexleme'],['architecture','Mimari'],['technical','Teknik'],['contenthealth','İçerik Sağlığı'],['a11y','Erişilebilirlik'],['ux','UX ve Semantik'],['links','Link Explorer']];
+const chartsTabs = [['overview','Genel bakış'],['findings','Bulgular'],['pages','Sayfalar'],['performance','Performans'],['trend','Trend'],['trust','Güven & Teknik']];
 const seoTabs = [['onpage','On-Page'],['head','Head'],['internal','İç Linkler'],['content','İçerik'],['semantic','Semantik'],['structured','Yapılandırılmış Veri'],['images','Görseller'],['international','Uluslararası'],['accessibility','Erişilebilirlik']];
-const projectTabs = [['setup','Projects'],['profiles','Profiles'],['controls','Crawl Controls'],['sources','Discovery Sources'],['segments','Segments'],['keywords','Keywords'],['history','Scan History']];
-const batchTabs = [['queue','Manual Queue'],['runs','Batch Runs'],['items','Items'],['exports','Exports']];
-const packTabs = [['builder','Pack Builder'],['packs','Saved Packs'],['summary','Executive Summary'],['tasks','Task Packs'],['exports','Exports'],['theme','White Label']];
-const psTabs = [['cwv','Core Web Vitals'],['google','Google Data'],['analytics','Analytics / Logs'],['authority','Authority / SERP'],['resources','Resources'],['server','Server & Cache'],['dom','DOM & Render'],['security','Security'],['privacy','Privacy / Consent'],['ux','Real UX'],['extra','Opportunities']];
-const settingsTabs = [['crawler','Crawler'],['analysis','Analiz'],['exports','Dışa Aktarma'],['interface','Arayüz']];
+const projectTabs = [['setup','Projeler'],['profiles','Profiller'],['controls','Tarama kontrolleri'],['sources','Keşif kaynakları'],['segments','Segmentler'],['keywords','Anahtar kelimeler'],['history','Tarama geçmişi']];
+const batchTabs = [['queue','Manuel kuyruk'],['runs','Toplu çalıştırmalar'],['items','Öğeler'],['exports','Dışa aktarma']];
+const packTabs = [['builder','Paket oluştur'],['packs','Kayıtlı paketler'],['summary','Yönetici özeti'],['tasks','Görev paketleri'],['exports','Dışa aktarma'],['theme','Marka (white label)']];
+const psTabs = [['cwv','Core Web Vitals'],['google','Google verisi'],['analytics','Analytics ve loglar'],['authority','Otorite ve SERP'],['resources','Kaynaklar'],['server','Sunucu ve önbellek'],['dom','DOM ve render'],['security','Güvenlik'],['privacy','Gizlilik ve onay'],['ux','Gerçek kullanıcı deneyimi'],['extra','Fırsatlar']];
+const settingsTabs = [['crawler','Tarayıcı'],['analysis','Analiz'],['exports','Dışa Aktarma'],['interface','Arayüz']];
 const ENGINE_PROFILE = 'Öncelik: Google > Yandex > Bing > Yahoo (Türkiye pazar payı). Google resmi sabit sınır vermeyen alanlarda Screaming Frog / Semrush / Ahrefs heuristikleri uygulanır.';
 
 // Stage 47: backend-owned control registry. The static chunk stays as an offline fallback only.
@@ -86,12 +87,13 @@ async function ensureControlRegistry(){
 }
 
 const ROUTE_MODULE_GROUPS = {
-  dashboard: 'core', audit: 'core', seo: 'core', pagespeed: 'core', report: 'core', recent: 'core', settings: 'core', help: 'core', siteindex: 'core', indexnow: 'core',
+  dashboard: 'core', charts: 'charts', actions: 'charts', pages: 'charts', findings: 'core', audit: 'core', seo: 'core', pagespeed: 'core', report: 'core', recent: 'core', settings: 'core', help: 'core', siteindex: 'core', indexnow: 'core',
   projects: 'workflow', batch: 'workflow', packs: 'workflow',
   desktop: 'admin', exe: 'admin', shell: 'admin', local: 'admin', production: 'admin', assets: 'admin', offline: 'admin', uibudget: 'admin', lazy: 'admin', uistate: 'admin', tableviews: 'admin', tableexport: 'admin', tablepresets: 'admin', presetlibrary: 'admin', recovery: 'admin', qa: 'admin'
 };
 const ROUTE_MODULE_URLS = {
   core: '/static/assets/modules/route-core.js',
+  charts: '/static/assets/modules/charts.js',
   workflow: '/static/assets/modules/route-workflow.js',
   admin: '/static/assets/modules/route-admin.js'
 };
@@ -403,6 +405,7 @@ function persistTableViewState(){
   try{localStorage.setItem('seoAuditTableHiddenColumns', JSON.stringify(state.tableHiddenColumns||{}));}catch(e){}
   try{localStorage.setItem('seoAuditTableViews', JSON.stringify(state.tableSavedViews||{}));}catch(e){}
   try{localStorage.setItem('seoAuditTableSearch', JSON.stringify(state.tableSearch||{}));}catch(e){}
+  try{localStorage.setItem('seoAuditTableSort', JSON.stringify(state.tableSort||{}));}catch(e){}
 }
 
 function loadTablePresetState(){
@@ -590,7 +593,10 @@ function openPersistedReport(jobId){
   fetch('/api/status/'+encodeURIComponent(jobId)).then(r=>r.json()).then(d=>{
     if(!d || !d.data){ alert('Bu işin raporu yüklenemedi.'); return; }
     state.lastResult = d.data;
+    state.data = d.data;
+    state.jobId = jobId;
     state.lastJobId = jobId;
+    state.reportSub = 'report';
     if(typeof renderAll==='function') renderAll();
     showPage('report');
   }).catch(e=>alert('Rapor açılamadı: '+(e.message||e)));
@@ -608,12 +614,12 @@ function renderTeamPresetLibraryStatus(){
   const libraryRows=libraries.map(p=>({'LIBRARY':textObj(p.name||p.id,p.id),'PROJECT':textObj(p.project_key||'global'),'PRESETS':metricObj(p.preset_count||safeRows(p.presets).length,'notice','Bundle içindeki preset sayısı'),'SOURCE':textObj(p.source||'-'),'UPDATED':textObj(p.updated_at||p.created_at||'-'),'ACTIONS':htmlObj(`<button type="button" class="secondary" data-action="team-preset-library-apply" data-key="${esc(p.id)}">Presetlere uygula</button> <button type="button" class="secondary" data-action="team-preset-library-delete" data-key="${esc(p.id)}">Sil</button>`)}));
   const projectRows=Object.entries(byProject).map(([project,count])=>({'PROJECT':textObj(project),'LIBRARIES':metricObj(count,'notice'),'CURRENT':badgeObj(project===currentProject?'good':'notice',project===currentProject?'Aktif':'Diğer')}));
   const checkRows=safeRows(data.checks).map(c=>({'STATUS':badgeObj(c.status==='pass'?'good':c.status==='warn'?'warning':'error',c.status||'-'),'CODE':textObj(c.code||'-'),'SEVERITY':textObj(c.severity||'-'),'DETAIL':textObj(c.detail||'-')}));
-  el.innerHTML=`<div class="note"><strong>Stage 34:</strong> Team Preset Library ve project-level shared views. Stage 33 presetlerini proje/site bazlı paketler halinde kaydedip ekipte JSON olarak paylaşabilir, başka kurulumda içe aktarıp aktif tablo presetlerine uygulayabilirsin.</div>
+  el.innerHTML=`<div class="note"><strong></strong> Team Preset Library ve project-level shared views. Hazır ayarları proje/site bazlı paketler halinde kaydedip ekipte JSON olarak paylaşabilir, başka kurulumda içe aktarıp aktif tablo presetlerine uygulayabilirsin.</div>
     <div class="toolbar u-mt-12"><button type="button" class="pill active" data-action="team-preset-library-refresh">Yenile</button><button type="button" class="secondary" data-action="team-preset-library-save-current">Mevcut presetlerden library oluştur</button><button type="button" class="secondary" data-action="team-preset-library-export-json">Library JSON indir</button><button type="button" class="secondary" data-action="team-preset-library-import-json">Library JSON içe aktar</button><button type="button" class="secondary" data-action="team-preset-library-clear-all">Tüm library sil</button><a class="pill" href="/api/team-preset-library/manifest">Manifest JSON</a><a class="pill" href="/api/team-preset-library/export?format=md">Markdown</a><a class="pill" href="/api/team-preset-library/export?format=csv">CSV</a></div>
-    <div class="card-grid u-mt-14"><div class="card"><h3>Skor</h3><div class="value">${esc(data.score??'-')}</div><div class="mini">${esc(data.summary||'-')}</div></div><div class="card"><h3>Library paketi</h3><div class="value">${esc(libraries.length)}</div><div class="mini">localStorage · secret içermez</div></div><div class="card"><h3>Aktif proje</h3><div class="value">${esc(currentRows.length)}</div><div class="mini mono">${esc(currentProject)}</div></div><div class="card"><h3>Aktif preset</h3><div class="value">${esc(Object.keys(state.tablePresets||{}).length)}</div><div class="mini">Stage 33 preset havuzu</div></div><div class="card"><h3>Kontrol</h3><div class="value">${esc(counts.total||0)}</div><div class="mini">Pass ${esc(counts.pass||0)} · Fail ${esc(counts.fail||0)}</div></div></div>
+    <div class="card-grid u-mt-14"><div class="card"><h3>Skor</h3><div class="value">${esc(data.score??'-')}</div><div class="mini">${esc(data.summary||'-')}</div></div><div class="card"><h3>Library paketi</h3><div class="value">${esc(libraries.length)}</div><div class="mini">localStorage · secret içermez</div></div><div class="card"><h3>Aktif proje</h3><div class="value">${esc(currentRows.length)}</div><div class="mini mono">${esc(currentProject)}</div></div><div class="card"><h3>Aktif preset</h3><div class="value">${esc(Object.keys(state.tablePresets||{}).length)}</div><div class="mini">Hazır ayar havuzu</div></div><div class="card"><h3>Kontrol</h3><div class="value">${esc(counts.total||0)}</div><div class="mini">Pass ${esc(counts.pass||0)} · Fail ${esc(counts.fail||0)}</div></div></div>
     <div class="section"><div class="section-head"><h2>Team Preset Library</h2><div class="mini">Project-level shared view bundle listesi</div></div>${libraryRows.length?renderTable('team_preset_library',['LIBRARY','PROJECT','PRESETS','SOURCE','UPDATED','ACTIONS'],libraryRows):'<div class="card"><div class="muted">Henüz library paketi yok. “Mevcut presetlerden library oluştur” ile başla.</div></div>'}</div>
     <div class="section"><div class="section-head"><h2>Proje dağılımı</h2></div>${projectRows.length?renderTable('team_preset_library_projects',['PROJECT','LIBRARIES','CURRENT'],projectRows):'<div class="card"><div class="muted">Proje dağılımı yok.</div></div>'}</div>
-    <div class="section"><div class="section-head"><h2>Stage 34 kontrolleri</h2></div>${renderTable('team_preset_library_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>`;
+    <div class="section"><div class="section-head"><h2>Kontroller</h2></div>${renderTable('team_preset_library_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>`;
 }
 function cellPlainText(value){
   if(value && typeof value==='object'){
@@ -626,6 +632,24 @@ function cellPlainText(value){
     return JSON.stringify(value);
   }
   return String(value??'');
+}
+function cellSortValue(v){
+  if(v && typeof v==='object'){
+    if(v.__type==='valueBadge' && v.value!==null && v.value!=='' && Number.isFinite(Number(v.value))) return Number(v.value);
+    if(v.__type==='metric' && v.text!==null && v.text!=='' && Number.isFinite(Number(v.text))) return Number(v.text);
+  }
+  if(typeof v==='number' && Number.isFinite(v)) return v;
+  const s=cellPlainText(v).trim(); const n=Number(s.replace(/\s*(ms|kb|%)$/i,'').replace(',','.'));
+  return (s!=='' && s!=='-' && Number.isFinite(n)) ? n : s;
+}
+function compareCells(a,b){
+  const A=cellSortValue(a), B=cellSortValue(b);
+  if(typeof A==='number' && typeof B==='number') return A-B;
+  if(typeof A==='number') return -1;
+  if(typeof B==='number') return 1;
+  if(A==='' || A==='-') return (B==='' || B==='-') ? 0 : 1;
+  if(B==='' || B==='-') return -1;
+  return String(A).localeCompare(String(B), 'tr', {numeric:true, sensitivity:'base'});
 }
 function applyTableViewState(tableKey, columns, rows){
   const key=tableViewKey(tableKey);
@@ -640,18 +664,20 @@ function applyTableViewState(tableKey, columns, rows){
   const sort=state.tableSort?.[key];
   if(sort && sort.column){
     const dir=sort.dir==='desc'?-1:1;
-    filtered=filtered.slice().sort((a,b)=>cellPlainText(a[sort.column]).localeCompare(cellPlainText(b[sort.column]), 'tr', {numeric:true,sensitivity:'base'})*dir);
+    filtered=filtered.slice().sort((a,b)=>compareCells(a[sort.column], b[sort.column])*dir);
   }
   return {key, originalColumns:columns, visibleColumns:visible, rows:filtered, totalRows:safeRows(rows).length, query:q, hidden:[...hidden], sort:sort||null};
 }
+const COLUMN_LABELS_TR = {"URL": "URL", "HTTP": "HTTP", "DEPTH": "Derinlik", "TITLE": "Başlık", "META": "Meta", "WORDS": "Kelime", "SCHEMA": "Schema", "TTFB": "Yanıt (ms)", "CRAWL": "Tarama", "KAPSAM": "Kapsam", "INDEXABILITY": "İndekslenebilirlik", "ROBOTS": "Robots", "CANONICAL": "Canonical", "TARGET": "Hedef", "TARGET STATUS": "Hedef durumu", "HREFLANG": "Hreflang", "SOFT 404": "Soft 404", "SECTION": "Bölüm", "CONTROL": "Kontrol", "CONTROLS": "Kontroller", "SEVERITY": "Önem", "AFFECTED": "Etkilenen", "SAMPLE": "Örnek", "HOW TO FIX": "Nasıl düzeltilir", "ISSUE": "Bulgu", "ISSUES": "Bulgular", "SETTING": "Ayar", "VALUE": "Değer", "WHY": "Neden", "RANK": "Sıra", "PRIORITY": "Öncelik", "OWNER": "Sorumlu", "EFFORT": "Efor", "CODE": "Kod", "COUNT": "Adet", "FIRST ACTION": "İlk adım", "STATUS": "Durum", "SCORE": "Skor", "TOTAL": "Toplam", "PASS": "Geçti", "FAIL": "Bulgu var", "WARN": "Uyarı", "ERROR": "Hata", "SKIPPED": "Atlandı", "DISABLED": "Kapalı", "CHECKED": "Kontrol edilen", "DATE": "Tarih", "UPDATED": "Güncelleme", "CREATED": "Oluşturma", "DETAIL": "Ayrıntı", "DETAY": "Ayrıntı", "SOURCE": "Kaynak", "TYPE": "Tür", "METRIC": "Metrik", "MODULE": "Modül", "ROWS": "Satır", "COLUMNS": "Kolon", "TABLE": "Tablo", "TABLE KEY": "Tablo anahtarı", "SORT": "Sıralama", "EXPORT": "Dışa aktarma", "ACTIONS": "İşlemler", "RUN": "Çalıştırma", "AT": "Zaman", "QUERY": "Sorgu", "VERDICT": "Karar", "WORST": "En kötü", "H1 STATUS": "H1 durumu", "META STATUS": "Meta durumu", "TITLE STATUS": "Başlık durumu", "URL RISK": "URL riski", "KW DENSITY": "Anahtar kelime yoğunluğu", "CONTENT FIT": "İçerik uyumu", "H1↔TITLE": "H1↔Başlık", "MS": "ms", "HTML": "HTML", "N/A": "Uygulanmaz", "IMPRESSIONS": "Gösterim", "CLICKS": "Tıklama", "CTR": "TO", "POSITION": "Sıra", "POS": "Sıra", "BEST POS": "En iyi sıra", "KEYWORD": "Anahtar kelime", "KEYWORDS": "Anahtar kelimeler", "DEVICE": "Cihaz", "COUNTRY": "Ülke", "ENGINE": "Arama motoru", "INTENT": "Niyet", "VOL": "Hacim", "TOP KW": "En iyi kelime", "CANNIBAL": "Yamyamlık", "BACKLINKS": "Backlink", "REF DOMAINS": "Yönlendiren alan adı", "AUTHORITY": "Otorite", "AUTH AVG": "Ort. otorite", "FOLLOW": "Follow", "LOST": "Kaybedilen", "ANCHOR": "Bağlantı metni", "SESSIONS": "Oturum", "USERS": "Kullanıcı", "GA4 VIEWS": "GA4 görüntüleme", "HITS": "İstek", "BOT HITS": "Bot isteği", "LOG HITS": "Log isteği", "HUMAN": "İnsan", "GOOGLEBOT": "Googlebot", "SEARCHBOT": "Arama botu", "LAST BOT": "Son bot", "TOP BOT": "En sık bot", "LOG 4XX/5XX": "Log 4xx/5xx", "INSPECTION": "URL denetimi", "GOOGLE CANONICAL": "Google canonical", "COVERAGE": "Kapsam", "LOAD": "Yükleme", "SIZE": "Boyut", "BOYUT": "Boyut", "PATH": "Yol", "LABEL": "Etiket", "NOTE": "Not", "NOT": "Not", "KIND": "Tür", "PROFILE": "Profil", "PROFILES": "Profiller", "PROJECT": "Proje", "SEGMENT": "Segment", "SEGMENTS": "Segmentler", "SITE": "Site", "SITES": "Siteler", "SCOPE": "Kapsam", "LIMIT": "Sınır", "MODE": "Mod", "DEFAULT": "Varsayılan", "PROGRESS": "İlerleme", "ITEMS": "Öğeler", "PAGES": "Sayfalar", "JOB": "İş", "ID": "Kimlik", "PACK": "Paket", "DURATION": "Süre", "LAST RUN": "Son çalışma", "LAST": "Son", "CURRENT": "Şimdiki", "DELTA": "Fark", "PERCENT": "Yüzde", "RISK": "Risk", "AVG SCORE": "Ort. skor", "A11Y": "Erişilebilirlik", "RENDER": "Render", "SELECTOR": "Seçici", "CHECK": "Kontrol", "FEATURE": "Özellik", "INTEGRATION": "Entegrasyon", "EXISTS": "Var mı", "HIDDEN": "Gizli", "SAVED": "Kaydedildi", "PRESET": "Hazır ayar", "PRESETS": "Hazır ayarlar", "LIBRARY": "Kütüphane", "LIBRARIES": "Kütüphaneler", "AREA": "Alan", "ADET": "Adet", "DOMAIN": "Alan adı", "Domain": "Alan adı", "HOST": "Sunucu", "LINES": "Satır", "FILES": "Dosyalar", "HASH": "Özet", "SHA256": "SHA256", "PACKAGE": "Paket", "ASSET": "Varlık", "ROUTES": "Rotalar", "RAW": "Ham", "GZIP": "Gzip", "JS RAW": "JS ham", "JS GZIP": "JS gzip", "BACKUP": "Yedek", "BATCH": "Toplu iş", "CRASH": "Çökme", "E/W/N": "K/U/B", "DECL": "Bildirim", "SEARCH": "Arama", "TOP": "En üst", "UYARI": "Uyarı", "HATA": "Hata", "BİLGİ": "Bilgi", "BİTİŞ": "Bitiş", "Job ID": "İş kimliği", "Mixed Count": "Karışık içerik", "VERSION/ERROR": "Sürüm/hata", "FOLLOW/NOFOLLOW": "Follow/nofollow", "AI": "Yapay zekâ", "SKOR AİLESİ": "Skor ailesi", "NE YAPILIR": "Ne yapılır", "NE İŞE YARAR": "Ne işe yarar"};
+function colLabel(c){ const s=String(c??''); return COLUMN_LABELS_TR[s] || (/^[A-Z0-9 /&()-]+$/.test(s) && s.length>3 ? s.charAt(0)+s.slice(1).toLowerCase() : s); }
 function renderTableToolbar(tableKey, columns, view){
   const key=view.key;
   const saved=state.tableSavedViews?.[key]||null;
   const hidden=new Set(view.hidden||[]);
   const q=(state.tableSearch||{})[key]||'';
-  const colChecks=columns.map(c=>`<label class="table-view-check"><input type="checkbox" data-action="tv-col-toggle" data-table-key="${esc(key)}" data-column="${esc(c)}" ${hidden.has(c)?'':'checked'}> ${esc(c)}</label>`).join('');
-  const sortOptions=['<option value="">Sıralama yok</option>'].concat(columns.map(c=>`<option value="${esc(c)}" ${view.sort?.column===c?'selected':''}>${esc(c)}</option>`)).join('');
-  return `<div class="table-view-toolbar" data-table-key="${esc(key)}"><div class="table-view-left"><input class="table-view-search" data-action="tv-search" data-table-key="${esc(key)}" value="${esc(q)}" placeholder="Tabloda ara…"><span class="hint">${esc(view.rows.length)} / ${esc(view.totalRows)} satır · ${esc(view.visibleColumns.length)} / ${esc(columns.length)} kolon</span></div><div class="table-view-right"><select class="table-view-sort" data-action="tv-sort" data-table-key="${esc(key)}">${sortOptions}</select><button type="button" class="secondary" data-action="tv-sort-dir" data-table-key="${esc(key)}">${view.sort?.dir==='desc'?'↓':'↑'}</button><details class="table-view-menu"><summary>Kolonlar</summary><div class="table-view-menu-panel">${colChecks}</div></details><button type="button" class="secondary" data-action="tv-export-csv" data-table-key="${esc(key)}">CSV</button><button type="button" class="secondary" data-action="tv-export-json" data-table-key="${esc(key)}">JSON</button><button type="button" class="secondary" data-action="tv-export-md" data-table-key="${esc(key)}">MD</button><button type="button" class="secondary" data-action="tv-save-preset" data-table-key="${esc(key)}">Preset kaydet</button><button type="button" class="secondary" data-action="tv-apply-preset" data-table-key="${esc(key)}" ${tablePresetListForKey(key).length?'':'disabled'}>Preset uygula</button><button type="button" class="secondary" data-action="tv-save-view" data-table-key="${esc(key)}">Görünümü kaydet</button><button type="button" class="secondary" data-action="tv-apply-view" data-table-key="${esc(key)}" ${saved?'':'disabled'}>Kayıtlıyı uygula</button><button type="button" class="secondary" data-action="tv-reset-view" data-table-key="${esc(key)}">Sıfırla</button></div></div>`;
+  const colChecks=columns.map(c=>`<label class="table-view-check"><input type="checkbox" data-action="tv-col-toggle" data-table-key="${esc(key)}" data-column="${esc(c)}" ${hidden.has(c)?'':'checked'}> ${esc(colLabel(c))}</label>`).join('');
+  const sortOptions=['<option value="">Sıralama yok</option>'].concat(columns.map(c=>`<option value="${esc(c)}" ${view.sort?.column===c?'selected':''}>${esc(colLabel(c))}</option>`)).join('');
+  return `<div class="table-view-toolbar" data-table-key="${esc(key)}"><div class="table-view-left"><input class="table-view-search" data-action="tv-search" data-table-key="${esc(key)}" value="${esc(q)}" placeholder="Tabloda ara…"><span class="hint">${esc(view.rows.length)} / ${esc(view.totalRows)} satır · ${esc(view.visibleColumns.length)} / ${esc(columns.length)} kolon</span></div><div class="table-view-right"><select class="table-view-sort" data-action="tv-sort" data-table-key="${esc(key)}">${sortOptions}</select><button type="button" class="secondary" data-action="tv-sort-dir" data-table-key="${esc(key)}">${view.sort?.dir==='desc'?'↓':'↑'}</button><details class="table-view-menu"><summary>Kolonlar</summary><div class="table-view-menu-panel">${colChecks}</div></details><details class="table-view-menu"><summary>Dışa aktar</summary><div class="table-view-menu-panel tv-actions"><button type="button" class="secondary" data-action="tv-export-csv" data-table-key="${esc(key)}">CSV</button><button type="button" class="secondary" data-action="tv-export-json" data-table-key="${esc(key)}">JSON</button><button type="button" class="secondary" data-action="tv-export-md" data-table-key="${esc(key)}">Markdown</button></div></details><details class="table-view-menu"><summary>Görünüm</summary><div class="table-view-menu-panel tv-actions"><button type="button" class="secondary" data-action="tv-save-view" data-table-key="${esc(key)}">Görünümü kaydet</button><button type="button" class="secondary" data-action="tv-apply-view" data-table-key="${esc(key)}" ${saved?'':'disabled'}>Kayıtlı görünümü uygula</button><button type="button" class="secondary" data-action="tv-save-preset" data-table-key="${esc(key)}">Hazır ayar olarak kaydet</button><button type="button" class="secondary" data-action="tv-apply-preset" data-table-key="${esc(key)}" ${tablePresetListForKey(key).length?'':'disabled'}>Hazır ayarı uygula</button><button type="button" class="secondary" data-action="tv-reset-view" data-table-key="${esc(key)}">Sıfırla</button></div></details></div></div>`;
 }
 function saveTableView(key){
   key=tableViewKey(key); state.tableSavedViews[key]={hidden:safeRows(state.tableHiddenColumns[key]), sort:state.tableSort?.[key]||null, saved_at:new Date().toISOString()}; persistTableViewState(); renderAll();
@@ -719,7 +745,7 @@ function exportVisibleTable(key, format){
 
 function virtualTableKey(tableKey, columns, total){return `${tableKey}:${columns.join('|')}:${total}`;}
 function renderTableRows(tableKey, columns, rows){
-  const html = [`<div class="table-wrap"><table><thead><tr>${columns.map(c=>`<th title="${esc(headerTip(tableKey,c))}">${esc(c)}</th>`).join('')}</tr></thead><tbody>`];
+  const html = [`<div class="table-wrap"><table><thead><tr>${columns.map(c=>`<th title="${esc(headerTip(tableKey,c))}">${esc(colLabel(c))}</th>`).join('')}</tr></thead><tbody>`];
   for(const row of rows){
     html.push('<tr>');
     for(const c of columns){ html.push(`<td>${renderCell(tableKey, c, row[c])}</td>`); }
@@ -737,7 +763,7 @@ function renderVirtualTable(tableKey, columns, rows, view=null){
   const currentLimit = Math.min(data.length, Number(state.virtualTableWindows[vkey] || pageSize));
   const shown = data.slice(0, currentLimit);
   const pct = Math.round((shown.length / data.length) * 100);
-  return `<div class="virtual-table-meta" data-vkey="${esc(vkey)}"><div><strong>Virtual table</strong> · ${esc(shown.length)} / ${esc(data.length)} satır gösteriliyor. İlk DOM yükü sınırlanır; export verisi etkilenmez.</div><div class="toolbar"><button type="button" class="secondary" data-action="vt-more" data-key="${esc(vkey)}">+${esc(pageSize)}</button><button type="button" class="secondary" data-action="vt-all" data-key="${esc(vkey)}">Tümünü göster</button><button type="button" class="secondary" data-action="vt-reset" data-key="${esc(vkey)}">Sıfırla</button></div><div class="virtual-progress"><progress max="100" value="${esc(pct)}">${esc(pct)}%</progress><span>${esc(pct)}%</span></div></div>${renderTableRows(tableKey, columns, shown)}`;
+  return `<div class="virtual-table-meta" data-vkey="${esc(vkey)}"><div><strong>Sanal tablo</strong> · ${esc(shown.length)} / ${esc(data.length)} satır gösteriliyor. İlk DOM yükü sınırlanır; export verisi etkilenmez.</div><div class="toolbar"><button type="button" class="secondary" data-action="vt-more" data-key="${esc(vkey)}">+${esc(pageSize)}</button><button type="button" class="secondary" data-action="vt-all" data-key="${esc(vkey)}">Tümünü göster</button><button type="button" class="secondary" data-action="vt-reset" data-key="${esc(vkey)}">Sıfırla</button></div><div class="virtual-progress"><progress max="100" value="${esc(pct)}">${esc(pct)}%</progress><span>${esc(pct)}%</span></div></div>${renderTableRows(tableKey, columns, shown)}`;
 }
 function renderTable(tableKey, columns, rows){
   const originalRows = safeRows(rows);
@@ -749,6 +775,9 @@ function renderTable(tableKey, columns, rows){
 }
 function renderSubtabs(containerId, tabs, current, action){const el=document.getElementById(containerId); if(!el) return; el.innerHTML=tabs.map(([key,label])=>`<button type="button" class="subtab ${key===current?'active':''}" data-action="${action}" data-key="${key}">${label}</button>`).join('');}
 function showPage(id){
+  if(id==='audit'||id==='seo') id='findings';
+  if(id==='charts') id='dashboard';
+  if(id==='recent'){ state.reportSub='history'; id='report'; }
   state.currentPage=id;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const page=document.getElementById(id); if(page) page.classList.add('active');
@@ -760,7 +789,11 @@ function showPage(id){
   if(subtitle) subtitle.textContent=activeNav?.dataset.subtitle || 'Yerel SEO denetim merkezi';
   document.body.classList.remove('sidebar-open');
   ensureRouteModule(id);
-  if(id==='recent') renderRecentReports();
+  const tools=document.querySelector('.nav-tools'); if(tools){ const isTool=!!tools.querySelector(`[data-page="${id}"]`); tools.querySelector('summary')?.classList.toggle('active', isTool); tools.removeAttribute('open'); }
+  if(id==='findings') renderFindings();
+  if(id==='actions') renderActions();
+  if(id==='pages') renderPagesPage();
+  if(id==='report') renderReportPage();
   if(id==='siteindex') renderSiteIndex();
   if(id==='indexnow') loadIndexNowStatus();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -772,6 +805,117 @@ function setAuditTab(key){state.auditSub=key; renderSubtabs('auditSubtabs', audi
 function setSeoTab(key){state.seoSub=key; renderSubtabs('seoSubtabs', seoTabs, state.seoSub, 'seo-subtab'); renderSEO();}
 function setPsTab(key){state.psSub=key; renderSubtabs('psSubtabs', psTabs, state.psSub, 'ps-subtab'); renderPagespeed();}
 function setSettingsTab(key){state.settingsSub=key; renderSubtabs('settingsSubtabs', settingsTabs, state.settingsSub, 'settings-subtab'); renderSettings();}
+function chartHelpers(){return {groupResultType, controlStatusForItem, indexabilityMeta, titleLenRule, metaLenRule, ttfbRule, depthRule, htmlKbRule, statusCodeRule, downloadBlob};}
+function renderCharts(){
+  const el=document.getElementById('chartsContent'); if(!el) return;
+  renderSubtabs('chartsSubtabs', chartsTabs, state.chartsSub, 'charts-subtab');
+  if(!state.data){ el.className='hero-empty'; el.textContent='Önce denetim başlatın; grafikler tarama bittiğinde burada oluşur.'; return; }
+  Promise.all([ensureControlRegistry(), Promise.resolve(ensureRouteModule('charts'))]).then(([registry, info])=>{
+    const mod=info&&info.module;
+    if(!mod||typeof mod.render!=='function'){ el.className='hero-empty'; el.textContent='Grafik modülü yüklenemedi'+(info&&info.error?': '+info.error:'.'); return null; }
+    return mod.render({el, state, sub:state.chartsSub, registry:Array.isArray(registry)?registry:CONTROL_REGISTRY, edition:document.body.dataset.edition||'core', setSub:setChartsTab, helpers:chartHelpers()});
+  }).catch(err=>{ el.className='hero-empty'; el.textContent='Grafikler oluşturulamadı: '+(err&&err.message||err); });
+}
+function setChartsTab(key){state.chartsSub=key; renderCharts();}
+const FINDINGS_MAP = {
+  'Genel': [['v:findings','Bulgu grafikleri'],['list','Bulgu listesi'],['a:compare','Tarama karşılaştırma']],
+  'Teknik': [['a:discovery','Keşif'],['a:indexability','İndeksleme'],['a:architecture','Mimari'],['a:technical','Teknik'],['a:links','Link gezgini'],['a:segments','Segmentler']],
+  'İçerik': [['s:onpage','On-Page'],['s:head','Head etiketleri'],['s:internal','İç linkler'],['s:content','İçerik'],['a:contenthealth','İçerik sağlığı'],['s:semantic','Semantik'],['s:structured','Yapılandırılmış veri'],['s:images','Görseller'],['s:international','Uluslararası']],
+  'Kullanıcı ve güven': [['a:a11y','Erişilebilirlik'],['a:ux','UX ve semantik'],['v:performance','Performans'],['v:trust','Güvenlik ve güven']]
+};
+function findingsGroups(){
+  const known=new Set(Object.values(FINDINGS_MAP).flat().map(x=>x[0]));
+  const skip=new Set(['s:accessibility']);
+  const extra=[...auditTabs.map(([k,l])=>['a:'+k,l]), ...seoTabs.map(([k,l])=>['s:'+k,l])].filter(([k])=>!known.has(k)&&!skip.has(k));
+  const groups=Object.entries(FINDINGS_MAP).map(([g,items])=>[g, items.filter(([k])=>k[0]!=='a'||auditTabs.some(t=>'a:'+t[0]===k)).filter(([k])=>k[0]!=='s'||seoTabs.some(t=>'s:'+t[0]===k))]);
+  if(extra.length) groups.push(['Diğer', extra]);
+  return groups;
+}
+function famLabel(k){return ({technical_seo:'SEO ve İndeksleme',content_quality:'İçerik Kalitesi',accessibility:'Erişilebilirlik',security_privacy:'Güvenlik ve Gizlilik',on_page_seo:'On-Page SEO'})[k]||k||'-';}
+function evLabel(k){return ({deterministic:'Kesin teknik kanıt',heuristic:'Sezgisel sinyal',derived_metric:'Türetilmiş ölçüm',measurement:'Ölçüm',external_api:'Harici veri',manual:'Manuel inceleme'})[k]||k||'-';}
+const SEC_TR = {"General": "Genel", "Links": "Linkler", "Status Codes": "Durum kodları", "Accessibility": "Erişilebilirlik", "Discovery": "Keşif", "Content": "İçerik", "Privacy / Trust": "Gizlilik / güven", "Privacy": "Gizlilik", "Trust": "Güven", "Architecture": "Mimari", "Semantic": "Semantik", "Security": "Güvenlik", "Caching": "Önbellek", "Server": "Sunucu", "International": "Uluslararası", "Image SEO": "Görsel SEO", "Indexing": "İndeksleme", "Freshness": "Güncellik", "Structured Data": "Yapılandırılmış veri", "Redirects": "Yönlendirmeler", "Crawler": "Tarayıcı", "Access": "Erişim", "Pagespeed": "Performans", "Performance": "Performans", "Metrics": "Metrikler", "Integrations": "Entegrasyonlar", "Analytics": "Analitik", "Rendered HTML": "Render edilmiş HTML", "Authority / SERP": "Otorite / SERP", "Backlinks": "Backlink", "Rank Tracking": "Sıralama takibi", "Security / Privacy": "Güvenlik / gizlilik", "AI Trust Audit": "Yapay zekâ güven denetimi", "Other": "Diğer", "Diğer": "Diğer"};
+function secLabel(s){ const t=String(s??''); return SEC_TR[t] || t; }
+function secPath(s){ const t=String(s??''); return SEC_TR[t] || t.split(' / ').map(x=>SEC_TR[x]||x).join(' / '); }
+const reportTabs = [['report','Rapor ve dışa aktarma'],['trend','Trend ve karşılaştırma'],['history','Geçmiş taramalar']];
+function renderViewInto(id, sub){
+  const el=document.getElementById(id); if(!el) return;
+  if(!state.data){ el.className='hero-empty'; el.textContent='Önce denetim başlatın; bu ekran tarama bittiğinde dolar.'; return; }
+  Promise.all([ensureControlRegistry(), Promise.resolve(ensureRouteModule('charts'))]).then(([registry, info])=>{
+    const mod=info&&info.module;
+    if(!mod||typeof mod.render!=='function'){ el.className='hero-empty'; el.textContent='Görünüm modülü yüklenemedi'+(info&&info.error?': '+info.error:'.'); return null; }
+    return mod.render({el, state, sub, embedded:sub!=='overview', registry:Array.isArray(registry)?registry:CONTROL_REGISTRY, edition:document.body.dataset.edition||'core', setSub:goTo, helpers:chartHelpers()});
+  }).catch(err=>{ el.className='hero-empty'; el.textContent='Görünüm oluşturulamadı: '+(err&&err.message||err); });
+}
+function goTo(t){
+  t=String(t||'');
+  if(t==='actions'||t==='pages') return showPage(t);
+  if(t==='trend'){ state.reportSub='trend'; return showPage('report'); }
+  if(t.startsWith('issue:')){ state.issueCode=t.slice(6); state.reportFilter='all'; state.findingsSub='list'; return showPage('findings'); }
+  const map={findings:'v:findings', performance:'v:performance', trust:'v:trust'};
+  if(map[t]){ state.findingsSub=map[t]; return showPage('findings'); }
+}
+function renderFindingsSubtabs(){
+  const el=document.getElementById('findingsSubtabs'); if(!el) return;
+  el.innerHTML=findingsGroups().map(([g,items])=>`<div class="ftab-group"><span class="ftab-label">${esc(g)}</span>${items.map(([k,l])=>`<button type="button" class="subtab ${k===state.findingsSub?'active':''}" data-action="findings-subtab" data-key="${esc(k)}">${esc(l)}</button>`).join('')}</div>`).join('');
+}
+function renderFindings(){
+  renderFindingsSubtabs();
+  const sub=state.findingsSub||'v:findings';
+  const show=(id,on)=>document.getElementById(id)?.classList.toggle('is-hidden',!on);
+  show('findingsViews', sub.startsWith('v:')); show('issueListContent', sub==='list'); show('auditContent', sub.startsWith('a:')); show('seoContent', sub.startsWith('s:'));
+  if(sub.startsWith('v:')) renderViewInto('findingsViews', sub.slice(2));
+  else if(sub==='list') renderIssueList();
+  else if(sub.startsWith('a:')){ state.auditSub=sub.slice(2); renderAudit(); }
+  else if(sub.startsWith('s:')){ state.seoSub=sub.slice(2); renderSEO(); }
+}
+function setFindingsTab(key){ state.findingsSub=key; renderFindings(); }
+function renderActions(){
+  const el=document.getElementById('actionsContent'); if(!el) return;
+  renderViewInto('actionsContent','actions');
+}
+function renderPagesTable(){
+  const el=document.getElementById('pagesTable'); const d=state.data; if(!el) return;
+  if(!d){ el.innerHTML=''; return; }
+  const pages=d.pages||[];
+  const pageRows=pages.map(p=>{
+    const http=statusCodeRule(p.status_code),depth=depthRule(p.depth),t=titleLenRule(p.title_length),m=metaLenRule(p.meta_description_length),soft=p.soft_404_likely?badgeObj('error','Şüpheli',p.soft_404_reason||'Soft 404 sinyali'):badgeObj('good','Temiz','Soft 404 sinyali yok'),schema=schemaRule(p.schema_jsonld_count,p.schema_microdata_count),ttfb=ttfbRule(p.load_time_ms);
+    const crawlStatus=p.crawl_status==='error'?badgeObj('error',p.crawl_error_type||'error',p.crawl_error_detail||p.notes||'Crawl hatası'):badgeObj('measurement',p.crawl_source||'fetched',`Tarama kaynağı · Fetch: ${p.crawl_fetch_ms??p.load_time_ms??'-'} ms`);
+    const contentStatus=p.low_content_signal?'manual_review':'measurement';
+    return {'URL':linkObj(p.final_url||p.url),'CRAWL':crawlStatus,'HTTP':metricObj(http.label,http.status,http.tip),'DEPTH':metricObj(p.depth,depth.status,depth.tip),'TITLE':valueBadgeObj(p.title_length||0,t.status,t.label,t.tip),'META':valueBadgeObj(p.meta_description_length||0,m.status,m.label,m.tip),'WORDS':metricObj(p.word_count_main||0,'measurement',`Sayfa türü: ${p.page_type||'generic'} · inceleme eşiği: ${p.content_word_floor||'-'}`),'KAPSAM':badgeObj(contentStatus,p.low_content_signal?'İncele':'Ölçüm',p.low_content_signal?'Sayfa türüne göre düşük kapsam sinyali':'Kelime sayısı problem iddiası değildir.'),'SOFT 404':soft,'SCHEMA':valueBadgeObj((p.schema_jsonld_count||0)+(p.schema_microdata_count||0),schema.status,schema.label,'Yalnız sayfa türüne uygun schema bağlamında yorumlanır.'),'TTFB':metricObj(p.load_time_ms??'-',ttfb.status,ttfb.tip)};
+  });
+  el.innerHTML=`<div class="section slim-section"><div class="section-head"><h2>Tüm URL'ler</h2><div class="mini">Aranabilir, sıralanabilir ve dışa aktarılabilir tablo.</div></div>${renderTable('general',['URL','CRAWL','HTTP','DEPTH','TITLE','META','WORDS','KAPSAM','SOFT 404','SCHEMA','TTFB'],pageRows)}</div>`;
+}
+function renderPagesPage(){ renderViewInto('pagesViews','pages'); renderPagesTable(); }
+function renderTrend(){
+  const el=document.getElementById('trendContent'); const d=state.data; if(!el) return;
+  if(!d){ el.innerHTML='<div class="hero-empty">Önce denetim başlatın.</div>'; return; }
+  const report=d.report||{};
+  el.innerHTML=`<div id="trendViews"></div>${renderHistoryPanel(report.history_compare||{}, report.history_recent_runs||[])}`;
+  renderViewInto('trendViews','trend');
+}
+function renderReportPage(){
+  renderSubtabs('reportSubtabs', reportTabs, state.reportSub, 'report-subtab');
+  const sub=state.reportSub||'report';
+  const show=(id,on)=>document.getElementById(id)?.classList.toggle('is-hidden',!on);
+  show('reportContent', sub==='report'); show('trendContent', sub==='trend'); show('recentContent', sub==='history');
+  if(sub==='report') renderReport(); else if(sub==='trend') renderTrend(); else renderRecentReports();
+}
+function setReportTab(key){ state.reportSub=key; renderReportPage(); }
+function renderReport(){
+  const d=state.data; const el=document.getElementById('reportContent'); if(!el||!d) return;
+  el.className='';
+  const report=d.report||{};
+  const jobId=state.jobId||state.lastJobId||'';
+  const j=encodeURIComponent(jobId);
+  const exportBar=jobId?`<div class="toolbar"><a class="pill active" href="/api/export/${j}">JSON (tam veri)</a><a class="pill" href="/api/export/${j}?format=md">Markdown rapor</a><a class="pill" href="/api/export/${j}?format=csv&kind=issues">Bulgular CSV</a><a class="pill" href="/api/export/${j}?format=csv&kind=tasks">Görevler CSV</a><a class="pill" href="/api/export/${j}?format=csv&kind=pages">Sayfalar CSV</a><a class="pill" href="/api/export/${j}?format=csv&kind=images">Görseller CSV</a></div>`:'<div class="mini">Dışa aktarma bağlantıları için bir tarama çalıştırın veya “Geçmiş taramalar” listesinden bir rapor açın.</div>';
+  const decision=[
+    metricCard('Yayın kararı',report.publish_status||'-',textSeverity(report.publish_status||''),'Bloklayıcı teknik sorunlar ve SEO/İndeksleme skoru.',`Risk: ${esc(report.risk_level||'-')}`),
+    metricCard('Bloklayıcı',safeRows(report.blocking_issues).length,inverseSeverity(safeRows(report.blocking_issues).length,0,1),'Genel puandan bağımsız yayın engelleri.',safeRows(report.blocking_issues).slice(0,3).map(esc).join(' · ')||'Yok'),
+    metricCard('Skor güveni',report.score_confidence||'-',report.score_confidence==='yüksek'?'good':report.score_confidence==='orta'?'warning':'neutral','Tarama kapsamına göre puanların güven düzeyi.'),
+    metricCard('Manuel / ölçüm',`${report.manual_reviews||0}/${report.measurements||0}`,'neutral','Puanı düşürmeyen manuel inceleme ve salt ölçüm sonuçları.')
+  ].join('');
+  el.innerHTML=`<div class="section slim-section"><div class="section-head"><h2>Yayın kararı</h2><div class="mini">Genel özet ${esc(report.health_score??'-')} yalnız eski raporlarla uyumluluk için tutulur.</div></div><div class="metric-grid metric-grid-4">${decision}</div></div><div class="section slim-section"><div class="section-head"><h2>Dışa aktarma</h2><div class="mini">Raporu ve tabloları dosya olarak indirin.</div></div>${exportBar}</div>${renderCoverageMatrix()}`;
+}
 
 function allIssueGroups(){ return safeRows(state.data?.issue_groups); }
 function issueGroupMap(){ const map={}; for(const g of allIssueGroups()){ map[g.code]=g; } return map; }
@@ -833,8 +977,8 @@ function renderAreaOverview(pageKey, subKey){
   const measurements = issues.filter(g=>groupResultType(g)==='measurement').length;
   return `<div class="card-grid u-mt-14 u-mb-12">
     <div class="card"><h3>Bu görünümdeki kontrol</h3><div class="value">${esc(counts.total)}</div><div class="mini">Backend registry + çalışma durumu · ${esc(state.controlRegistrySource||'backend')}</div></div>
-    <div class="card"><h3>Çalışan kontrol</h3><div class="value">${esc(counts.checked)}/${esc(counts.total)}</div><div class="mini">Pass + aktif bulgu</div></div>
-    <div class="card"><h3>Pass / Issue</h3><div class="value">${esc(counts.pass)} / ${esc(counts.fail)}</div><div class="mini">Issue yoksa yalnız mod çalıştıysa pass sayılır</div></div>
+    <div class="card"><h3>Çalışan kontrol</h3><div class="value">${esc(counts.checked)}/${esc(counts.total)}</div><div class="mini">Geçti + aktif bulgu</div></div>
+    <div class="card"><h3>Geçti / bulgu</h3><div class="value">${esc(counts.pass)} / ${esc(counts.fail)}</div><div class="mini">Bulgu yoksa ve mod çalıştıysa “geçti” sayılır</div></div>
     <div class="card"><h3>Atlandı / Kapalı / N/A</h3><div class="mini">${badgeHtml(runStatusToBadgeStatus('skipped'), counts.skipped, 'Atlanan kontrol')} ${badgeHtml(runStatusToBadgeStatus('disabled'), counts.disabled, 'Kapalı kontrol')} ${badgeHtml(runStatusToBadgeStatus('not_available'), counts.not_available, 'API/bağımlılık eksik')}</div><div class="mini u-mt-6">Kritik ${esc(errors)} · Uyarı ${esc(warnings)} · Manuel ${esc(manuals)} · Bilgi ${esc(notices)} · Ölçüm ${esc(measurements)}</div></div>
   </div>`;
 }
@@ -853,16 +997,16 @@ function renderAreaCoverage(pageKey, subKey){
       const hit = st.issue;
       return `<li>${badgeHtml(st.uiStatus, st.label, st.tip)} ${esc(item.title)}${hit ? ` <span class="mini">· ${esc(hit.count)} URL</span>` : ` <span class="mini">· ${esc(st.family||controlFamilyForItem(item))}</span>`}</li>`;
     }).join('');
-    return `<div class="legend-card"><h3>${esc(section)} <span class="mini">${counts.checked}/${items.length} çalıştı</span></h3><div class="mini u-mb-6">Pass ${counts.pass} · Issue ${counts.fail} · Atlandı ${counts.skipped} · Kapalı ${counts.disabled} · N/A ${counts.not_available}</div><ul>${lis}</ul></div>`;
+    return `<div class="legend-card"><h3>${esc(secPath(section))} <span class="mini">${counts.checked}/${items.length} çalıştı</span></h3><div class="mini u-mb-6">Geçti ${counts.pass} · Bulgu ${counts.fail} · Atlandı ${counts.skipped} · Kapalı ${counts.disabled} · Uygulanmaz ${counts.not_available}</div><ul>${lis}</ul></div>`;
   }).join('');
-  return `<div class="section"><div class="section-head"><h2>Kontrol kapsamı</h2><div class="mini">Pass / issue / skipped / disabled ayrımıyla</div></div><div class="legend-grid">${cards}</div></div>`;
+  return `<div class="section"><div class="section-head"><h2>Kontrol kapsamı</h2><div class="mini">Geçti / bulgu / atlandı / kapalı ayrımıyla</div></div><div class="legend-grid">${cards}</div></div>`;
 }
 function renderAreaIssueTable(pageKey, subKey, tableKey='area_issues'){
   const groups = issuesForArea(pageKey, subKey).slice().sort((a,b)=>{
     const order={error:0,warning:1,notice:2};
     return (order[a.severity]??9)-(order[b.severity]??9) || b.count-a.count;
   });
-  if(!groups.length) return `<div class="section"><div class="section-head"><h2>Aktif bulgular</h2><div class="mini">Bu görünümde aktif issue yok</div></div><div class="card"><div class="muted">İlgili kontrol ailesinde tetiklenen issue bulunmadı.</div></div></div>`;
+  if(!groups.length) return `<div class="section"><div class="section-head"><h2>Aktif bulgular</h2><div class="mini">Bu görünümde aktif bulgu yok</div></div><div class="card"><div class="muted">İlgili kontrol ailesinde tetiklenen bulgu bulunmadı.</div></div></div>`;
   const rows = groups.map(g=>({
     'SECTION': textObj(`${g.category} / ${g.section}`),
     'CONTROL': textObj(g.title || '-'),
@@ -871,7 +1015,7 @@ function renderAreaIssueTable(pageKey, subKey, tableKey='area_issues'){
     'SAMPLE': textObj(g.sample_value || '-', g.sample_value || '-'),
     'HOW TO FIX': textObj(g.how_to_fix || '-', g.how_to_fix || '-')
   }));
-  return `<div class="section"><div class="section-head"><h2>Aktif bulgular</h2><div class="mini">Issue motorundan gelen tetiklenen kurallar</div></div>${renderTable(tableKey, ['SECTION','CONTROL','SEVERITY','AFFECTED','SAMPLE','HOW TO FIX'], rows)}</div>`;
+  return `<div class="section"><div class="section-head"><h2>Aktif bulgular</h2><div class="mini">Bulgu motorunun tetiklediği kurallar</div></div>${renderTable(tableKey, ['SECTION','CONTROL','SEVERITY','AFFECTED','SAMPLE','HOW TO FIX'], rows)}</div>`;
 }
 function renderAreaShell(pageKey, subKey, title, note, tableHtml, extra=''){
   return `<div class="note"><strong>${esc(title)} görünüm notu:</strong> ${esc(note)}</div>${renderAreaOverview(pageKey, subKey)}${renderAreaCoverage(pageKey, subKey)}${extra}${tableHtml}${renderAreaIssueTable(pageKey, subKey, `${pageKey}_${subKey}_issues`)}`;
@@ -902,7 +1046,7 @@ function renderCoverageMatrix(){
       'CONTROLS': textObj(items.map(item=>`${item.title} [${runStatusLabel(controlStatusForItem(item).runStatus)}]`).join(' • '), items.map(item=>item.title).join(' • '))
     });
   }
-  return `<div class="section"><div class="section-head"><h2>Tüm kontrol matrisi</h2><div class="mini">Stage 47: Backend registry + çalışma durumu</div></div>${renderTable('control_matrix',['SECTION','TOTAL','CHECKED','PASS','ISSUE','SKIPPED','DISABLED','N/A','WORST','CONTROLS'], rows)}</div>`;
+  return `<div class="section"><div class="section-head"><h2>Tüm kontrol matrisi</h2><div class="mini">Kontrol kayıt defteri ve çalışma durumu</div></div>${renderTable('control_matrix',['SECTION','TOTAL','CHECKED','PASS','ISSUE','SKIPPED','DISABLED','N/A','WORST','CONTROLS'], rows)}</div>`;
 }
 
 
@@ -964,6 +1108,7 @@ function startAudit(){
   const stop=document.getElementById('stopBtn'); if(stop) stop.style.display='';
   const dashboard=document.getElementById('dashboardContent');
   if(dashboard) dashboard.innerHTML=`<section class="crawl-live-panel"><div class="crawl-live-top"><div><span class="core-kicker">CANLI TARAMA</span><h2 id="crawlLiveTitle">Tarama hazırlanıyor</h2><p id="crawlLiveStatus">İstek sunucuya gönderiliyor…</p></div><div class="crawl-percent" id="crawlPercent">0%</div></div><div class="crawl-progress-track" aria-label="Tarama ilerlemesi"><div id="progressBar"></div></div><div class="crawl-live-stats"><div><span>İşlenen</span><strong id="crawlProcessed">0</strong></div><div><span>Keşfedilen</span><strong id="crawlDiscovered">0</strong></div><div><span>Kuyruk Tepe</span><strong id="crawlQueue">0</strong></div><div><span>Hata</span><strong id="crawlErrors">0</strong></div></div><div class="crawl-recent"><div class="crawl-recent-head"><strong>Son taranan 5 URL</strong><span>Canlı güncellenir</span></div><ol id="crawlRecentUrls"><li>Henüz URL taranmadı.</li></ol></div><details class="crawl-log-details"><summary>Teknik günlük</summary><div class="log" id="logBox"></div></details></section>`;
+  document.body.classList.remove('launch-open');
   showPage('dashboard');
   const selectedScopeMode=uiValue('scopeMode','all');
   const payload={
@@ -1259,22 +1404,22 @@ function renderBatchQueue(){
   const batch=currentBatch();
   if(state.batchSub==='queue'){
     const sample='https://example.com/\nAna sayfa | https://example.com/\nKategori | https://example.com/category/';
-    box.innerHTML=`<div class="note"><strong>Manual Batch Queue:</strong> Otomatik zamanlama yoktur. Burada birden fazla URL/proje sıraya alınır ve mevcut audit motoru her item için sırayla çalışır.</div>
+    box.innerHTML=`<div class="note"><strong>Manuel toplu kuyruk:</strong> Otomatik zamanlama yoktur. Burada birden fazla URL/proje sıraya alınır ve mevcut audit motoru her item için sırayla çalışır.</div>
     <div class="section"><div class="section-head"><h2>Yeni manuel kuyruk</h2><div class="mini">Her satıra URL yaz. İsteğe bağlı: Etiket | URL</div></div>
-      <div class="card"><div class="toolbar"><input id="batchName" placeholder="Batch adı" value="Manual Batch ${new Date().toISOString().slice(0,10)}"><button class="secondary" data-action="batch-create">Batch oluştur</button><button class="secondary" data-action="batch-refresh">Yenile</button></div><textarea id="batchUrls" placeholder="${esc(sample)}"></textarea><div class="mini u-mt-8">Üst bardaki max pages, crawl/render/a11y/security/LLM gibi ana ayarlar base settings olarak kaydedilir. API key/token değerleri batch dosyasına yazılmaz.</div></div></div>
+      <div class="card"><div class="toolbar"><input id="batchName" placeholder="Toplu iş adı" value="Manual Batch ${new Date().toISOString().slice(0,10)}"><button class="secondary" data-action="batch-create">Toplu iş oluştur</button><button class="secondary" data-action="batch-refresh">Yenile</button></div><textarea id="batchUrls" placeholder="${esc(sample)}"></textarea><div class="mini u-mt-8">Üst bardaki max pages, crawl/render/a11y/security/LLM gibi ana ayarlar temel ayarlar olarak kaydedilir. API key/token değerleri batch dosyasına yazılmaz.</div></div></div>
       ${renderBatchRunsTable()}`;
     return;
   }
   if(state.batchSub==='runs'){
-    box.innerHTML=`<div class="section"><div class="section-head"><h2>Batch Runs</h2><div class="toolbar"><button class="secondary" data-action="batch-refresh">Yenile</button></div></div>${renderBatchRunsTable()}</div>`;
+    box.innerHTML=`<div class="section"><div class="section-head"><h2>Toplu çalıştırmalar</h2><div class="toolbar"><button class="secondary" data-action="batch-refresh">Yenile</button></div></div>${renderBatchRunsTable()}</div>`;
     return;
   }
   if(!batch){ box.innerHTML='<div class="hero-empty">Önce bir batch oluştur.</div>'; return; }
   if(state.batchSub==='items'){
-    box.innerHTML=`${renderBatchHeader(batch)}<div class="section"><div class="section-head"><h2>Batch Items</h2><div class="toolbar"><button class="secondary" data-action="batch-start" data-key="${esc(batch.id)}">Başlat</button><button class="secondary" data-action="batch-stop" data-key="${esc(batch.id)}">Durdur</button></div></div>${renderBatchItemsTable(batch)}</div>`;
+    box.innerHTML=`${renderBatchHeader(batch)}<div class="section"><div class="section-head"><h2>Toplu iş öğeleri</h2><div class="toolbar"><button class="secondary" data-action="batch-start" data-key="${esc(batch.id)}">Başlat</button><button class="secondary" data-action="batch-stop" data-key="${esc(batch.id)}">Durdur</button></div></div>${renderBatchItemsTable(batch)}</div>`;
     return;
   }
-  box.innerHTML=`${renderBatchHeader(batch)}<div class="section"><div class="section-head"><h2>Batch Export</h2><div class="mini">JSON ve CSV</div></div><div class="engine-links"><a href="/api/batches/${esc(batch.id)}/export"><strong>JSON</strong><span class="mini">Batch metadata + item durumları</span></a><a href="/api/batches/${esc(batch.id)}/export?format=csv"><strong>Items CSV</strong><span class="mini">URL bazlı skor/durum özeti</span></a></div></div>`;
+  box.innerHTML=`${renderBatchHeader(batch)}<div class="section"><div class="section-head"><h2>Toplu dışa aktarma</h2><div class="mini">JSON ve CSV</div></div><div class="engine-links"><a href="/api/batches/${esc(batch.id)}/export"><strong>JSON</strong><span class="mini">Batch metadata + item durumları</span></a><a href="/api/batches/${esc(batch.id)}/export?format=csv"><strong>Items CSV</strong><span class="mini">URL bazlı skor/durum özeti</span></a></div></div>`;
 }
 function renderBatchHeader(batch){
   const c=batch.counts||{};
@@ -1356,7 +1501,7 @@ function renderReportPacks(){
   if(state.packSub==='builder'){
     const currentJobHint=state.jobId?`Son job: ${esc(state.jobId)}`:'Son job yok';
     const batchOptions=safeRows(state.batches).map(b=>`<option value="${esc(b.id)}" ${b.id===state.currentBatchId?'selected':''}>${esc(b.name||b.id)} · ${esc(b.status||'-')}</option>`).join('');
-    box.innerHTML=`<div class="section"><div class="section-head"><h2>Report Pack Builder</h2><div class="mini">Tek job, batch veya job ID listesinden yönetici raporu + görev paketleri üretir.</div></div><div class="card-grid"><div class="card"><h3>Paket adı</h3><input id="packName" placeholder="Örn. Mayıs Teknik SEO Sprint Paketi" value="Report Pack ${new Date().toISOString().slice(0,10)}"><div class="mini u-mt-8">${currentJobHint}</div></div><div class="card"><h3>Son audit</h3><button class="secondary" data-action="pack-create-current">Mevcut job'dan oluştur</button><div class="mini u-mt-8">Report ekranındaki aktif audit sonucu kullanılır.</div></div><div class="card"><h3>Batch</h3><select id="packBatchSelect"><option value="">Batch seç</option>${batchOptions}</select><button class="secondary u-mt-8" data-action="pack-create-batch">Batch'ten oluştur</button><div class="mini u-mt-8">Sadece bellekte sonucu bulunan tamamlanmış job'lar pakete dahil edilir.</div></div></div><div class="section"><div class="card"><h3>Manuel Job ID Listesi</h3><textarea id="packJobIds" placeholder="job_id_1\njob_id_2\njob_id_3"></textarea><button class="secondary" data-action="pack-create-joblist">Job listesinden oluştur</button></div></div></div>`;
+    box.innerHTML=`<div class="section"><div class="section-head"><h2>Report Pack Builder</h2><div class="mini">Tek job, batch veya job ID listesinden yönetici raporu + görev paketleri üretir.</div></div><div class="card-grid"><div class="card"><h3>Paket adı</h3><input id="packName" placeholder="Örn. Mayıs Teknik SEO Sprint Paketi" value="Report Pack ${new Date().toISOString().slice(0,10)}"><div class="mini u-mt-8">${currentJobHint}</div></div><div class="card"><h3>Son audit</h3><button class="secondary" data-action="pack-create-current">Mevcut job'dan oluştur</button><div class="mini u-mt-8">Report ekranındaki aktif audit sonucu kullanılır.</div></div><div class="card"><h3>Batch</h3><select id="packBatchSelect"><option value="">Toplu iş seç</option>${batchOptions}</select><button class="secondary u-mt-8" data-action="pack-create-batch">Batch'ten oluştur</button><div class="mini u-mt-8">Sadece bellekte sonucu bulunan tamamlanmış job'lar pakete dahil edilir.</div></div></div><div class="section"><div class="card"><h3>Manuel Job ID Listesi</h3><textarea id="packJobIds" placeholder="job_id_1\njob_id_2\njob_id_3"></textarea><button class="secondary" data-action="pack-create-joblist">Job listesinden oluştur</button></div></div></div>`;
     return;
   }
   if(state.packSub==='packs'){
@@ -1389,7 +1534,7 @@ function renderPackTasks(pack){
 }
 function renderPackExports(pack){
   const id=esc(pack.id);
-  return `<div class="section"><div class="section-head"><h2>Report Pack Export</h2><div class="mini">Yönetici raporu + iş listeleri + müşteri teslim paketi</div></div><div class="engine-links"><a href="/api/report-packs/${id}/bundle"><strong>Client Delivery ZIP</strong><span class="mini">HTML + MD + JSON + tüm CSV dosyaları</span></a><a href="/api/report-packs/${id}/export?format=html"><strong>HTML Report</strong><span class="mini">Tarayıcıda açılabilir yönetici raporu</span></a><a href="/api/report-packs/${id}/export?format=pdf"><strong>PDF Report</strong><span class="mini">Server-side Playwright PDF çıktısı</span></a><button class="secondary" data-action="pack-theme-tab"><strong>White Label Export</strong><span class="mini">Kapaklı, logo/renk destekli HTML/ZIP/PDF</span></button><a href="/api/report-packs/${id}/export"><strong>JSON</strong><span class="mini">Tam paket verisi</span></a><a href="/api/report-packs/${id}/export?format=md"><strong>Markdown</strong><span class="mini">Yönetici raporu</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=sites"><strong>Sites CSV</strong><span class="mini">Site/job özeti</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=issues"><strong>Issues CSV</strong><span class="mini">Birleşik issue matrix</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=critical_path"><strong>Critical Path CSV</strong><span class="mini">P0/P1 yol haritası</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=developer_tasks"><strong>Dev Tasks CSV</strong><span class="mini">Geliştirici görevleri</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=content_tasks"><strong>Content Tasks CSV</strong><span class="mini">İçerik görevleri</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=quick_wins"><strong>Quick Wins CSV</strong><span class="mini">Hızlı kazanımlar</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=weakest_pages"><strong>Weak Pages CSV</strong><span class="mini">En riskli URL'ler</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=tasks"><strong>All Tasks CSV</strong><span class="mini">Tüm öncelikli görevler</span></a></div><div class="note u-mt-16"><strong>Stage 18:</strong> HTML ve White Label raporlar artık uygulama içinden Playwright/Chromium ile PDF olarak da üretilebilir.</div></div>`;
+  return `<div class="section"><div class="section-head"><h2>Report Pack Export</h2><div class="mini">Yönetici raporu + iş listeleri + müşteri teslim paketi</div></div><div class="engine-links"><a href="/api/report-packs/${id}/bundle"><strong>Client Delivery ZIP</strong><span class="mini">HTML + MD + JSON + tüm CSV dosyaları</span></a><a href="/api/report-packs/${id}/export?format=html"><strong>HTML Report</strong><span class="mini">Tarayıcıda açılabilir yönetici raporu</span></a><a href="/api/report-packs/${id}/export?format=pdf"><strong>PDF Report</strong><span class="mini">Server-side Playwright PDF çıktısı</span></a><button class="secondary" data-action="pack-theme-tab"><strong>White Label Export</strong><span class="mini">Kapaklı, logo/renk destekli HTML/ZIP/PDF</span></button><a href="/api/report-packs/${id}/export"><strong>JSON</strong><span class="mini">Tam paket verisi</span></a><a href="/api/report-packs/${id}/export?format=md"><strong>Markdown</strong><span class="mini">Yönetici raporu</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=sites"><strong>Sites CSV</strong><span class="mini">Site/job özeti</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=issues"><strong>Issues CSV</strong><span class="mini">Birleşik issue matrix</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=critical_path"><strong>Critical Path CSV</strong><span class="mini">P0/P1 yol haritası</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=developer_tasks"><strong>Dev Tasks CSV</strong><span class="mini">Geliştirici görevleri</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=content_tasks"><strong>Content Tasks CSV</strong><span class="mini">İçerik görevleri</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=quick_wins"><strong>Quick Wins CSV</strong><span class="mini">Hızlı kazanımlar</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=weakest_pages"><strong>En zayıf sayfalar CSV</strong><span class="mini">En riskli URL'ler</span></a><a href="/api/report-packs/${id}/export?format=csv&kind=tasks"><strong>All Tasks CSV</strong><span class="mini">Tüm öncelikli görevler</span></a></div><div class="note u-mt-16"><strong></strong> HTML ve White Label raporlar artık uygulama içinden Playwright/Chromium ile PDF olarak da üretilebilir.</div></div>`;
 }
 function renderPackWhiteLabel(pack){
   const d=state.whiteLabelDefaults||{};
@@ -1400,7 +1545,7 @@ function renderPackWhiteLabel(pack){
     <div class="card"><h3>Renk / görünüm</h3><label>Vurgu rengi</label><input id="wlAccentColor" type="color" value="${esc(d.accent_color||'#1d4ed8')}"><label>Kapak koyu rengi</label><input id="wlSecondaryColor" type="color" value="${esc(d.secondary_color||'#0f172a')}"><label><input id="wlToc" type="checkbox" checked> İçindekiler ekle</label><label><input id="wlSignature" type="checkbox" checked> Onay/notlar sayfası ekle</label><label><input id="wlWatermark" type="checkbox"> Hafif watermark ekle</label></div>
     <div class="card"><h3>Teslim notları</h3><label>Gizlilik notu</label><input id="wlConfidentiality" value="Dahili kullanım / müşteri teslim raporu"><label>Footer notu</label><input id="wlFooterNote" value="Bu rapor SEO Audit Suite tarafından oluşturulmuştur."><div class="toolbar u-mt-14"><button class="secondary" data-action="pack-white-preview" data-key="${esc(pack.id)}">Önizle</button><button class="secondary" data-action="pack-white-html" data-key="${esc(pack.id)}">HTML indir</button><button class="secondary" data-action="pack-white-pdf" data-key="${esc(pack.id)}">PDF indir</button><button class="secondary" data-action="pack-white-zip" data-key="${esc(pack.id)}">White Label ZIP</button></div></div>
   </div>
-  <div class="note u-mt-16"><strong>PDF notu:</strong> Stage 18 ile PDF çıktısı sunucu tarafında Playwright/Chromium üzerinden alınır. İlk kurulumda <code>python -m playwright install chromium</code> komutu gerekebilir.</div>
+  <div class="note u-mt-16"><strong>PDF notu:</strong> PDF çıktısı sunucu tarafında Playwright/Chromium üzerinden alınır. İlk kurulumda <code>python -m playwright install chromium</code> komutu gerekebilir.</div>
   </div>`;
 }
 function collectWhiteLabelTheme(){
@@ -1467,7 +1612,7 @@ function renderDesktopPack(){
     'ACTIONS':htmlObj(`<a class="secondary" href="/api/desktop/packages/${encodeURIComponent(p.filename)}">İndir</a>`)
   }));
   box.innerHTML=`<div class="section"><div class="section-head"><h2>Desktop Packaging / Installer Preparation</h2><div class="toolbar"><button class="secondary" data-action="desktop-refresh">Durumu yenile</button><button data-action="desktop-build">Portable ZIP oluştur</button></div></div>
-  <div class="note"><strong>Stage 20:</strong> Windows için venv kurulum scriptleri, Playwright Chromium hazırlığı, ortam kontrolü ve secret içermeyen portable ZIP üretimi. Bu aşama gerçek .exe üretmeden önce güvenli masaüstü çalışma paketini standartlaştırır.</div></div>
+  <div class="note"><strong></strong> Windows için venv kurulum scriptleri, Playwright Chromium hazırlığı, ortam kontrolü ve secret içermeyen portable ZIP üretimi. Bu aşama gerçek .exe üretmeden önce güvenli masaüstü çalışma paketini standartlaştırır.</div></div>
   <div class="card-grid u-mt-14">
     <div class="card"><h3>Python</h3><div class="value">${esc(py.version||'-')}</div><div class="mini">${esc(py.executable||'-')}</div><div class="mini">${renderRich(badgeObj(py.ok?'good':'bad', py.ok?'Uygun':'Güncelle', py.recommended||''))}</div></div>
     <div class="card"><h3>Flask</h3><div class="value">${flask.ok?'OK':'-'}</div><div class="mini mono">${esc((flask.stdout||flask.stderr||flask.error||'').slice(0,160))}</div></div>
@@ -1516,7 +1661,7 @@ function renderExeBuilder(){
     'ACTIONS':htmlObj(`<a class="secondary" href="/api/exe/builds/${encodeURIComponent(p.filename)}">İndir</a>`)
   }));
   box.innerHTML=`<div class="section"><div class="section-head"><h2>EXE Builder / PyInstaller</h2><div class="toolbar"><button class="secondary" data-action="exe-refresh">Durumu yenile</button><button class="secondary" data-action="exe-prepare">Build hazırla (spec)</button><button data-action="exe-build-custom">EXE derle</button><button class="secondary" data-action="exe-clean">Temizle</button></div></div>
-  <div class="note"><strong>Stage 21:</strong> PyInstaller ile tek-dizin (onedir) veya tek-dosya (onefile) Windows paketi üretimi. Derleme uzun sürebilir; önce "Build hazırla" ile spec/komutları kontrol edebilirsin. Gerçek .exe yalnızca Windows üzerinde üretilir.</div></div>
+  <div class="note"><strong></strong> PyInstaller ile tek-dizin (onedir) veya tek-dosya (onefile) Windows paketi üretimi. Derleme uzun sürebilir; önce "Build hazırla" ile spec/komutları kontrol edebilirsin. Gerçek .exe yalnızca Windows üzerinde üretilir.</div></div>
   <div class="card-grid u-mt-14">
     <div class="card"><h3>Python</h3><div class="value">${esc(py.version||'-')}</div><div class="mini mono">${esc(py.executable||'-')}</div></div>
     <div class="card"><h3>PyInstaller</h3><div class="value">${pin.installed?'OK':'-'}</div><div class="mini mono">${esc(pin.version||pin.install_command||'python -m pip install pyinstaller')}</div></div>
@@ -1556,7 +1701,7 @@ function renderShellLauncher(){
   }));
   const webviewOk = webview.ok || (String(webview.stdout||'').toLowerCase().includes('ok'));
   box.innerHTML=`<div class="section"><div class="section-head"><h2>Desktop Shell / Launcher</h2><div class="toolbar"><button class="secondary" data-action="shell-refresh">Durumu yenile</button><button class="secondary" data-action="shell-probe">pywebview probe</button><button data-action="shell-build">Shell ZIP oluştur</button></div></div>
-  <div class="note"><strong>Stage 22:</strong> Flask çekirdeği bozulmadan uygulamayı yerel desktop shell gibi başlatan launcher eklendi. pywebview varsa tek pencere açar; yoksa otomatik olarak normal tarayıcıya düşer.</div></div>
+  <div class="note"><strong></strong> Flask çekirdeği bozulmadan uygulamayı yerel desktop shell gibi başlatan launcher eklendi. pywebview varsa tek pencere açar; yoksa otomatik olarak normal tarayıcıya düşer.</div></div>
   <div class="card-grid u-mt-14">
     <div class="card"><h3>Python</h3><div class="value">${esc(py.version||'-')}</div><div class="mini mono">${esc(py.executable||'-')}</div><div class="mini">${renderRich(badgeObj(py.ok?'good':'bad', py.ok?'Uygun':'Güncelle','Python 3.10+ önerilir'))}</div></div>
     <div class="card"><h3>Flask</h3><div class="value">${flask.ok?'OK':'-'}</div><div class="mini mono">${esc((flask.stdout||flask.stderr||flask.error||'').slice(0,160))}</div></div>
@@ -1636,7 +1781,7 @@ function renderOfflineAssetsStatus(){
       <div class="card"><h3>Remote URL</h3><div class="value">${esc(deps.remote_dependency_count||0)}</div><div class="mini">HTML/CSS/JS içinde dış bağlantı</div></div>
       <div class="card"><h3>Google Fonts</h3><div class="value">${esc(deps.google_font_dependency_count||0)}</div><div class="mini">fonts.googleapis / fonts.gstatic işareti</div></div>
       <div class="card"><h3>Font Binary</h3><div class="value">${font.font_binaries_included?'Var':'Yok'}</div><div class="mini">Sistem font stack kullanılır.</div></div></div></div>
-    <div class="section"><div class="callout"><strong>Stage 27 notu:</strong> Bu paket font dosyası içermez. UI, işletim sistemi font yığınıyla çalışır; bu nedenle internet bağlantısı ve Google Fonts CSP izni gerekmez.</div></div>
+    <div class="section"><div class="callout"><strong>Not:</strong> Bu paket font dosyası içermez. UI, işletim sistemi font yığınıyla çalışır; bu nedenle internet bağlantısı ve Google Fonts CSP izni gerekmez.</div></div>
     <div class="section"><div class="section-head"><h2>Offline Checks</h2><div class="mini">Dış bağımlılık ve sistem font kontrolleri</div></div>${checks.length?renderTable('offline_checks',['STATUS','KONTROL','DETAY'],checks):'<div class="mini">Kontrol yok.</div>'}</div>
     <div class="section"><div class="section-head"><h2>External Dependencies</h2><div class="mini">0 olması hedeflenir.</div></div>${remoteRows.length?renderTable('offline_remote',['SOURCE','KIND','HOST','URL'],remoteRows):'<div class="mini">Dış asset bağımlılığı bulunmadı.</div>'}</div>
     <div class="section"><div class="section-head"><h2>Recommended Offline CSP</h2><div class="mini">Remote font izni gerektirmez.</div></div><pre>${esc(data.recommended_csp||'')}</pre></div>`;
@@ -1697,13 +1842,13 @@ function renderTableViews(){
   const checkRows=safeRows(data.checks).map(c=>({'STATUS':badgeObj(c.status==='pass'?'good':(c.status==='fail'?'error':'warning'),c.status||'-'),'CODE':textObj(c.code||'-'),'SEVERITY':textObj(c.severity||'-'),'DETAIL':textObj(c.detail||'-')}));
   const featRows=safeRows(data.features||manifest.features).map(f=>({'FEATURE':textObj(f.title||f.id||'-'),'SCOPE':textObj(f.scope||'-')}));
   const assetRows=safeRows(data.assets).map(a=>({'ASSET':textObj(a.path||'-'),'EXISTS':badgeObj(a.exists?'good':'error',a.exists?'Var':'Yok'),'RAW':metricObj(a.size_bytes||0,'notice'),'GZIP':metricObj(a.gzip_bytes||0,'notice'),'HASH':textObj(String(a.sha256||'').slice(0,16))}));
-  el.innerHTML=`<div class="note"><strong>Stage 31:</strong> Her renderTable çıktısına hızlı arama, kolon görünürlüğü, sıralama ve local saved view eklenir. Export verileri etkilenmez; bu yalnızca UI görünümüdür.</div>
+  el.innerHTML=`<div class="note"><strong></strong> Her renderTable çıktısına hızlı arama, kolon görünürlüğü, sıralama ve local saved view eklenir. Export verileri etkilenmez; bu yalnızca UI görünümüdür.</div>
     <div class="toolbar u-mt-12"><button type="button" class="pill active" data-action="table-views-refresh">Yenile</button><a class="pill" href="/api/table-views/manifest">Manifest JSON</a><a class="pill" href="/api/table-views/export?format=md">Markdown</a><a class="pill" href="/api/table-views/export?format=csv">CSV</a><button type="button" class="secondary" data-action="tv-clear-all">Tüm table view state temizle</button></div>
     <div class="card-grid u-mt-14"><div class="card"><h3>Skor</h3><div class="value">${esc(data.score??'-')}</div><div class="mini">${esc(data.summary||'-')}</div></div><div class="card"><h3>Kontrol</h3><div class="value">${esc(counts.total||0)}</div><div class="mini">Pass ${esc(counts.pass||0)} · Fail ${esc(counts.fail||0)}</div></div><div class="card"><h3>Kayıtlı görünüm</h3><div class="value">${esc(Object.keys(state.tableSavedViews||{}).length)}</div><div class="mini">localStorage tabanlı</div></div><div class="card"><h3>Aktif arama</h3><div class="value">${esc(searchRows.length)}</div><div class="mini">Geçerli oturum/kalıcı arama</div></div><div class="card"><h3>renderTable</h3><div class="value">${esc(metrics.render_table_calls||0)}</div><div class="mini">Otomatik kapsanan tablo çağrısı</div></div></div>
     <div class="section"><div class="section-head"><h2>Özellikler</h2></div>${renderTable('table_views_features',['FEATURE','SCOPE'],featRows)}</div>
     <div class="section"><div class="section-head"><h2>Kayıtlı tablo görünümleri</h2></div>${savedRows.length?renderTable('table_views_saved',['TABLE','HIDDEN','SORT','SAVED','ACTIONS'],savedRows):'<div class="card"><div class="muted">Henüz kayıtlı görünüm yok.</div></div>'}</div>
     <div class="section"><div class="section-head"><h2>Aktif aramalar</h2></div>${searchRows.length?renderTable('table_views_searches',['TABLE','SEARCH','ACTIONS'],searchRows):'<div class="card"><div class="muted">Aktif tablo araması yok.</div></div>'}</div>
-    <div class="section"><div class="section-head"><h2>Stage 31 checks</h2></div>${renderTable('table_views_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>
+    <div class="section"><div class="section-head"><h2>Kontroller</h2></div>${renderTable('table_views_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>
     <div class="section"><div class="section-head"><h2>İlgili assetler</h2></div>${renderTable('table_views_assets',['ASSET','EXISTS','RAW','GZIP','HASH'],assetRows)}</div>`;
 }
 
@@ -1716,12 +1861,12 @@ function renderTableExportStatus(){
   const featRows=safeRows(data.features).map(f=>({'FEATURE':textObj(f.title||f.id||'-'),'SCOPE':textObj(f.scope||'-')}));
   const assetRows=safeRows(data.assets).map(a=>({'ASSET':textObj(a.path||'-'),'EXISTS':badgeObj(a.exists?'good':'error',a.exists?'Var':'Yok'),'RAW':metricObj(a.size_bytes||0,'notice','Byte'),'GZIP':metricObj(a.gzip_bytes||0,'notice','Gzip byte'),'HASH':textObj(String(a.sha256||'').slice(0,16))}));
   const last=state.tableExportLast||{};
-  el.innerHTML=`<div class="note"><strong>Stage 32 — Filtered Export:</strong> Tablodaki aktif arama, sıralama ve görünen kolonlar dikkate alınarak CSV/JSON/Markdown çıktı üretilir. Virtual table kullanılsa bile export, DOM'da görünen satırlarla sınırlı kalmaz.</div>
+  el.innerHTML=`<div class="note"><strong>Filtrelenmiş dışa aktarma:</strong> Tablodaki aktif arama, sıralama ve görünen kolonlar dikkate alınarak CSV/JSON/Markdown çıktı üretilir. Virtual table kullanılsa bile export, DOM'da görünen satırlarla sınırlı kalmaz.</div>
     <div class="toolbar u-mt-12"><button type="button" class="pill active" data-action="table-export-refresh">Yenile</button><a class="pill" href="/api/table-export/manifest">Manifest JSON</a><a class="pill" href="/api/table-export/export?format=md">Markdown</a><a class="pill" href="/api/table-export/export?format=csv">CSV</a></div>
     <div class="card-grid u-mt-14"><div class="card"><h3>Skor</h3><div class="value">${esc(data.score??'-')}</div><div class="mini">${esc(data.summary||'-')}</div></div><div class="card"><h3>Aktif tablo snapshot</h3><div class="value">${esc(Object.keys(state.tableExportRegistry||{}).length)}</div><div class="mini">renderTable registry</div></div><div class="card"><h3>Format</h3><div class="value value-lg">CSV / JSON / MD</div><div class="mini">Aktif görünüm export</div></div><div class="card"><h3>Son export</h3><div class="value value-lg">${esc(last.format||'-')}</div><div class="mini">${esc(last.key||'Henüz yok')} · ${esc(last.row_count||0)} satır</div></div><div class="card"><h3>Kontrol</h3><div class="value">${esc(counts.total||0)}</div><div class="mini">Pass ${esc(counts.pass||0)} · Fail ${esc(counts.fail||0)}</div></div></div>
     <div class="section"><div class="section-head"><h2>Aktif tablo export registry</h2><div class="mini">Bu oturumda render edilmiş tablolar</div></div>${registryRows.length?renderTable('table_export_registry',['TABLE','ROWS','COLUMNS','QUERY','SORT','UPDATED','EXPORT'],registryRows):'<div class="card"><div class="muted">Henüz export edilebilir tablo snapshot oluşmadı. Önce bir rapor ekranı aç.</div></div>'}</div>
     <div class="section"><div class="section-head"><h2>Özellikler</h2></div>${renderTable('table_export_features',['FEATURE','SCOPE'],featRows)}</div>
-    <div class="section"><div class="section-head"><h2>Stage 32 checks</h2></div>${renderTable('table_export_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>
+    <div class="section"><div class="section-head"><h2>Kontroller</h2></div>${renderTable('table_export_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>
     <div class="section"><div class="section-head"><h2>İlgili assetler</h2></div>${renderTable('table_export_assets',['ASSET','EXISTS','RAW','GZIP','HASH'],assetRows)}</div>`;
 }
 
@@ -1732,11 +1877,11 @@ function renderUiStateStore(){
   const windowRows=Object.entries(state.virtualTableWindows||{}).map(([k,v])=>({'TABLE KEY':textObj(k,k),'LIMIT':metricObj(v,'notice','Bu tablo için mevcut gösterim limiti.'),'ACTIONS':htmlObj(`<button type="button" class="secondary" data-action="vt-reset" data-key="${esc(k)}">Sıfırla</button>`) }));
   const checkRows=checks.map(c=>({'STATUS':badgeObj(c.status==='pass'?'good':(c.severity==='error'?'error':'warning'),c.status||'-'),'CODE':textObj(c.code||'-'),'SEVERITY':textObj(c.severity||'-'),'DETAIL':textObj(c.detail||'-')}));
   const assetRows=safeRows(data.assets).map(a=>({'ASSET':textObj(a.path||'-'),'EXISTS':badgeObj(a.exists?'good':'error',a.exists?'Var':'Yok'),'RAW':metricObj(a.size_bytes||0,'notice','Byte'),'GZIP':metricObj(a.gzip_bytes||0,'notice','Gzip byte'),'HASH':textObj(String(a.sha256||'').slice(0,16))}));
-  el.innerHTML=`<div class="note"><strong>Stage 30:</strong> Merkezi UI state ve büyük tablo virtualization katmanı. Büyük tablolar ilk yükte sınırlı satır üretir; kullanıcı isterse tabloyu kademeli açar.</div>
+  el.innerHTML=`<div class="note"><strong></strong> Merkezi UI state ve büyük tablo virtualization katmanı. Büyük tablolar ilk yükte sınırlı satır üretir; kullanıcı isterse tabloyu kademeli açar.</div>
     <div class="toolbar u-mt-12"><button type="button" class="pill active" data-action="ui-state-refresh">Yenile</button><a class="pill" href="/api/ui-state/manifest">Manifest JSON</a><a class="pill" href="/api/ui-state/export?format=md">Markdown</a><a class="pill" href="/api/ui-state/export?format=csv">CSV</a></div>
     <div class="card-grid u-mt-14"><div class="card"><h3>Skor</h3><div class="value">${esc(summary.score ?? data.score ?? '-')}</div><div class="mini">${esc(summary.message||data.summary||'-')}</div></div><div class="card"><h3>Virtual threshold</h3><div class="value">${esc(thresholds.virtual_threshold_rows || state.virtualTableThreshold)}</div><div class="mini">Bu satır üstünde tablo kademeli yüklenir.</div></div><div class="card"><h3>Page size</h3><div class="value">${esc(thresholds.virtual_page_size_rows || state.virtualTableDefaultPageSize)}</div><div class="mini">+ butonu ile eklenecek satır sayısı.</div></div><div class="card"><h3>Açık virtual tablo</h3><div class="value">${esc(Object.keys(state.virtualTableWindows||{}).length)}</div><div class="mini">Runtime UI state içinde tutulan tablo pencereleri.</div></div><div class="card"><h3>Central store</h3><div class="value value-lg">${metrics.central_ui_store?'Var':'Yok'}</div><div class="mini">UIStore marker kontrolü.</div></div><div class="card"><h3>Virtual render</h3><div class="value value-lg">${metrics.virtualized_render_table?'Aktif':'Pasif'}</div><div class="mini">renderTable virtualization yönlendirmesi.</div></div></div>
     <div class="section"><div class="section-head"><h2>Runtime virtual windows</h2><div class="mini">Mevcut oturumda kademeli açılmış tablolar</div></div>${windowRows.length?renderTable('ui_virtual_windows',['TABLE KEY','LIMIT','ACTIONS'],windowRows):'<div class="card"><div class="muted">Henüz virtual table penceresi açılmadı.</div></div>'}</div>
-    <div class="section"><div class="section-head"><h2>Stage 30 checks</h2></div>${renderTable('ui_state_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>
+    <div class="section"><div class="section-head"><h2>Kontroller</h2></div>${renderTable('ui_state_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>
     <div class="section"><div class="section-head"><h2>İlgili frontend assetleri</h2></div>${renderTable('ui_state_assets',['ASSET','EXISTS','RAW','GZIP','HASH'],assetRows)}</div>`;
 }
 function setVirtualTableWindow(key, mode){
@@ -1765,7 +1910,7 @@ function renderLazyModuleStatus(){
   }));
   const logRows=safeRows(state.lazyRouteLog).slice(-20).reverse().map(x=>({'MODULE':textObj(x.module||'-'),'STATUS':badgeObj(x.status==='loaded'?'good':'warning',x.status||'-'),'MS':x.ms??'-','AT':textObj(x.at||'-'),'ERROR':textObj(x.error||'-')}));
   const totals=data.totals||{};
-  el.innerHTML = `<div class="note"><strong>Stage 47:</strong> Route-based lazy module ve backend-first control registry katmanı. Kontrol sözlüğü önce /api/control-registry üzerinden gelir; static JS yalnız fallback olarak kullanılır.</div>
+  el.innerHTML = `<div class="note"><strong></strong> Route-based lazy module ve backend-first control registry katmanı. Kontrol sözlüğü önce /api/control-registry üzerinden gelir; static JS yalnız fallback olarak kullanılır.</div>
     <div class="toolbar u-mt-12"><button type="button" class="pill active" data-action="lazy-modules-refresh">Yenile</button><a class="pill" href="/api/lazy-modules/manifest">Manifest JSON</a></div>
     <div class="card-grid u-mt-14 u-mb-12"><div class="card ${data.ok?'asset-ok':'asset-warn'}"><h3>Lazy Module Score</h3><div class="value value-lg">${esc(data.score??'-')}/100</div><div class="mini">${esc(data.summary||'')}</div></div><div class="card"><h3>Chunk sayısı</h3><div class="value">${esc(totals.module_count||modules.length)}</div></div><div class="card"><h3>Toplam gzip</h3><div class="value">${esc(totals.total_gzip_bytes||0)}</div><div class="mini">bytes</div></div><div class="card"><h3>Yüklenen grup</h3><div class="value">${esc(loaded.length)}</div><div class="mini">${esc(loaded.join(', ')||'Henüz yok')}</div></div><div class="card"><h3>Control registry</h3><div class="value">${esc(state.controlRegistryLoaded?'Loaded':'Lazy')}</div><div class="mini">${esc(CONTROL_REGISTRY.length)} kontrol · ${esc(state.controlRegistrySource||'lazy')}</div></div></div>
     <div class="section"><div class="section-head"><h2>Lazy route modules</h2><div class="mini">Route/chunk haritası ve boyut bütçesi</div></div>${renderTable('lazy_modules',['MODULE','ROUTES','LOAD','JS RAW','JS GZIP','PATH','HASH'], rows)}</div>
@@ -1793,10 +1938,10 @@ function renderProductionHardening(){
       <div class="card"><h3>Admin Token</h3><div class="value value-lg">${cfg.admin_token_configured?'Var':'Yok'}</div><div class="mini">Zorunlu: ${cfg.require_admin_token?'Evet':'Hayır'} · Public: ${cfg.public_mode?'Evet':'Hayır'}</div></div>
       <div class="card"><h3>Rate Limit</h3><div class="value">${esc(cfg.rate_limit_per_minute||'-')}</div><div class="mini">Etkin: ${cfg.rate_limit_enabled?'Evet':'Hayır'} / dakika</div></div>
       <div class="card"><h3>Request Limit</h3><div class="value">${esc(cfg.max_content_length_mb||'-')} MB</div><div class="mini">Büyük upload ve gövde taşması engeli</div></div>
-      <div class="card"><h3>CSP</h3><div class="value value-lg">${esc(cfg.csp_mode||'-')}</div><div class="mini">Stage 27 ile remote font izinleri kaldırıldı; Offline Assets ekranını kontrol et.</div></div>
+      <div class="card"><h3>CSP</h3><div class="value value-lg">${esc(cfg.csp_mode||'-')}</div><div class="mini">Uzak font izinleri kaldırıldı; Offline Assets ekranını kontrol et.</div></div>
       <div class="card"><h3>Security Events</h3><div class="value">${esc(events.length||0)}</div><div class="mini">Son kayıtlar</div></div>
     </div>
-    <div class="section"><div class="callout"><strong>Stage 25 notu:</strong> Bu katman yerel kullanımı bozmaz. Public/ekip içi kullanımda <span class="mono">SEO_AUDIT_ADMIN_TOKEN</span> ve <span class="mono">SEO_AUDIT_REQUIRE_ADMIN_TOKEN=true</span> önerilir. Security headers, rate limit, request size limit ve path traversal guard varsayılan olarak devrededir.</div></div>
+    <div class="section"><div class="callout"><strong>Not:</strong> Bu katman yerel kullanımı bozmaz. Public/ekip içi kullanımda <span class="mono">SEO_AUDIT_ADMIN_TOKEN</span> ve <span class="mono">SEO_AUDIT_REQUIRE_ADMIN_TOKEN=true</span> önerilir. Security headers, rate limit, request size limit ve path traversal guard varsayılan olarak devrededir.</div></div>
     <div class="section"><div class="section-head"><h2>Admin Token Helper</h2><div class="mini">Token tarayıcı localStorage içinde tutulur; proje/export verisine kaydedilmez.</div></div><div class="toolbar"><input id="productionAdminToken" type="password" placeholder="Admin token" autocomplete="off" value="${esc(localStorage.getItem('seoAuditAdminToken')||'')}"><button type="button" class="secondary" data-action="production-token-save">Token kaydet</button><button type="button" class="secondary" data-action="production-token-clear">Token temizle</button></div></div>
     <div class="section"><div class="section-head"><h2>Production Checklist</h2><div class="mini">Security Lockdown kontrol listesi</div></div>${checklistRows.length?renderTable('production_checklist',['STATUS','CODE','KONTROL','DETAY'],checklistRows):'<div class="mini">Checklist yüklenmedi.</div>'}</div>
     <div class="section"><div class="section-head"><h2>Security Events</h2><div class="mini">Rate limit, token ve path güvenliği kayıtları</div></div>${eventRows.length?renderTable('production_events',['TARİH','SEVERITY','TÜR','DETAY'],eventRows):'<div class="mini">Henüz security event yok.</div>'}</div>`;
@@ -1830,12 +1975,12 @@ function renderTablePresetsStatus(){
   const presetRows=presets.map(p=>({'PRESET':textObj(p.name||p.id,p.id),'SCOPE':badgeObj(p.scope==='team'?'good':'notice',p.scope||'personal'),'TABLE':textObj(p.table_key||'*'),'SEARCH':textObj(p.search||'-'),'HIDDEN':metricObj(safeRows(p.hidden).length,'notice','Gizli kolon sayısı'),'SORT':textObj(p.sort?`${p.sort.column} ${p.sort.dir}`:'-'),'UPDATED':textObj(p.updated_at||p.created_at||'-'),'ACTIONS':htmlObj(`<button type="button" class="secondary" data-action="tv-apply-preset-id" data-key="${esc(p.id)}">Uygula</button> <button type="button" class="secondary" data-action="tv-delete-preset" data-key="${esc(p.id)}">Sil</button>`)}));
   const tableRows=Object.entries(byTable).map(([table,count])=>({'TABLE':textObj(table),'PRESETS':metricObj(count,'notice','Bu tablo için kayıtlı preset sayısı')}));
   const checkRows=safeRows(data.checks).map(c=>({'STATUS':badgeObj(c.status==='pass'?'good':c.status==='warn'?'warning':'error',c.status||'-'),'CODE':textObj(c.code||'-'),'SEVERITY':textObj(c.severity||'-'),'DETAIL':textObj(c.detail||'-')}));
-  el.innerHTML=`<div class="note"><strong>Stage 33:</strong> Named filter presets ve team view templates. Aktif arama, kolon görünürlüğü ve sıralama ayarları preset olarak kaydedilip JSON ile ekip içinde paylaşılabilir.</div>
+  el.innerHTML=`<div class="note"><strong></strong> Named filter presets ve team view templates. Aktif arama, kolon görünürlüğü ve sıralama ayarları preset olarak kaydedilip JSON ile ekip içinde paylaşılabilir.</div>
     <div class="toolbar u-mt-12"><button type="button" class="pill active" data-action="table-presets-refresh">Yenile</button><button type="button" class="secondary" data-action="table-presets-export-json">Preset JSON indir</button><button type="button" class="secondary" data-action="table-presets-import-json">Preset JSON içe aktar</button><button type="button" class="secondary" data-action="table-presets-clear-all">Tüm presetleri sil</button><a class="pill" href="/api/table-presets/manifest">Manifest JSON</a><a class="pill" href="/api/table-presets/export?format=md">Markdown</a><a class="pill" href="/api/table-presets/export?format=csv">CSV</a></div>
     <div class="card-grid u-mt-14"><div class="card"><h3>Skor</h3><div class="value">${esc(data.score??'-')}</div><div class="mini">${esc(data.summary||'-')}</div></div><div class="card"><h3>Kayıtlı preset</h3><div class="value">${esc(presets.length)}</div><div class="mini">Tarayıcı localStorage</div></div><div class="card"><h3>Team template</h3><div class="value">${esc(presets.filter(p=>p.scope==='team').length)}</div><div class="mini">JSON ile paylaşılabilir</div></div><div class="card"><h3>Tablo kapsamı</h3><div class="value">${esc(Object.keys(byTable).length)}</div><div class="mini">Preset bağlı tablo sayısı</div></div><div class="card"><h3>Kontrol</h3><div class="value">${esc(counts.total||0)}</div><div class="mini">Pass ${esc(counts.pass||0)} · Fail ${esc(counts.fail||0)}</div></div></div>
     <div class="section"><div class="section-head"><h2>Kayıtlı presetler</h2><div class="mini">Named filter preset / team view template listesi</div></div>${presetRows.length?renderTable('table_presets_local',['PRESET','SCOPE','TABLE','SEARCH','HIDDEN','SORT','UPDATED','ACTIONS'],presetRows):'<div class="card"><div class="muted">Henüz preset yok. Herhangi bir tabloda “Preset kaydet” butonunu kullan.</div></div>'}</div>
     <div class="section"><div class="section-head"><h2>Tablo bazlı dağılım</h2></div>${tableRows.length?renderTable('table_presets_by_table',['TABLE','PRESETS'],tableRows):'<div class="card"><div class="muted">Preset dağılımı yok.</div></div>'}</div>
-    <div class="section"><div class="section-head"><h2>Stage 33 kontrolleri</h2></div>${renderTable('table_presets_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>`;
+    <div class="section"><div class="section-head"><h2>Kontroller</h2></div>${renderTable('table_presets_checks',['STATUS','CODE','SEVERITY','DETAIL'],checkRows)}</div>`;
 }
 function renderRecovery(){
   const box=document.getElementById('recoveryContent'); if(!box) return;
@@ -1853,7 +1998,7 @@ function renderRecovery(){
   const modRows=safeRows(diag?.module_probes).map(m=>({'MODULE':m.name,'STATUS':recoveryBadge(!!m.ok),'VERSION/ERROR':textObj(m.version||m.error||'-')}));
   const currentCrash=state.currentCrash;
   const crashHtml=currentCrash?`<div class="section"><div class="section-head"><h2>Crash Detail</h2><div class="toolbar"><button class="secondary" data-action="crash-export-md" data-key="${esc(currentCrash.crash_id)}">MD indir</button><button class="secondary" data-action="crash-export-json" data-key="${esc(currentCrash.crash_id)}">JSON indir</button></div></div><div class="card"><div><strong>${esc(currentCrash.error_type||'-')}</strong> — ${esc(currentCrash.error||'-')}</div><div class="mini mono">${esc(currentCrash.created_at||'-')} · ${esc(currentCrash.crash_id||'-')}</div><pre class="mono pre-scroll-lg">${esc(String(currentCrash.traceback||'').slice(0,16000))}</pre></div></div>`:'';
-  box.innerHTML=`<div class="section"><div class="section-head"><h2>Error Recovery / Crash Diagnostics / Safe Mode</h2><div class="toolbar"><button class="secondary" data-action="recovery-refresh">Yenile</button><button data-action="recovery-diagnostics">Diagnostics çalıştır</button><button class="secondary" data-action="recovery-support-bundle">Support ZIP indir</button></div></div><div class="note"><strong>Stage 24:</strong> Uygulama hata verdiğinde crash raporu üretir; dependency, klasör yazılabilirliği, route registry ve log kuyruklarını kontrol eder. Safe Mode ağır modülleri kapatıp çekirdek crawler ile kurtarma denemesi yapar.</div></div>
+  box.innerHTML=`<div class="section"><div class="section-head"><h2>Error Recovery / Crash Diagnostics / Safe Mode</h2><div class="toolbar"><button class="secondary" data-action="recovery-refresh">Yenile</button><button data-action="recovery-diagnostics">Diagnostics çalıştır</button><button class="secondary" data-action="recovery-support-bundle">Support ZIP indir</button></div></div><div class="note"><strong></strong> Uygulama hata verdiğinde crash raporu üretir; dependency, klasör yazılabilirliği, route registry ve log kuyruklarını kontrol eder. Safe Mode ağır modülleri kapatıp çekirdek crawler ile kurtarma denemesi yapar.</div></div>
   <div class="card-grid u-mt-14">
     <div class="card"><h3>Safe Mode</h3><div class="value">${sm.enabled?'Açık':'Kapalı'}</div><div class="mini">${esc(sm.reason||'-')}</div><div class="toolbar u-mt-10"><button data-action="safe-mode-on">Safe Mode aç</button><button class="secondary" data-action="safe-mode-off">Kapat</button><button class="secondary" data-action="safe-mode-reset">Sıfırla</button></div></div>
     <div class="card"><h3>Diagnostics</h3><div class="value">${diag?esc(diag.score):'-'}</div><div class="mini">${diag?esc(diag.verdict):'Henüz çalışmadı'} · Routes ${esc(diag?.routes_count||'-')}</div></div>
@@ -1878,7 +2023,7 @@ function downloadSupportBundle(){
     .then(blob=>downloadBlob(blob, `support_bundle_${Date.now()}.zip`)).catch(e=>alert(e.message));
 }
 function setSafeMode(enabled){
-  const reason=enabled?'Kullanıcı Stage 24 panelinden güvenli modu açtı':'Kullanıcı Stage 24 panelinden güvenli modu kapattı';
+  const reason=enabled?'Kullanıcı Kurtarma Merkezinden güvenli modu açtı':'Kullanıcı Kurtarma Merkezinden güvenli modu kapattı';
   fetch('/api/recovery/safe-mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled,reason})})
     .then(r=>r.json()).then(d=>{state.recoveryStatus=state.recoveryStatus||{}; state.recoveryStatus.safe_mode=d; renderRecovery(); alert(enabled?'Safe Mode açıldı.':'Safe Mode kapatıldı.');}).catch(e=>alert(e.message));
 }
@@ -1915,7 +2060,7 @@ function renderQA(){
     PASS:r.passed, WARN:r.warnings, FAIL:r.failed, ACTIONS:`<button class="secondary" data-action="qa-select" data-key="${esc(r.run_id)}">Aç</button> <button class="secondary" data-action="qa-export-md" data-key="${esc(r.run_id)}">MD</button> <button class="secondary" data-action="qa-export-csv" data-key="${esc(r.run_id)}">CSV</button>`
   }));
   let html=`<div class="section"><div class="section-head"><h2>QA Test Harness / Regression Pack</h2><div class="toolbar"><button data-action="qa-run">QA çalıştır</button><button class="secondary" data-action="qa-refresh">Yenile</button></div></div>
-  <div class="note"><strong>Stage 19:</strong> Python syntax, modül import, Flask route registry, frontend marker, requirements/env/.gitignore ve runtime klasör yazılabilirlik kontrollerini çalıştırır. Bu testler canlı site taraması yapmaz; uygulama paketinin bozulup bozulmadığını kontrol eder.</div></div>`;
+  <div class="note"><strong></strong> Python syntax, modül import, Flask route registry, frontend marker, requirements/env/.gitignore ve runtime klasör yazılabilirlik kontrollerini çalıştırır. Bu testler canlı site taraması yapmaz; uygulama paketinin bozulup bozulmadığını kontrol eder.</div></div>`;
   if(latest && latest.checks){
     const sum=latest.summary||{};
     html+=`<div class="card-grid u-mt-14"><div class="card"><h3>QA Skoru</h3><div class="value">${esc(sum.score??'-')}</div><div class="mini">${renderRich(getQaBadge(sum.verdict))}</div></div><div class="card"><h3>Kontrol</h3><div class="value">${esc(sum.total??'-')}</div><div class="mini">Pass ${esc(sum.passed||0)} · Warn ${esc(sum.warnings||0)} · Fail ${esc(sum.failed||0)}</div></div><div class="card"><h3>Süre</h3><div class="value">${esc(latest.duration_ms||0)} ms</div><div class="mini">${esc(latest.generated_at||'-')}</div></div><div class="card"><h3>Export</h3><div class="toolbar"><button class="secondary" data-action="qa-export-md" data-key="${esc(latest.run_id)}">MD</button><button class="secondary" data-action="qa-export-csv" data-key="${esc(latest.run_id)}">CSV</button><button class="secondary" data-action="qa-export-json" data-key="${esc(latest.run_id)}">JSON</button></div></div></div>`;
@@ -1966,11 +2111,11 @@ function renderLocalSettings(){
   const inspect=state.backupInspect||null;
   const inspectHtml=inspect?`<div class="section"><div class="section-head"><h2>Backup Inspect</h2></div><div class="card"><div><strong>${esc(inspect.filename||'-')}</strong></div><div class="mini">Entries: ${esc(inspect.entries_count||0)} · Secret-like: ${esc(safeRows(inspect.secret_like_entries).length)}</div><pre class="mono pre-scroll-md">${esc(JSON.stringify(inspect.manifest||{},null,2))}\n\n${esc(safeRows(inspect.entries_preview).slice(0,80).join('\n'))}</pre></div></div>`:'';
   box.innerHTML=`<div class="section"><div class="section-head"><h2>Local Settings / Backup & Restore</h2><div class="toolbar"><button class="secondary" data-action="local-refresh">Yenile</button><button data-action="local-save">Ayarları kaydet</button><button class="secondary" data-action="local-reset">Varsayılana dön</button></div></div>
-  <div class="note"><strong>Stage 23:</strong> Yerel UI/audit/export ayarlarını kaydeder; proje, batch, report pack ve yerel ayarları ZIP olarak yedekler. Secret/token/API key benzeri dosyalar varsayılan olarak yedeğe alınmaz ve geri yüklenmez.</div></div>
+  <div class="note"><strong></strong> Yerel UI/audit/export ayarlarını kaydeder; proje, batch, report pack ve yerel ayarları ZIP olarak yedekler. Secret/token/API key benzeri dosyalar varsayılan olarak yedeğe alınmaz ve geri yüklenmez.</div></div>
   <div class="card-grid u-mt-14">
     <div class="card"><h3>Audit Defaults</h3><label>Maksimum sayfa</label><input id="localMaxPages" type="number" min="1" value="${esc(audit.max_pages||100)}"><label>Crawl mode</label><select id="localCrawlMode"><option value="hybrid">hybrid</option><option value="links">links</option><option value="sitemap">sitemap</option></select><label>Render mode</label><select id="localRenderMode"><option value="off">off</option><option value="compare">compare</option><option value="discover">discover</option></select></div>
     <div class="card"><h3>UI / Export</h3><label>Yoğunluk</label><select id="localDensity"><option value="comfortable">comfortable</option><option value="compact">compact</option></select><label>Varsayılan export</label><select id="localExportFormat"><option value="html">html</option><option value="pdf">pdf</option><option value="md">md</option><option value="zip">zip</option></select><label><input id="localSaveRecent" type="checkbox" ${st.privacy?.save_recent_urls!==false?'checked':''}> Recent URL/history kaydet</label></div>
-    <div class="card"><h3>Backup Scope</h3><label><input id="backupProjects" type="checkbox" ${backup.include_projects!==false?'checked':''}> Projects</label><label><input id="backupBatches" type="checkbox" ${backup.include_batches!==false?'checked':''}> Batches</label><label><input id="backupReports" type="checkbox" ${backup.include_report_packs!==false?'checked':''}> Report packs</label><label><input id="backupLocal" type="checkbox" ${backup.include_local_settings!==false?'checked':''}> Local settings</label><label><input id="backupExports" type="checkbox" ${backup.include_exports===true?'checked':''}> Exports/history</label><label><input id="backupSecrets" type="checkbox" ${backup.include_secret_tokens===true?'checked':''}> Secret/token dosyalarını da dahil et</label><div class="mini warning">Secret seçeneği yalnızca bilinçli arşiv için kullanılmalı.</div></div>
+    <div class="card"><h3>Backup Scope</h3><label><input id="backupProjects" type="checkbox" ${backup.include_projects!==false?'checked':''}> Projects</label><label><input id="backupBatches" type="checkbox" ${backup.include_batches!==false?'checked':''}> Toplu işler</label><label><input id="backupReports" type="checkbox" ${backup.include_report_packs!==false?'checked':''}> Report packs</label><label><input id="backupLocal" type="checkbox" ${backup.include_local_settings!==false?'checked':''}> Local settings</label><label><input id="backupExports" type="checkbox" ${backup.include_exports===true?'checked':''}> Exports/history</label><label><input id="backupSecrets" type="checkbox" ${backup.include_secret_tokens===true?'checked':''}> Secret/token dosyalarını da dahil et</label><div class="mini warning">Secret seçeneği yalnızca bilinçli arşiv için kullanılmalı.</div></div>
     <div class="card"><h3>Backup Actions</h3><label>Yedek etiketi</label><input id="backupLabel" value="manual"><div class="toolbar u-mt-10"><button class="secondary" data-action="backup-plan">Planı göster</button><button data-action="backup-create">ZIP yedek oluştur</button><button class="secondary" data-action="backup-refresh">Yedekleri yenile</button></div><div id="backupPlanBox" class="mini mono u-mt-10"></div></div>
   </div>
   <div class="section"><div class="section-head"><h2>Yedekler</h2><div class="toolbar"><button class="secondary" data-action="backup-refresh">Yenile</button></div></div>${rows.length?renderTable('backups',['BACKUP','SIZE','FILES','SCOPE','ACTIONS'],rows):'<div class="card"><div class="muted">Henüz yedek yok.</div></div>'}</div>${inspectHtml}`;
@@ -2061,7 +2206,9 @@ document.addEventListener('DOMContentLoaded', function(){
     if(tab) showPage(tab.dataset.page);
   });
   document.getElementById('sidebarToggle')?.addEventListener('click', ()=>document.body.classList.toggle('sidebar-open'));
+  document.addEventListener('click', ev=>{ const t=document.querySelector('.nav-tools[open]'); if(t && !t.contains(ev.target)) t.removeAttribute('open'); });
   document.getElementById('focusAuditBtn')?.addEventListener('click', ()=>{
+    document.body.classList.add('launch-open');
     document.getElementById('auditLaunch')?.scrollIntoView({behavior:'smooth',block:'start'});
     setTimeout(()=>document.getElementById('urlInput')?.focus(),250);
   });
@@ -2074,6 +2221,25 @@ document.addEventListener('DOMContentLoaded', function(){
     if(mode==='all') scope.value='';
     if(mode==='single') document.getElementById('maxPages').value='1';
   });
+  try{ const ts=JSON.parse(localStorage.getItem('seoAuditTableSort')||'{}'); if(ts && typeof ts==='object') state.tableSort=Object.assign({}, ts, state.tableSort||{}); }catch(e){}
+  const tvRerender=(tableKey, opts={})=>{
+    const y=window.scrollY; renderAll();
+    const sel=`.table-view-toolbar[data-table-key="${CSS.escape(tableKey)}"]`;
+    if(opts.focusSearch){ const inp=document.querySelector(`${sel} [data-action="tv-search"]`); if(inp){ inp.focus({preventScroll:true}); const v=inp.value; inp.setSelectionRange(v.length,v.length); } }
+    if(opts.openColumns){ const d=document.querySelector(`${sel} details.table-view-menu`); if(d) d.open=true; }
+    window.scrollTo(0,y);
+  };
+  document.body.addEventListener('change', function(ev){
+    const el=ev.target; if(!el || !el.dataset) return;
+    if(el.dataset.action==='tv-sort'){ const tk=tableViewKey(el.dataset.tableKey||''); const cur=state.tableSort[tk]||{}; if(el.value){ const def=/^(WORDS|COUNT|ADET|TOTAL|AFFECTED|TTFB|MS|SCORE|SKOR|CLICKS|IMPRESSIONS|HITS|DEPTH|INLINKS|SIZE|ISSUES)$/i.test(el.value)?'desc':'asc'; state.tableSort[tk]={column:el.value, dir:cur.column===el.value?(cur.dir||def):def}; } else delete state.tableSort[tk]; persistTableViewState(); tvRerender(el.dataset.tableKey||tk); }
+    else if(el.dataset.action==='tv-col-toggle'){ const tk=tableViewKey(el.dataset.tableKey||''); const col=el.dataset.column; const hidden=new Set(safeRows(state.tableHiddenColumns[tk])); if(el.checked) hidden.delete(col); else hidden.add(col); state.tableHiddenColumns[tk]=[...hidden]; persistTableViewState(); tvRerender(el.dataset.tableKey||tk, {openColumns:true}); }
+  });
+  let tvSearchTimer=null;
+  document.body.addEventListener('input', function(ev){
+    const el=ev.target; if(!el || !el.dataset || el.dataset.action!=='tv-search') return;
+    const tk=tableViewKey(el.dataset.tableKey||''); state.tableSearch[tk]=el.value;
+    clearTimeout(tvSearchTimer); tvSearchTimer=setTimeout(()=>{ persistTableViewState(); tvRerender(el.dataset.tableKey||tk, {focusSearch:true}); }, 250);
+  });
   document.body.addEventListener('click', function(ev){
     const actionEl = ev.target.closest('[data-action]');
     if(!actionEl) return;
@@ -2083,6 +2249,9 @@ document.addEventListener('DOMContentLoaded', function(){
     else if(action==='recent-open') openPersistedReport(actionEl.dataset.job||'');
     else if(action==='batch-subtab') setBatchTab(key);
     else if(action==='pack-subtab') setPackTab(key);
+    else if(action==='charts-subtab') setChartsTab(key);
+    else if(action==='findings-subtab') setFindingsTab(key);
+    else if(action==='report-subtab') setReportTab(key);
     else if(action==='audit-subtab') setAuditTab(key);
     else if(action==='seo-subtab') setSeoTab(key);
     else if(action==='ps-subtab') setPsTab(key);
@@ -2369,7 +2538,7 @@ function renderHelp(){
 }
 
 
-function renderAll(){renderSubtabs('projectSubtabs', projectTabs, state.projectSub, 'project-subtab'); renderSubtabs('batchSubtabs', batchTabs, state.batchSub, 'batch-subtab'); renderSubtabs('packSubtabs', packTabs, state.packSub, 'pack-subtab'); renderSubtabs('auditSubtabs', auditTabs, state.auditSub, 'audit-subtab'); renderSubtabs('seoSubtabs', seoTabs, state.seoSub, 'seo-subtab'); renderSubtabs('psSubtabs', psTabs, state.psSub, 'ps-subtab'); renderSubtabs('settingsSubtabs', settingsTabs, state.settingsSub, 'settings-subtab'); renderDashboard(); renderSiteIndex(); renderIndexNow(); renderProjects(); renderBatchQueue(); renderReportPacks(); renderDesktopPack(); renderExeBuilder(); renderShellLauncher(); renderLocalSettings(); renderProductionHardening(); renderAssetSplitStatus(); renderOfflineAssetsStatus(); renderUiPerformanceBudget(); renderLazyModuleStatus(); renderUiStateStore(); renderTableViews(); renderTableExportStatus(); renderTablePresetsStatus(); renderTeamPresetLibraryStatus(); renderRecovery(); renderQA(); renderAudit(); renderSEO(); renderPagespeed(); renderReport(); renderSettings(); renderHelp();}
+function renderAll(){state.chartsIssue=''; document.body.classList.toggle('has-report', !!state.data); if(state.data) document.body.classList.remove('launch-open'); renderIssueList(); {const cp=state.currentPage; if(cp==='findings') renderFindings(); else if(cp==='actions') renderActions(); else if(cp==='pages') renderPagesPage(); else if(cp==='report') renderReportPage();} renderSubtabs('projectSubtabs', projectTabs, state.projectSub, 'project-subtab'); renderSubtabs('batchSubtabs', batchTabs, state.batchSub, 'batch-subtab'); renderSubtabs('packSubtabs', packTabs, state.packSub, 'pack-subtab'); renderSubtabs('auditSubtabs', auditTabs, state.auditSub, 'audit-subtab'); renderSubtabs('seoSubtabs', seoTabs, state.seoSub, 'seo-subtab'); renderSubtabs('psSubtabs', psTabs, state.psSub, 'ps-subtab'); renderSubtabs('settingsSubtabs', settingsTabs, state.settingsSub, 'settings-subtab'); renderDashboard(); renderSiteIndex(); renderIndexNow(); renderProjects(); renderBatchQueue(); renderReportPacks(); renderDesktopPack(); renderExeBuilder(); renderShellLauncher(); renderLocalSettings(); renderProductionHardening(); renderAssetSplitStatus(); renderOfflineAssetsStatus(); renderUiPerformanceBudget(); renderLazyModuleStatus(); renderUiStateStore(); renderTableViews(); renderTableExportStatus(); renderTablePresetsStatus(); renderTeamPresetLibraryStatus(); renderRecovery(); renderQA(); renderAudit(); renderSEO(); renderPagespeed(); renderSettings(); renderHelp();}
 
 function getCurrentRunMeta(){
   return {
@@ -2587,7 +2756,7 @@ function applyCurrentProjectProfile(){
 }
 function renderProjectStatusCallout(){
   const p=currentProjectFromState();
-  if(!p) return '<div class="note"><strong>Project/Profile:</strong> Kayıtlı proje seçilmedi. Üst bardaki “Yeni proje kaydet” ile mevcut ayarları siteye özel profil haline getirebilirsin.</div>';
+  if(!p) return '<div class="note"><strong>Proje/profil:</strong> Kayıtlı proje seçilmedi. Üst bardaki “Yeni proje kaydet” ile mevcut ayarları siteye özel profil haline getirebilirsin.</div>';
   return `<div class="note"><strong>Aktif proje:</strong> ${esc(p.name)} · <span class="mono">${esc(p.root_url||'-')}</span> · Profil: <strong>${esc(state.currentProfileId||p.default_profile_id||'-')}</strong></div>`;
 }
 function renderProjects(){
@@ -2612,10 +2781,10 @@ function renderProjects(){
     }));
     html += `<div class="toolbar u-mt-12"><button class="secondary" data-action="project-refresh">Yenile</button><button class="secondary" data-action="project-save">Mevcut ayarlarla yeni proje</button><button class="secondary" data-action="project-update">Seçili projeyi güncelle</button><button class="secondary" data-action="project-delete">Seçili projeyi sil</button>${project?`<a class="pill" href="/api/projects/${esc(project.id)}/export">Project JSON indir</a>`:''}</div>`;
     html += `<div class="card-grid u-mt-14">${[
-      ['Kayıtlı proje', state.projects.length], ['Aktif proje', project?.name||'-'], ['Aktif profil', state.currentProfileId||'-'], ['Target URL', meta.url], ['HTML Page', g.html_page_count ?? pages.length], ['Health Score', report.health_score ?? '-']
+      ['Kayıtlı proje', state.projects.length], ['Aktif proje', project?.name||'-'], ['Aktif profil', state.currentProfileId||'-'], ['Target URL', meta.url], ['HTML sayfa', g.html_page_count ?? pages.length], ['Sağlık skoru', report.health_score ?? '-']
     ].map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><div class="value">${esc(v)}</div></div>`).join('')}</div>`;
     html += `<div class="section"><div class="section-head"><h2>Kayıtlı Projeler</h2><div class="mini">data/projects altında JSON olarak saklanır</div></div>${renderTable('project_list',['PROJECT','DOMAIN','URL','PROFILES','SEGMENTS','KEYWORDS','LAST RUN','STATUS'], projectRows)}</div>`;
-    html += renderLegendGrid([legendCard('Stage 12 kazanımı',['Proje bazlı varsayılan ayarlar saklanır.','Aynı site için birden fazla audit profili tutulur.','API anahtarları proje JSON’una yazılmaz; .env/OAuth kullanılır.']),legendCard('Kullanım akışı',['URL ve ayarları gir → Yeni proje kaydet.','Sonra istediğin profili seç → Profili uygula.','Denetle dediğinde job project_id/profile_id ile kaydedilir.'])]);
+    html += renderLegendGrid([legendCard('Ne sağlar',['Proje bazlı varsayılan ayarlar saklanır.','Aynı site için birden fazla audit profili tutulur.','API anahtarları proje JSON’una yazılmaz; .env/OAuth kullanılır.']),legendCard('Kullanım akışı',['URL ve ayarları gir → Yeni proje kaydet.','Sonra istediğin profili seç → Profili uygula.','Denetle dediğinde job project_id/profile_id ile kaydedilir.'])]);
   } else if(state.projectSub==='profiles'){
     const profiles=safeRows(project?.profiles);
     const rows=profiles.map(p=>({
@@ -2636,11 +2805,11 @@ function renderProjects(){
       {'CONTROL':'Crawl mode','VALUE':meta.crawlMode,'STATUS':badgeObj(meta.crawlMode==='hybrid'?'good':'notice',meta.crawlMode,'Hybrid/link/sitemap'),'NOT':textObj('Aşama 2 ile backend’e bağlı.')},
       {'CONTROL':'Render mode','VALUE':meta.renderMode,'STATUS':badgeObj(meta.renderMode==='off'?'notice':'good',meta.renderMode,'Rendered HTML modu'),'NOT':textObj(`Max ${meta.renderMaxPages} URL · bekleme ${meta.renderWaitMs} ms`)},
       {'CONTROL':'Accessibility','VALUE':meta.accessibilityMode,'STATUS':badgeObj(meta.accessibilityMode==='off'?'notice':'good',meta.accessibilityMode,'WCAG ön kontrol'),'NOT':textObj('Static/rendered mod profil içinde saklanır.')},
-      {'CONTROL':'Security / Privacy','VALUE':meta.securityPrivacyMode,'STATUS':badgeObj(meta.securityPrivacyMode==='off'?'notice':'good',meta.securityPrivacyMode,'Güvenlik/consent'),'NOT':textObj('Stage 07 kontrolleri.')},
+      {'CONTROL':'Security / Privacy','VALUE':meta.securityPrivacyMode,'STATUS':badgeObj(meta.securityPrivacyMode==='off'?'notice':'good',meta.securityPrivacyMode,'Güvenlik/consent'),'NOT':textObj('Kontroller')},
       {'CONTROL':'Authority / SERP','VALUE':meta.authoritySerpMode,'STATUS':badgeObj(meta.authoritySerpMode==='off'?'notice':'good',meta.authoritySerpMode,'CSV/API'),'NOT':textObj('CSV yolları kaydedilir; API key kaydedilmez.')},
       {'CONTROL':'LLM trust audit','VALUE':`${meta.llmMode} / ${meta.llmProvider}`,'STATUS':badgeObj(meta.llmMode==='off'?'notice':'good',meta.llmMode==='off'?'Kapalı':meta.llmProvider,'AI doğruluk kontrolü'),'NOT':textObj(`Model: ${meta.llmModel} · Max sayfa: ${meta.llmMaxPages} · Cache: ${meta.llmCache}`)}
     ];
-    html += `<div class="section"><div class="section-head"><h2>Aktif Crawl Kontrolleri</h2><div class="mini">Üst bardaki mevcut ayarlar</div></div>${renderTable('project_controls',['CONTROL','VALUE','STATUS','NOT'], rows)}</div>`;
+    html += `<div class="section"><div class="section-head"><h2>Aktif tarama kontrolleri</h2><div class="mini">Üst bardaki mevcut ayarlar</div></div>${renderTable('project_controls',['CONTROL','VALUE','STATUS','NOT'], rows)}</div>`;
   } else if(state.projectSub==='sources'){
     const rows=[
       {'SOURCE':'Start URL','STATUS':badgeObj('good','Aktif','Başlangıç noktası'),'DETAIL':textObj(meta.url)},
@@ -2659,7 +2828,7 @@ function renderProjects(){
     html += `<div class="section"><div class="section-head"><h2>Kayıtlı Hedef Kelimeler</h2><div class="mini">Proje profilinden audit keyword alanına uygulanabilir</div></div>${project&&rows.length?renderTable('project_keywords',['KEYWORD','INTENT','PRIORITY','NOTE'], rows):'<div class="card"><div class="muted">Proje seç veya keyword alanına virgülle kelime yazıp projeyi kaydet.</div></div>'}</div>`;
   } else {
     const projectHistory=safeRows(project?.run_history).map(run=>({'BİTİŞ':textObj(run.finished_at||'-'),'JOB':textObj(run.job_id||'-'),'SKOR':run.health_score??'-','HATA':run.errors??'-','UYARI':run.warnings??'-','BİLGİ':run.notices??'-','CRAWL':run.crawl_url_count??'-','HTML':run.html_page_count??'-'}));
-    html += `<div class="section"><div class="section-head"><h2>Project Run History</h2><div class="mini">Tarama tamamlanınca seçili projeye özet kayıt düşer</div></div>${projectHistory.length?renderTable('project_history',['BİTİŞ','JOB','SKOR','HATA','UYARI','BİLGİ','CRAWL','HTML'], projectHistory):'<div class="card"><div class="muted">Bu proje için kayıtlı tarama geçmişi yok.</div></div>'}</div>`;
+    html += `<div class="section"><div class="section-head"><h2>Proje tarama geçmişi</h2><div class="mini">Tarama tamamlanınca seçili projeye özet kayıt düşer</div></div>${projectHistory.length?renderTable('project_history',['BİTİŞ','JOB','SKOR','HATA','UYARI','BİLGİ','CRAWL','HTML'], projectHistory):'<div class="card"><div class="muted">Bu proje için kayıtlı tarama geçmişi yok.</div></div>'}</div>`;
     html += renderHistoryPanel(history, report.history_recent_runs || []);
   }
   document.getElementById('projectContent').innerHTML = html;
@@ -2668,13 +2837,13 @@ function renderSettings(){
   const meta=getCurrentRunMeta();
   const exportLinks = state.jobId ? [
     ['JSON', `/api/export/${state.jobId}`],
-    ['Issue CSV', `/api/export/${state.jobId}?format=csv&kind=issues`],
-    ['Pages CSV', `/api/export/${state.jobId}?format=csv&kind=pages`],
+    ['Bulgular CSV', `/api/export/${state.jobId}?format=csv&kind=issues`],
+    ['Sayfalar CSV', `/api/export/${state.jobId}?format=csv&kind=pages`],
     ['Images CSV', `/api/export/${state.jobId}?format=csv&kind=images`],
     ['Metrics CSV', `/api/export/${state.jobId}?format=csv&kind=metrics`],
     ['Logs CSV', `/api/export/${state.jobId}?format=csv&kind=logs`],
     ['Analytics CSV', `/api/export/${state.jobId}?format=csv&kind=analytics`],
-    ['History CSV', `/api/export/${state.jobId}?format=csv&kind=history`]
+    ['Geçmiş CSV', `/api/export/${state.jobId}?format=csv&kind=history`]
   ] : [];
   let html='';
   if(state.settingsSub==='integrations'){
@@ -2727,27 +2896,27 @@ function renderSettings(){
       {'SETTING':'Include subdomains','VALUE':meta.includeSubs,'WHY':textObj('Aynı marka alt alanlarını tek taramada toplar.')},
       {'SETTING':'Start URL','VALUE':meta.url,'WHY':textObj('Projenin giriş noktasıdır.')}
     ];
-    html = `<div class="note"><strong>Crawler settings:</strong> UI’da aktif olan tarama ayarlarını tek sayfaya toplar.</div><div class="section"><div class="section-head"><h2>Crawler Ayarları</h2><div class="mini">Mevcut koşuda kullanılan parametreler</div></div>${renderTable('settings_crawler',['SETTING','VALUE','WHY'], rows)}</div>`;
+    html = `<div class="note"><strong>Tarama ayarları:</strong> UI’da aktif olan tarama ayarlarını tek sayfaya toplar.</div><div class="section"><div class="section-head"><h2>Tarama ayarları</h2><div class="mini">Mevcut koşuda kullanılan parametreler</div></div>${renderTable('settings_crawler',['SETTING','VALUE','WHY'], rows)}</div>`;
   } else if(state.settingsSub==='analysis'){
     const rows=['General','Site Audit','SEO','Pagespeed'].map(cat=>{
       const controls = CONTROL_REGISTRY.filter(x=>x.category===cat);
       const counts = countControlStatuses(controls);
       const worst = controls.reduce((acc,item)=>{const ui=controlStatusForItem(item).uiStatus; return statusWeight(ui)>statusWeight(acc)?ui:acc;}, 'good');
-      return {'AREA':cat,'TOTAL':counts.total,'CHECKED':counts.checked,'PASS':counts.pass,'ISSUE':counts.fail,'SKIPPED':counts.skipped,'DISABLED':counts.disabled,'N/A':counts.not_available,'WORST':badgeObj(worst, worst==='good'?'Temiz':statusLabel(worst), `${cat} çalışma durumu`),'DETAIL':textObj('Stage 47: issue yokluğu yalnız mod gerçekten çalıştıysa pass sayılır.')};
+      return {'AREA':cat,'TOTAL':counts.total,'CHECKED':counts.checked,'PASS':counts.pass,'ISSUE':counts.fail,'SKIPPED':counts.skipped,'DISABLED':counts.disabled,'N/A':counts.not_available,'WORST':badgeObj(worst, worst==='good'?'Temiz':statusLabel(worst), `${cat} çalışma durumu`),'DETAIL':textObj('Bulgu yokluğu yalnız mod gerçekten çalıştıysa pass sayılır.')};
     });
-    html = `<div class="note"><strong>Analysis settings:</strong> Kural setleri ve kapsama matrisi burada pass / issue / skipped / disabled / N/A ayrımıyla görünür.</div>${renderCoverageMatrix()}<div class="section"><div class="section-head"><h2>Analiz Alanları</h2><div class="mini">Kategori bazlı çalışma durumu</div></div>${renderTable('settings_analysis',['AREA','TOTAL','CHECKED','PASS','ISSUE','SKIPPED','DISABLED','N/A','WORST','DETAIL'], rows)}</div>`;
+    html = `<div class="note"><strong>Analiz ayarları:</strong> Kural setleri ve kapsama matrisi burada geçti / bulgu / atlandı / kapalı / uygulanmaz ayrımıyla görünür.</div>${renderCoverageMatrix()}<div class="section"><div class="section-head"><h2>Analiz Alanları</h2><div class="mini">Kategori bazlı çalışma durumu</div></div>${renderTable('settings_analysis',['AREA','TOTAL','CHECKED','PASS','ISSUE','SKIPPED','DISABLED','N/A','WORST','DETAIL'], rows)}</div>`;
   } else if(state.settingsSub==='exports'){
     const exportHtml = exportLinks.length ? `<div class="engine-links">${exportLinks.map(([label,href])=>`<a href="${esc(href)}"><strong>${esc(label)}</strong><span class="mini">Dışa aktar</span></a>`).join('')}</div>` : '<div class="callout"><strong>Export hazır değil:</strong> Önce denetim çalıştırılmalı.</div>';
-    html = `<div class="note"><strong>Exports:</strong> JSON ve çoklu CSV paketleri rapor menüsünden bağımsız olarak burada da görünür.</div><div class="section"><div class="section-head"><h2>Export Pack</h2><div class="mini">Rapor paylaşımı ve veri inceleme için</div></div>${exportHtml}</div>`;
+    html = `<div class="note"><strong>Dışa aktarma:</strong> JSON ve çoklu CSV paketleri rapor menüsünden bağımsız olarak burada da görünür.</div><div class="section"><div class="section-head"><h2>Dışa aktarma paketi</h2><div class="mini">Rapor paylaşımı ve veri inceleme için</div></div>${exportHtml}</div>`;
   } else {
-    html = `<div class="note"><strong>Interface:</strong> Menü ağacı görev odaklı okunacak şekilde genişletildi.</div><div class="section"><div class="section-head"><h2>Bilgi Mimarisi</h2><div class="mini">Ana menü ve alt menü düzeni</div></div><div class="card-grid">${[
-      ['Dashboard','Üst seviye KPI, kapsama özeti ve hızlı explorer'],
-      ['Projects','Hedef site, crawl controls, kaynaklar, segmentler, geçmiş'],
-      ['Site Audit','Discovery, rendered HTML, accessibility/WCAG, indexability, architecture, technical, content health, UX, links'],
-      ['SEO','On-page, head, internal linking, content, semantic, schema, images, international, accessibility'],
-      ['Pagespeed','CWV, resources, server, DOM, security, real UX, opportunities'],
-      ['Report','Severity, detay, export, geçmiş farkı'],
-      ['Settings','Integrations, crawler, analysis, exports, interface']
+    html = `<div class="note"><strong>Arayüz:</strong> Menü, kullanıcının soru sırasına göre düzenlendi: durum → yapılacaklar → bulgular → sayfalar → geçmiş.</div><div class="section"><div class="section-head"><h2>Bilgi Mimarisi</h2><div class="mini">Ana menü ve alt menü düzeni</div></div><div class="card-grid">${[
+      ['Özet','Durum, en önemli 5 iş, dört skor ve genel grafikler'],
+      ['Yapılacaklar','Öncelik (P0–P3), sorumlu, efor ve etkiye göre görev listesi; tamamlandı işaretleri'],
+      ['Bulgular','Bulgu grafikleri ve listesi; teknik, içerik, erişilebilirlik, performans ve güven görünümleri'],
+      ['Sayfalar','Sayfa gezgini, sayfa bazında bulgular, dağılımlar ve tüm URL tablosu'],
+      ['Geçmiş ve Rapor','Yayın kararı, dışa aktarma, kontrol matrisi, trend ve geçmiş taramalar'],
+      ['Araçlar','Projeler, kuyruk, Site Index Debug, IndexNow'],
+      ['Ayarlar ve Yardım','Sağ üstteki ⚙ ve ? simgeleri']
     ].map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><div class="mini">${esc(v)}</div></div>`).join('')}</div></div>`;
   }
   document.getElementById('settingsContent').innerHTML = html;
@@ -2782,13 +2951,13 @@ function renderDashboard(){
     metricCard('Taranan URL',g.crawl_url_count??pages.length,severityFromNumber(g.crawl_url_count??pages.length,1,1),'Tarama sırasında ziyaret edilen URL adedi'),
     metricCard('Keşfedilen URL',g.crawl_discovered_count??'-','neutral','Crawler tarafından keşfedilen toplam URL adedi'),
     metricCard('Indexlenebilir',indexableCount,severityFromNumber(indexableCount,1,1),'200 dönen ve noindex sinyali taşımayan sayfa sayısı'),
-    metricCard('Crawl Hatası',g.crawl_fetch_errors??0,inverseSeverity(g.crawl_fetch_errors??0,0,1),'Fetch sırasında hata veren URL sayısı'),
+    metricCard('Tarama hatası',g.crawl_fetch_errors??0,inverseSeverity(g.crawl_fetch_errors??0,0,1),'Fetch sırasında hata veren URL sayısı'),
     metricCard('Kuyruk Tepe',g.crawl_queue_peak??0,'neutral','Tarama sırasında kuyruğun gördüğü en yüksek URL sayısı')
   ].join('');
   const cardsControls=[
     metricCard('Tanımlı Kontrol',totalControls,'neutral','Registry içindeki toplam kontrol sayısı',`Aktif ${activeDefined} · Kapalı ${disabledDefined}`),
     metricCard('Çalışan Kontrol',allControlCounts.checked,severityFromNumber(allControlCounts.checked,activeDefined*.8,activeDefined*.5),'Bu taramada gerçekten çalışan aktif kontrol adedi'),
-    metricCard('Pass Kontrol',allControlCounts.pass,'good','Temiz geçen aktif kontrol adedi'),
+    metricCard('Geçen kontrol',allControlCounts.pass,'good','Temiz geçen aktif kontrol adedi'),
     metricCard('Aktif Bulgu',activeIssues,inverseSeverity(activeIssues,0,1),'En az bir kayıt üreten bulgu grubu'),
     metricCard('Manuel / Ölçüm',`${report.manual_reviews||0}/${report.measurements||0}`,'neutral','Skoru düşürmeyen manuel inceleme ve salt ölçüm sonuçları')
   ].join('');
@@ -2820,15 +2989,15 @@ function renderDashboard(){
     return {'URL':linkObj(p.final_url||p.url),'CRAWL':crawlStatus,'HTTP':metricObj(http.label,http.status,http.tip),'DEPTH':metricObj(p.depth,depth.status,depth.tip),'TITLE':valueBadgeObj(p.title_length||0,t.status,t.label,t.tip),'META':valueBadgeObj(p.meta_description_length||0,m.status,m.label,m.tip),'WORDS':metricObj(p.word_count_main||0,'measurement',`Sayfa türü: ${p.page_type||'generic'} · inceleme eşiği: ${p.content_word_floor||'-'}`),'KAPSAM':badgeObj(contentStatus,p.low_content_signal?'İncele':'Ölçüm',p.low_content_signal?'Sayfa türüne göre düşük kapsam sinyali':'Kelime sayısı problem iddiası değildir.'),'SOFT 404':soft,'SCHEMA':valueBadgeObj((p.schema_jsonld_count||0)+(p.schema_microdata_count||0),schema.status,schema.label,'Yalnız sayfa türüne uygun schema bağlamında yorumlanır.'),'TTFB':metricObj(p.load_time_ms??'-',ttfb.status,ttfb.tip)};
   });
   let html='';
-  html+=`<div class="dashboard-panel dashboard-hero"><div class="dashboard-hero-line"><span class="core-kicker">CORE 1.3.2 · KONTROL POLİTİKASI V3.1</span><h2>Dört ayrı skor, dürüst önem seviyeleri</h2><p>Kesin teknik bulgu · sezgi · ölçüm · manuel inceleme ayrımı</p></div><div class="hero-pill-group"><span class="hero-pill">${activeDefined} aktif</span><span class="hero-pill">${disabledDefined} kapalı</span><span class="hero-pill">IndexNow opsiyonel</span></div></div>`;
-  html+=`<div class="section slim-section"><div class="section-head"><h2>Dört Ana Skor ${infoTip('Skor ailelerine sabit çapraz ağırlık uygulanmaz; her aile kendi içinde hesaplanır.')}</h2></div><div class="metric-grid metric-grid-4">${familyCards}</div></div>`;
+  html+=`<div id="ozetViews"></div><details class="ozet-more"><summary>Ayrıntılı metrikler ve yorumlama rehberi</summary>`;
   html+=`<div class="section slim-section"><div class="section-head"><h2>Karar ve Güven</h2></div><div class="metric-grid metric-grid-4">${decisionCards}</div></div>`;
   html+=`<div class="section slim-section"><div class="section-head"><h2>Tarama Özeti</h2></div><div class="metric-grid">${cardsCrawl}</div></div>`;
   html+=`<div class="section slim-section"><div class="section-head"><h2>Kontrol Çalışma Durumu</h2></div><div class="metric-grid">${cardsControls}</div></div>`;
   html+=`<div class="section slim-section"><div class="section-head"><h2>Kalite Sinyalleri</h2></div><div class="metric-grid">${cardsQuality}</div></div>`;
   html+=`<div class="section slim-section"><div class="section-head"><h2>Yorumlama Rehberi</h2></div>${explainCards}</div>`;
-  html+=`<div class="section slim-section"><div class="section-head"><h2>Hızlı URL Explorer</h2></div>${renderTable('general',['URL','CRAWL','HTTP','DEPTH','TITLE','META','WORDS','KAPSAM','SOFT 404','SCHEMA','TTFB'],pageRows)}</div>`;
-  document.getElementById('dashboardContent').innerHTML=html;
+  html+=`</details>`;
+  const _dc=document.getElementById('dashboardContent'); _dc.className='dashboard-content'; _dc.innerHTML=html;
+  renderViewInto('ozetViews','overview');
 }
 
 function renderAudit(){
@@ -2837,10 +3006,10 @@ function renderAudit(){
   const orphanSet=issueUrlSet('orphan_pages');
   let title='', note='', columns=[], rows=[], legends='';
   if(state.auditSub==='discovery'){
-    title='Discovery Explorer';
+    title='Keşif gezgini';
     note='Erişim, sitemap, orphan ve temel keşif sinyalleri burada toplanır.';
     legends = renderLegendGrid([
-      legendCard('Discovery mantığı', [
+      legendCard('Keşif mantığı', [
         'Sitemap kaynaklı orphan tespiti ile gerçek orphan aynı şey değildir.',
         'Harici URL kaynakları, loglar ve GSC olmadan discovery kısmı yine de sınırlıdır.'
       ])
@@ -2852,15 +3021,15 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'CRAWL':cr,'HTTP':metricObj(p.status_code??'-',statusCodeRule(p.status_code).status,statusCodeRule(p.status_code).tip),'INDEXABILITY':badgeObj(idx.status,idx.label,idx.tip),'ORPHAN':badgeObj(orphan?'warning':'good', orphan?'Sitemap-only':'Bağlı', orphan?'Sitemap içinde ama iç link almıyor.':'İç link veya crawl izi var.'),'SITEMAP':badgeObj((d.general?.sitemap_status||'').toLowerCase().includes('bul')?'good':'warning', d.general?.sitemap_status||'-', 'Sitemap genel durumu'),'DEPTH':metricObj(p.depth,depthRule(p.depth).status,depthRule(p.depth).tip),'REDIRECTS':metricObj(p.redirect_chain_hops||0,(p.redirect_chain_hops||0)>1?'warning':'good',p.redirect_chain||'Yönlendirme zinciri yok'),'DETAIL':compactCell([`<strong>Canonical</strong> ${esc(p.canonical_target_url||p.canonical||'—')}`,`<strong>Params</strong> ${esc(p.query_param_count||0)} · <strong>Track</strong> ${esc(p.has_tracking_params?'yes':'no')}`],'Discovery detayları')};
     });
   } else if(state.auditSub==='segments'){
-    title='Advanced Segment Explorer';
+    title='Segment gezgini';
     note='Manuel proje segmentleri + otomatik dizin, HTTP, derinlik ve sayfa tipi segmentleri. Büyük sitede hangi bölüm riskli hızlı gösterir.';
     const segReport=(d.report?.segment_explorer)||{};
     const facets=segReport.facets||{};
     legends = renderLegendGrid([
-      legendCard('Stage 13 segment mantığı', [
+      legendCard('Segment mantığı', [
         'Proje içindeki manuel segmentler öncelikli gösterilir.',
         'Otomatik segmentler dizin, HTTP sınıfı, derinlik, indexability ve sayfa tipi üzerinden oluşur.',
-        'Health hint, segment içindeki error/warning/notice yoğunluğundan hesaplanan hızlı karar sinyalidir.'
+        'Sağlık ipucu, segment içindeki kritik/uyarı/bilgi yoğunluğundan hesaplanan hızlı karar sinyalidir.'
       ]),
       legendCard('Facet özeti', [
         `Status: <strong>${esc(JSON.stringify(facets.status||{}))}</strong>`,
@@ -2884,8 +3053,8 @@ function renderAudit(){
       'TOP ISSUE': textObj(seg.top_issue_code||'-')
     }));
   } else if(state.auditSub==='compare'){
-    title='Crawl Comparison';
-    note='Geçmiş snapshot ile mevcut tarama arasındaki sayfa, issue ve segment farkları. Stage 13, history_compare alanını daha ayrıntılı hale getirir.';
+    title='Tarama karşılaştırma';
+    note='Önceki tarama ile mevcut tarama arasındaki sayfa, bulgu ve segment farkları. history_compare alanını daha ayrıntılı hale getirir.';
     const cmp=(d.report?.crawl_comparison_v2)||{};
     const issueRows=safeRows(cmp.issue_deltas).slice(0,80).map(x=>({'CODE':textObj(x.code||'-'),'ÖNCE':x.before??0,'ŞİMDİ':x.after??0,'DELTA':badgeObj((x.delta||0)>0?'warning':(x.delta||0)<0?'good':'notice', x.delta??0, (x.delta||0)>0?'Artış':'Azalış / değişim')}));
     const segRows=safeRows(cmp.segment_deltas).slice(0,80).map(x=>({'SEGMENT':textObj(x.name||x.segment_id||'-'),'PAGES':`${x.pages_before??0} → ${x.pages_after??0}`,'PAGE Δ':x.page_delta??0,'ERROR Δ':badgeObj((x.error_delta||0)>0?'error':(x.error_delta||0)<0?'good':'notice', x.error_delta??0, 'Segment error değişimi'),'WARNING Δ':badgeObj((x.warning_delta||0)>0?'warning':(x.warning_delta||0)<0?'good':'notice', x.warning_delta??0, 'Segment warning değişimi')}));
@@ -2905,10 +3074,10 @@ function renderAudit(){
       'TITLE AFTER':textObj(x.title_after||'-'),
       'FIELDS':textObj(safeRows(x.changes).map(c=>c.field).join(', ')||'-')
     }));
-    const topTables=`${legends}<div class="section"><div class="section-head"><h2>Issue Değişimleri</h2><div class="mini">Issue kodu bazında önce/şimdi farkı</div></div>${issueRows.length?renderTable('compare_issues',['CODE','ÖNCE','ŞİMDİ','DELTA'], issueRows):'<div class="mini">Issue farkı yok veya önceki snapshot bulunamadı.</div>'}</div><div class="section"><div class="section-head"><h2>Segment Değişimleri</h2><div class="mini">Segment bazında sayfa/error/warning farkı</div></div>${segRows.length?renderTable('compare_segments',['SEGMENT','PAGES','PAGE Δ','ERROR Δ','WARNING Δ'], segRows):'<div class="mini">Segment farkı yok.</div>'}</div>`;
+    const topTables=`${legends}<div class="section"><div class="section-head"><h2>Bulgu değişimleri</h2><div class="mini">Bulgu kodu bazında önce/şimdi farkı</div></div>${issueRows.length?renderTable('compare_issues',['CODE','ÖNCE','ŞİMDİ','DELTA'], issueRows):'<div class="mini">Bulgu farkı yok veya önceki tarama bulunamadı.</div>'}</div><div class="section"><div class="section-head"><h2>Segment değişimleri</h2><div class="mini">Segment bazında sayfa/kritik/uyarı farkı</div></div>${segRows.length?renderTable('compare_segments',['SEGMENT','PAGES','PAGE Δ','ERROR Δ','WARNING Δ'], segRows):'<div class="mini">Segment farkı yok.</div>'}</div>`;
     legends=topTables;
   } else if(state.auditSub==='rendered'){
-    title='Rendered HTML Explorer';
+    title='Render edilmiş HTML gezgini';
     note='Ham HTML ile Playwright/Chromium render sonrası DOM farkları. Varsayılan kapalıdır; compare veya discover modunda veri üretir.';
     legends = renderLegendGrid([
       legendCard('Render modu neyi gösterir?', [
@@ -2929,12 +3098,12 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'STATUS':status,'MS':metricObj(p.render_ms??'-',(p.render_ms||0)>3000?'warning':'good','Render süresi'),'TITLE':title,'H1':h1,'META':meta,'CANONICAL':canon,'ROBOTS':robots,'Δ WORDS':metricObj(p.render_text_word_delta||0,deltaStatus,`Δ% ${p.render_text_word_delta_pct||0}`),'Δ LINKS':metricObj(p.render_links_delta||0,Math.abs(p.render_links_delta||0)>10?'notice':'good','Toplam link farkı'),'EXTRA INTERNAL':metricObj(p.render_extra_internal_links||0,(p.render_extra_internal_links||0)>0?'notice':'good','Render sonrası oluşan ek iç link'),'SAMPLE':textObj(p.render_extra_internal_link_sample||'-',p.rendered_text_snippet||p.render_extra_internal_link_sample||'-')};
     });
   } else if(state.auditSub==='a11y'){
-    title='Accessibility / WCAG Explorer';
+    title='Erişilebilirlik (WCAG) gezgini';
     note='Static mod ham HTML üzerinde; rendered mod gerçek Chromium DOM/CSS ölçümleriyle kontrast, tap target ve gizli focusable öğeleri de yakalar.';
     legends = renderLegendGrid([
       legendCard('A11y modları', [
         '<strong>Static:</strong> Ham HTML üzerinden hızlı erişilebilirlik sinyali üretir.',
-        '<strong>Rendered:</strong> Playwright/Chromium gerekir; CSS ile oluşan kontrast, tap target ve görünürlük sorunlarını daha iyi yakalar.',
+        '<strong>Render modu:</strong> Playwright/Chromium gerekir; CSS ile oluşan kontrast, tap target ve görünürlük sorunlarını daha iyi yakalar.',
         'Bu test axe-core yerine yerleşik deterministik kontrol setidir; uzman WCAG denetiminin yerine değil ön tarama yerine geçer.'
       ])
     ]);
@@ -2950,7 +3119,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'SCORE':valueBadgeObj(score,st,score,`A11y score · mode ${p.accessibility_mode||'-'}`),'SOURCE':badgeObj(p.accessibility_source==='rendered'?'good':'notice',p.accessibility_source||'raw','Analiz kaynağı'),'ERRORS':metricObj(p.accessibility_error_count||0,(p.accessibility_error_count||0)>0?'error':'good','Error sayısı'),'WARNINGS':metricObj(p.accessibility_warning_count||0,(p.accessibility_warning_count||0)>0?'warning':'good','Warning sayısı'),'NAMES':metricObj(names,names>0?'error':'good',`Link ${p.a11y_empty_links||0} · Button ${p.a11y_buttons_missing_name||0} · Input ${p.a11y_inputs_missing_name||0}`),'DOC/ARIA':metricObj(doc,doc>0?'warning':'good',`Lang:${p.a11y_missing_lang?'yok':'var'} · DupID:${p.a11y_duplicate_ids||0} · ARIA:${p.a11y_aria_reference_issues||0}`),'LANDMARK':metricObj(lm,lm>0?'notice':'good',`Main:${p.a11y_missing_main?'yok':'var'} · multi:${p.a11y_multiple_main?'evet':'hayır'} · Hskip:${p.a11y_heading_skip_count||0}`),'TABLE/IFRAME':metricObj(tbl,tbl>0?'notice':'good',`TH:${p.tables_missing_headers||0} · Caption:${p.a11y_tables_missing_caption||0} · Iframe:${p.a11y_iframes_missing_title||0}`),'RENDER UI':metricObj(ui,ui>0?'warning':'good',`Tap:${p.a11y_tap_target_issues||0} · Contrast:${p.low_contrast_flags||0} · Hidden:${p.a11y_focusable_hidden||0}`),'SUMMARY':textObj(p.a11y_issue_summary||'-',p.a11y_issue_summary||'-')};
     });
   } else if(state.auditSub==='indexability'){
-    title='Indexability Explorer';
+    title='İndeksleme gezgini';
     note='Noindex, canonical hedefleri, soft 404 ve hreflang/indexability sinyalleri görünür hale getirildi.';
     columns=['URL','HTTP','INDEXABILITY','ROBOTS','CANONICAL','TARGET','TARGET STATUS','SOFT 404','HREFLANG'];
     rows=pages.map(p=>{
@@ -2960,7 +3129,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'HTTP':metricObj(p.status_code??'-',statusCodeRule(p.status_code).status,statusCodeRule(p.status_code).tip),'INDEXABILITY':badgeObj(idx.status,idx.label,idx.tip),'ROBOTS':badgeObj(rob.status,rob.label,rob.tip),'CANONICAL':badgeObj(can.status,can.label,can.tip),'TARGET':textObj(p.canonical_target_url||p.canonical||'-',p.canonical_target_url||p.canonical||'-'),'TARGET STATUS':badgeObj(targetStatus.status,targetStatus.label,targetStatus.tip),'SOFT 404':badgeObj(p.soft_404_likely?'error':'good', p.soft_404_likely?'Şüpheli':'Temiz', p.soft_404_reason||'Soft 404 sinyali yok'),'HREFLANG':badgeObj(hreflang.status,hreflang.label,hreflang.tip)};
     });
   } else if(state.auditSub==='architecture'){
-    title='Architecture Explorer';
+    title='Mimari gezgini';
     note='Derinlik, inlink, semantik yapı ve breadcrumb sinyalleri aynı tabloda.';
     columns=['URL','DEPTH','INLINKS','LINK PROFILE','LINK ZONES','SEMANTIC','BREADCRUMB','LANDMARKS','STATUS'];
     rows=pages.map(p=>{
@@ -2968,7 +3137,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'DEPTH':metricObj(p.depth, depth.status, depth.tip),'INLINKS':metricObj(p.inbound_internal_links||0, linkEquityMeta(p.inbound_internal_links,p.depth).status, linkEquityMeta(p.inbound_internal_links,p.depth).tip),'LINK PROFILE':compactCell([`<strong>İç</strong> ${esc(p.internal_links||0)} · <strong>Dış</strong> ${esc(p.external_links||0)}`, `<strong>U.In</strong> ${esc(p.unique_inbound_internal_links||0)} · <strong>U.Out</strong> ${esc(p.unique_outbound_internal_links||0)}`], 'İç/dış link ve unique link özeti'),'LINK ZONES':compactCell([`<strong>İçerik</strong> ${esc(p.content_internal_links||0)}`, `<strong>Nav</strong> ${esc(p.nav_internal_links||0)} · <strong>Header</strong> ${esc(p.header_internal_links||0)} · <strong>Footer</strong> ${esc(p.footer_internal_links||0)}`], 'İç linklerin konuma göre dağılımı'),'SEMANTIC':valueBadgeObj(p.semantic_html_score||0, sem.status, sem.label, sem.tip),'BREADCRUMB':yesNo(p.breadcrumb_found,'Var','Yok','notice', p.breadcrumb_schema_found ? 'Breadcrumb ve/veya BreadcrumbList schema bulundu.' : 'Breadcrumb bulundu.', 'Breadcrumb sinyali tespit edilmedi.'),'LANDMARKS':valueBadgeObj(landmark.label, landmark.status, statusLabel(landmark.status), landmark.tip),'STATUS':badgeObj(overall.status, overall.label, overall.tip)};
     });
   } else if(state.auditSub==='technical'){
-    title='Technical Explorer';
+    title='Teknik gezgini';
     note='Durum kodları, yönlendirmeler, canonical varyasyonları ve güvenlik başlıkları bir arada.';
     columns=['URL','HTTP','HTTPS','REDIRECTS','CANONICAL COUNT','X-ROBOTS','HSTS','CSP','XFO','REFPOL'];
     rows=pages.map(p=>{
@@ -2976,7 +3145,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'HTTP':metricObj(p.status_code??'-',http.status,http.tip),'HTTPS':yesNo(p.is_https,'Evet','Hayır','error'),'REDIRECTS':metricObj(p.redirect_chain_hops||0,redirects,p.redirect_chain||'Yönlendirme zinciri yok'),'CANONICAL COUNT':metricObj(p.canonical_count||0,(p.canonical_count||0)>1?'warning':'good',(p.canonical_count||0)>1?'Birden fazla canonical bulundu':'Canonical sayısı normal'),'X-ROBOTS':textObj(p.x_robots_tag||'-'),'HSTS':yesNo(p.hsts_found,'Var','Yok','notice'),'CSP':yesNo(p.csp_found,'Var','Yok','notice'),'XFO':yesNo(p.x_frame_options_found,'Var','Yok','notice'),'REFPOL':yesNo(p.referrer_policy_found,'Var','Yok','notice')};
     });
   } else if(state.auditSub==='contenthealth'){
-    title='Content Health Explorer';
+    title='İçerik sağlığı gezgini';
     note='İnce içerik, okunabilirlik, güncellik, placeholder ve medyasız/metinsiz sayfa sinyalleri burada.';
     columns=['URL','MAIN WORDS','READABILITY','TEXT/HTML','FRESHNESS','PLACEHOLDER','IMAGE-ONLY','JS EMPTY','AUTHOR/PUBLISH'];
     rows=pages.map(p=>{
@@ -2986,7 +3155,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'MAIN WORDS':metricObj(p.word_count_main||0,thin.status,thin.tip),'READABILITY':valueBadgeObj(p.readability_score ?? '-', read.status, read.label, read.tip),'TEXT/HTML':valueBadgeObj(p.text_to_html_ratio ?? '-', ratio.status, ratio.label, ratio.tip, '%'),'FRESHNESS':badgeObj(fresh.status,fresh.label,fresh.tip),'PLACEHOLDER':badgeObj(placeholder?'warning':'good', placeholder?'Var':'Yok', placeholder?'Placeholder/lorem ipsum sinyali var':'Placeholder sinyali yok'),'IMAGE-ONLY':badgeObj(p.image_only_page?'warning':'good', p.image_only_page?'Evet':'Hayır', p.image_only_page?'Metin yerine ağırlıklı görsel yapı':'Metin sinyali mevcut'),'JS EMPTY':badgeObj(p.js_heavy_empty_body?'warning':'good', p.js_heavy_empty_body?'Risk':'Temiz', p.js_heavy_empty_body?'JS yoğun ve boş gövde riski':'Boş gövde riski görünmüyor'),'AUTHOR/PUBLISH':metricObj(authorPublish,authorPublish===2?'good':authorPublish===1?'notice':'warning','Yazar ve yayın tarihi meta sinyalleri')};
     });
   } else if(state.auditSub==='joomla'){
-    title='Joomla / VF Explorer';
+    title='Joomla / VF gezgini';
     note='Joomla article body, VF bileşen standardı, faq-auto, source01 ve mobil tablo işaretleri.';
     columns=['URL','JOOMLA','VF SCORE','BODY H1','MANUAL','VF COMPONENTS','ALERTS','FAQ AUTO','TABLES','INLINE STYLE'];
     rows=pages.map(p=>{
@@ -2997,7 +3166,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'JOOMLA':badgeObj(p.joomla_detected?'good':'unknown',p.joomla_detected?'Tespit':'N/A',p.joomla_detected?'Joomla/VF sinyali var':'Joomla sinyali görünmüyor'),'VF SCORE':valueBadgeObj(p.joomla_vf_score??'-',(p.joomla_vf_score||100)>=85?'good':(p.joomla_vf_score||100)>=65?'notice':'warning',(p.joomla_vf_score??'-'),'Joomla/VF kural uyumu'),'BODY H1':metricObj(p.article_body_h1_count||0,(p.article_body_h1_count||0)>0?'warning':'good','Article body içinde H1 olmamalı'),'MANUAL':badgeObj(manualStatus,manualStatus==='good'?'Temiz':statusLabel(manualStatus),`TOC:${p.manual_toc_in_body?'var':'yok'} · Kaynak:${p.manual_source_heading_in_body?'var':'yok'} · Schema:${p.manual_schema_in_body?'var':'yok'} · Hero:${p.hero_image_in_body?'var':'yok'}`),'VF COMPONENTS':metricObj(p.vf_component_count||0,(p.vf_component_count||0)>30?'notice':'good','VF class/bileşen sayısı'),'ALERTS':badgeObj(alertStatus,`${p.vf_alert_accessibility_issues||0}/${p.vf_alert_count||0}`,alertStatus==='good'?'Alert erişilebilirlik sorunu yok':'role=note / aria-label eksikleri var'),'FAQ AUTO':badgeObj(faqStatus,(p.faq_auto_count||0)>0?`${p.faq_auto_question_count||0} soru`:'Yok',faqStatus==='warning'?'faq-auto yapısı hatalı veya 5 sorudan az':'faq-auto sinyali'),'TABLES':badgeObj(tableStatus,`${p.tables_missing_source01||0} src / ${p.tables_missing_data_label||0} label`, 'source01 ve data-label eksikleri'),'INLINE STYLE':metricObj(p.inline_style_count||0,(p.inline_style_count||0)>0?'notice':'good','Article body inline style sayısı')};
     });
   } else if(state.auditSub==='ux'){
-    title='UX & Accessibility Explorer';
+    title='UX ve erişilebilirlik gezgini';
     note='Viewport, landmark, form label, contrast ve consent sinyalleri görünür.';
     columns=['URL','VIEWPORT','LANDMARKS','SKIP LINK','ARIA/ROLE','FORMS','CONTRAST','COOKIE CONSENT'];
     rows=pages.map(p=>{
@@ -3007,7 +3176,7 @@ function renderAudit(){
       return {'URL':linkObj(p.final_url||p.url),'VIEWPORT':yesNo(p.viewport_found,'Var','Yok','error'),'LANDMARKS':valueBadgeObj(land.label,land.status,statusLabel(land.status),land.tip),'SKIP LINK':yesNo(p.skip_link_found,'Var','Yok','notice'),'ARIA/ROLE':valueBadgeObj((p.aria_count||0)+(p.role_count||0),acc.status,acc.label,acc.tip),'FORMS':badgeObj(forms.status,forms.label,forms.tip),'CONTRAST':badgeObj(contrast.status,contrast.label,contrast.tip),'COOKIE CONSENT':yesNo(p.cookie_consent_found,'Var','Yok','notice')};
     });
   } else {
-    title='Link Explorer';
+    title='Link gezgini';
     note='İç link equity, anchor riski ve parametre riski bu görünümde gruplanır.';
     columns=['URL','INLINKS','EQUITY','CONTEXT MIX','ANCHOR RISK','PARAMETER RISK','BROKEN OUT','REDIRECTS'];
     rows=pages.map(p=>{
@@ -3026,12 +3195,12 @@ function renderSEO(){
   const d=state.data; if(!d) return; const pages=d.pages||[]; const images=d.images||[]; const kwConfigured=Boolean((d.settings?.target_keywords||'').trim());
   let columns=[], rows=[], title='', note='', legends='';
   if(state.seoSub==='onpage'){
-    title='On-Page Explorer';
+    title='On-Page gezgini';
     note='Title, meta, H1, URL kalitesi ve stuffing riski bir arada gösterilir.';
     columns=['URL','TITLE','TITLE STATUS','META STATUS','H1 STATUS','H1↔TITLE','CONTENT FIT','KW DENSITY','URL RISK'];
     rows=pages.map(p=>{const t=titleLenRule(p.title_length),m=metaLenRule(p.meta_description_length),h1=h1Rule(p.h1_count);const hsim=toNum(p.h1_title_similarity)||0;const csim=toNum(p.title_content_similarity)||0;const dens=toNum(p.keyword_density_pct);const repeatStatus=p.keyword_stuffing_risk?'manual_review':'measurement';const urlRisk=p.url_encoding_issue?'warning':parameterRiskMeta(p).status;return {'URL':linkObj(p.final_url||p.url),'TITLE':textObj(p.title||'-',p.title||'-'),'TITLE LEN':valueBadgeObj(p.title_length||0,t.status,t.label,t.tip),'META LEN':valueBadgeObj(p.meta_description_length||0,m.status,m.label,m.tip),'H1':valueBadgeObj(p.h1_count||0,p.h1_count===0?'warning':'measurement',p.h1_count===0?'Eksik':'Ölçüm','Birden fazla H1 tek başına SEO arızası değildir.'),'H1↔TITLE':valueBadgeObj(hsim,'manual_review','İncele','Jaccard yalnız sözcük örtüşmesini ölçer; puanı düşürmez.'),'CONTENT FIT':valueBadgeObj(csim,'manual_review','İncele','Semantik anlamı ölçmeyen editöryal sinyal.'),'REPETITION':valueBadgeObj(p.repetition_risk_score??0,repeatStatus,p.keyword_stuffing_risk?'İncele':'Ölçüm',textList(p.repetition_reasons)||'Sabit yüzde eşiği kullanılmaz.'),'KW DENSITY':valueBadgeObj(dens===null?'-':dens,'measurement','Ölçüm','Yoğunluk tek başına stuffing kararı üretmez.'),'URL RISK':badgeObj(urlRisk,urlRisk==='good'?'Temiz':statusLabel(urlRisk),p.url_encoding_reason||'Parametre veya encoding/normalizasyon sinyali')};});
   } else if(state.seoSub==='head'){
-    title='Head Explorer';
+    title='Head etiketleri gezgini';
     note='Head alanındaki temel sinyaller ve canonical/robots ilişkisi tek satırda özetlenir.';
     columns=['URL','CANONICAL','ROBOTS','VIEWPORT','CHARSET','SOCIAL META','LANG SIGNAL','NON-SELF','PAGINATION'];
     rows=pages.map(p=>{const can=canonicalShortMeta(p), rob=robotsRule(p.robots_meta), social=socialMetaMeta(p), lang=contentLanguageRule(p.content_language,p.lang_attr); const pag=p.has_pagination ? {status:'notice',label:'Var',tip:`Prev: ${p.pagination_prev||'-'} · Next: ${p.pagination_next||'-'}`} : {status:'unknown',label:'N/A',tip:'Pagination sinyali yok'}; return {'URL':linkObj(p.final_url||p.url),'CANONICAL':badgeObj(can.status,can.label,can.tip),'ROBOTS':badgeObj(rob.status,rob.label,rob.tip),'VIEWPORT':yesNo(p.viewport_found,'Var','Yok','error','Viewport meta bulundu','Viewport meta eksik'),'CHARSET':yesNo(p.charset_found,'Var','Yok','warning','Charset bulundu','Charset tespit edilemedi'),'SOCIAL META':badgeObj(social.status,social.label,social.tip),'LANG SIGNAL':badgeObj(lang.status,lang.label,lang.tip),'NON-SELF':badgeObj(p.non_self_canonical?'warning':'good',p.non_self_canonical?'Farklı hedef':'Self',p.non_self_canonical?`Canonical: ${p.canonical_target_url||'-'}`:'Self-canonical veya eşdeğer'),'PAGINATION':badgeObj(pag.status,pag.label,pag.tip)};});
@@ -3043,12 +3212,12 @@ function renderSEO(){
     const orphanSet=issueUrlSet('orphan_pages');
     rows=pages.map(p=>{const agg=linkAgg[p.final_url||p.url] || {}; const eq=linkEquityMeta(p.inbound_internal_links,p.depth); const anchor=anchorRiskMeta(agg.total, agg.generic); const orphan = orphanSet.has(String(p.final_url||p.url)); return {'URL':linkObj(p.final_url||p.url),'INLINKS':metricObj(p.inbound_internal_links||0, eq.status, eq.tip),'EQUITY':badgeObj(eq.status, eq.label, eq.tip),'CONTEXT MIX':compactCell([`<strong>İçerik</strong> ${esc(p.content_internal_links||0)}`, `<strong>Nav</strong> ${esc(p.nav_internal_links||0)} · <strong>Header</strong> ${esc(p.header_internal_links||0)} · <strong>Footer</strong> ${esc(p.footer_internal_links||0)}`], 'Context link vs template link dağılımı'),'ANCHOR RISK':badgeObj(anchor.status, anchor.label, anchor.tip),'BROKEN OUT':metricObj(agg.broken||0, (agg.broken||0)>0?'error':'good', (agg.broken||0)>0?'Bu sayfadan çıkan kırık iç linkler var.':'Kırık iç link görünmüyor.'),'ORPHAN':badgeObj(orphan?'warning':'good', orphan?'Sitemap-only':'Bağlı', orphan?'İç link almıyor olabilir':'İç link alıyor'),'BREADCRUMB':yesNo(p.breadcrumb_found,'Var','Yok','notice')};});
   } else if(state.seoSub==='content'){
-    title='Content Explorer';
+    title='İçerik gezgini';
     note='Kelime kapsamı, okunabilirlik, tazelik, placeholder ve boş gövde sinyalleri birlikte değerlendirilir.';
     columns=['URL','MAIN WORDS','TOTAL WORDS','THIN STATUS','READABILITY','TEXT/HTML','FRESHNESS','DETAIL'];
-    rows=pages.map(p=>{const thin=thinMeta(p.word_count_main,p.page_type,p.content_word_floor,p.low_content_signal), read=readabilityMeta(p.readability_score), fresh=freshnessMeta(p.last_modified_age_days,p.last_modified), ratio=textRatioMeta(p.text_to_html_ratio); return {'URL':linkObj(p.final_url||p.url),'MAIN WORDS':metricObj(p.word_count_main||0,thin.status,thin.tip),'TOTAL WORDS':textObj(p.word_count_total||0),'THIN STATUS':badgeObj(thin.status,thin.label,thin.tip),'READABILITY':valueBadgeObj(p.readability_score ?? '-', read.status, read.label, read.tip),'TEXT/HTML':valueBadgeObj(p.text_to_html_ratio ?? '-', ratio.status, ratio.label, ratio.tip, '%'),'FRESHNESS':badgeObj(fresh.status, fresh.label, fresh.tip),'DETAIL':compactCell([`<strong>Benzersiz</strong> ${esc(p.unique_word_count||0)} · <strong>Cümle</strong> ${esc(p.sentence_count||0)}`, `<strong>Placeholder</strong> ${esc((p.placeholder_content_found||p.lorem_ipsum_found)?'yes':'no')} · <strong>JS Empty</strong> ${esc(p.js_heavy_empty_body?'yes':'no')}`, `${badgeHtml(p.image_only_page?'warning':'good', p.image_only_page?'Image-only':'Metin var', 'Metin/görsel dengesi')}`], 'İkincil içerik metrikleri')};});
+    rows=pages.map(p=>{const thin=thinMeta(p.word_count_main,p.page_type,p.content_word_floor,p.low_content_signal), read=readabilityMeta(p.readability_score), fresh=freshnessMeta(p.last_modified_age_days,p.last_modified), ratio=textRatioMeta(p.text_to_html_ratio); return {'URL':linkObj(p.final_url||p.url),'MAIN WORDS':metricObj(p.word_count_main||0,thin.status,thin.tip),'TOTAL WORDS':textObj(p.word_count_total||0),'THIN STATUS':badgeObj(thin.status,thin.label,thin.tip),'READABILITY':valueBadgeObj(p.readability_score ?? '-', read.status, read.label, read.tip),'TEXT/HTML':valueBadgeObj(p.text_to_html_ratio ?? '-', ratio.status, ratio.label, ratio.tip, '%'),'FRESHNESS':badgeObj(fresh.status, fresh.label, fresh.tip),'DETAIL':compactCell([`<strong>Benzersiz</strong> ${esc(p.unique_word_count||0)} · <strong>Cümle</strong> ${esc(p.sentence_count||0)}`, `<strong>Placeholder</strong> ${esc((p.placeholder_content_found||p.lorem_ipsum_found)?'yes':'no')} · <strong>JS Empty</strong> ${esc(p.js_heavy_empty_body?'yes':'no')}`, `${badgeHtml(p.image_only_page?'warning':'good', p.image_only_page?'Yalnız görsel':'Metin var', 'Metin/görsel dengesi')}`], 'İkincil içerik metrikleri')};});
   } else if(state.seoSub==='sources'){
-    title='Source / Accuracy Explorer';
+    title='Source / Accuracy gezgini';
     note='Kaynakça, atıf, resmi/akademik kaynak ve YMYL doğruluk riskleri.';
     columns=['URL','YMYL','SOURCE SECTION','CITATIONS','OFFICIAL','ACADEMIC','WEAK','SOURCE SCORE','CITATION FIT'];
     rows=pages.map(p=>{
@@ -3058,7 +3227,7 @@ function renderSEO(){
       return {'URL':linkObj(p.final_url||p.url),'YMYL':badgeObj(p.ymyl_risk?'warning':'good',p.ymyl_risk?'Riskli konu':'Normal',p.ymyl_risk?'Sağlık/mevzuat/finans/kamu desteği vb. sinyal':'YMYL sinyali zayıf'),'SOURCE SECTION':yesNo(p.source_section_found,'Var','Yok',p.ymyl_risk?'warning':'notice'),'CITATIONS':metricObj(p.citation_count||0,(p.citation_count||0)>0?'good':(p.ymyl_risk?'warning':'notice'),'Metin içi atıf sinyali'),'OFFICIAL':metricObj(p.official_source_links||0,(p.official_source_links||0)>0?'good':(p.ymyl_risk?'warning':'notice'),'Resmi kaynak linkleri'),'ACADEMIC':metricObj(p.academic_source_links||0,(p.academic_source_links||0)>0?'good':'notice','Akademik kaynak linkleri'),'WEAK':metricObj(p.weak_source_links||0,(p.weak_source_links||0)>0?'notice':'good','Zayıf kaynak linkleri'),'SOURCE SCORE':valueBadgeObj(score,scoreStatus,score,'Kaynak güven skoru'),'CITATION FIT':badgeObj(fitStatus,fitStatus==='good'?'Uyumlu':statusLabel(fitStatus),p.citation_without_sources?'Atıf var kaynak listesi yok':p.sources_without_citation?'Kaynak var atıf yok':'Atıf/kaynak sinyali dengeli')};
     });
   } else if(state.seoSub==='trust'){
-    title='E-E-A-T / Trust Explorer';
+    title='E-E-A-T ve güven gezgini';
     note='Deneyim/uzmanlık/otorite/güven sinyalleri: yazar, tarih, profil, hakkımızda, iletişim, kaynak kalitesi.';
     columns=['URL','E-E-A-T SCORE','AUTHOR','PROFILE','PUBLISH','ABOUT','CONTACT','PRIVACY','TRUST SIGNALS','YMYL'];
     rows=pages.map(p=>{
@@ -3067,7 +3236,7 @@ function renderSEO(){
       return {'URL':linkObj(p.final_url||p.url),'E-E-A-T SCORE':valueBadgeObj(score,scoreStatus,score,'Deterministik güven sinyal skoru'),'AUTHOR':badgeObj(p.author_meta_found?'good':'notice',p.author_meta_found?'Var':'Yok',p.author_meta||'Author meta/yazar sinyali yok'),'PROFILE':yesNo(p.author_profile_link_found,'Var','Yok','notice'),'PUBLISH':badgeObj(p.publish_meta_found?'good':'notice',p.publish_meta_found?'Var':'Yok',p.publish_date||'Yayın/güncelleme tarihi yok'),'ABOUT':yesNo(p.about_link_found,'Var','Yok','notice'),'CONTACT':yesNo(p.contact_link_found,'Var','Yok','notice'),'PRIVACY':yesNo(p.privacy_link_found,'Var','Yok','notice'),'TRUST SIGNALS':metricObj(p.trust_signals_count||0,(p.trust_signals_count||0)>=4?'good':(p.trust_signals_count||0)>=2?'notice':'warning','Toplam güven sinyali'),'YMYL':badgeObj(p.ymyl_risk?'warning':'good',p.ymyl_risk?'Evet':'Hayır',p.ymyl_risk?'Daha sıkı kaynak/yazar kontrolü gerekir':'Normal içerik')};
     });
   } else if(state.seoSub==='semantic'){
-    title='Semantic Explorer';
+    title='Semantik gezgini';
     note='Başlık-içerik uyumu, stuffing riski ve semantik içerik eşleşmesi bu görünümde.';
     columns=['URL','TITLE↔CONTENT','H1↔TITLE','KW DENSITY','STUFFING','AUTHOR','PUBLISH','FRESHNESS'];
     rows=pages.map(p=>{const csim=toNum(p.title_content_similarity)||0;const hsim=toNum(p.h1_title_similarity)||0;const dens=toNum(p.keyword_density_pct);const fresh=freshnessMeta(p.publish_age_days??p.last_modified_age_days,p.publish_date||p.last_modified);return {'URL':linkObj(p.final_url||p.url),'TITLE↔CONTENT':valueBadgeObj(csim,'manual_review','İncele','Jaccard semantik anlamı ölçmez ve skoru düşürmez.'),'H1↔TITLE':valueBadgeObj(hsim,'manual_review','İncele','Yalnız düşük sözcük örtüşmesi sinyali.'),'KW DENSITY':valueBadgeObj(dens===null?'-':dens,'measurement','Ölçüm','Sabit yüzde eşiği kullanılmaz.'),'REPETITION':valueBadgeObj(p.repetition_risk_score??0,p.keyword_stuffing_risk?'manual_review':'measurement',p.keyword_stuffing_risk?'İncele':'Ölçüm',textList(p.repetition_reasons)||'Anormal tekrar sinyali yok.'),'AUTHOR':badgeObj(p.author_meta_found?'good':'notice',p.author_meta_found?'Var':'Yok',p.author_meta||'Author meta sinyali'),'PUBLISH':badgeObj(p.publish_meta_found?'good':'measurement',p.publish_meta_found?'Var':'Ölçüm',p.publish_date||'Yayın tarihi sinyali'),'FRESHNESS':badgeObj('measurement',fresh.label,fresh.tip)};});
@@ -3196,9 +3365,9 @@ function renderHistoryPanel(history, recentRuns){
   const newCodes=(history.new_issue_codes||[]).slice(0,8).join(', ');
   const resolvedCodes=(history.resolved_issue_codes||[]).slice(0,8).join(', ');
   const compareNote = history.has_previous ? `<div class="callout"><strong>Önceki tarama:</strong> ${esc(history.previous_finished_at||'-')} · skor ${esc(history.previous_health_score ?? '-')}<br><strong>Yeni code'lar:</strong> ${esc(newCodes||'Yok')}<br><strong>Kapanan code'lar:</strong> ${esc(resolvedCodes||'Yok')}</div>` : `<div class="callout"><strong>Geçmiş farkı:</strong> Bu alan için önceki tarama kaydı bulunamadı.</div>`;
-  const changedTable = changedRows.length ? renderTable('history_changed', ['CODE','ÖNCE','ŞİMDİ','DELTA'], changedRows) : '<div class="mini">Issue count farkı yok.</div>';
+  const changedTable = changedRows.length ? renderTable('history_changed', ['CODE','ÖNCE','ŞİMDİ','DELTA'], changedRows) : '<div class="mini">Bulgu sayısında fark yok.</div>';
   const recentTable = recentRows.length ? renderTable('history_recent', ['BİTİŞ','SKOR','HATA','UYARI','BİLGİ','CRAWL','HTML','GÖRSEL'], recentRows) : '<div class="mini">Geçmiş koşu kaydı yok.</div>';
-  return `<div class="section"><div class="section-head"><h2>Geçmiş fark ekranı</h2><div class="mini">Son koşular ve issue değişimleri</div></div>${compareNote}<div class="section u-mt-10"><div class="section-head"><h2>Issue count değişimi</h2></div>${changedTable}</div><div class="section"><div class="section-head"><h2>Son taramalar</h2></div>${recentTable}</div></div>`;
+  return `<div class="section"><div class="section-head"><h2>Geçmiş fark ekranı</h2><div class="mini">Son taramalar ve bulgu değişimleri</div></div>${compareNote}<div class="section u-mt-10"><div class="section-head"><h2>Bulgu sayısı değişimi</h2></div>${changedTable}</div><div class="section"><div class="section-head"><h2>Son taramalar</h2></div>${recentTable}</div></div>`;
 }
 
 
@@ -3218,7 +3387,7 @@ function renderTaskMiniTable(id, title, note, rows, limit=12){
   return `<div class="section"><div class="section-head"><h2>${esc(title)}</h2><div class="mini">${esc(note)}</div></div>${body}</div>`;
 }
 
-function renderReport(){
+function renderIssueList(){
   const d=state.data; if(!d) return;
   const report=d.report||{};
   const resultOrder={critical:0,error:0,warning:1,manual_review:2,information:3,notice:3,measurement:4,disabled:5};
@@ -3229,13 +3398,14 @@ function renderReport(){
   });
   const groupType=g=>g.result_type||g.revised_severity||({error:'critical',warning:'warning',notice:'information'}[g.severity]||g.severity||'information');
   const filtered=groups.filter(g=>state.reportFilter==='all'||groupType(g)===state.reportFilter);
+  if(state.issueCode){ const ix=filtered.findIndex(g=>g.code===state.issueCode); if(ix>=0) state.issueIndex=ix; state.issueCode=''; }
   if(state.issueIndex>=filtered.length) state.issueIndex=0;
   const selected=filtered[state.issueIndex]||null;
   const history=report.history_compare||{};
   const recentRuns=report.history_recent_runs||[];
   const workflow=report.report_workflow||{};
   const scorecards=report.scorecards||{};
-  const exportBar=state.jobId?`<div class="toolbar u-mt-12"><a class="pill active" href="/api/export/${state.jobId}">JSON indir</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=issues">Issue CSV</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=tasks">Task CSV</a><a class="pill" href="/api/export/${state.jobId}?format=md">Markdown Rapor</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=pages">Pages CSV</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=images">Images CSV</a></div>`:'';
+  const exportBar=state.jobId?`<div class="toolbar u-mt-12"><a class="pill active" href="/api/export/${state.jobId}">JSON indir</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=issues">Bulgular CSV</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=tasks">Task CSV</a><a class="pill" href="/api/export/${state.jobId}?format=md">Markdown Rapor</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=pages">Sayfalar CSV</a><a class="pill" href="/api/export/${state.jobId}?format=csv&kind=images">Images CSV</a></div>`:'';
   const familyCards=['technical_seo','content_quality','accessibility','security_privacy'].map(key=>{
     const x=scorecards[key]||{label:key,score:'-',critical:0,warning:0,manual_review:0,measurement:0};
     return metricCard(x.label,x.score,severityFromNumber(x.score,80,60),`${x.label} kendi kontrol ailesi içinde, bulgu grubu başına sınırlandırılmış ceza modeliyle hesaplanır; aynı şablon hatasının çok sayıda URL’de tekrarı skoru tek başına sıfırlamaz.`,`Kritik ${esc(x.critical||0)} · Uyarı ${esc(x.warning||0)} · Manuel ${esc(x.manual_review||0)} · Ölçüm ${esc(x.measurement||0)}`);
@@ -3248,17 +3418,16 @@ function renderReport(){
   ].join('')}</div>`;
   const historyPanel=renderHistoryPanel(history,recentRuns);
   const summary=`<div class="note"><strong>Core 1.3.2 rapor politikası:</strong> Kesin teknik arıza, uyarı, manuel inceleme ve ölçüm ayrıdır. Genel özet ${esc(report.health_score??'-')} yalnız eski rapor uyumluluğu içindir; skor güveni <strong>${esc(report.score_confidence||'-')}</strong>.</div>${exportBar}`;
-  const coverage=renderCoverageMatrix();
   const priorityCards=`<div class="section"><div class="section-head"><h2>Öncelik ve sahiplik</h2><div class="mini">Yalnız puan etkili teknik/uyarı bulguları görev önceliğine taşınır.</div></div><div class="card-grid">${Object.entries(workflow.priority_counts||{}).map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><div class="value">${esc(v)}</div></div>`).join('')}${Object.entries(workflow.owner_counts||{}).slice(0,6).map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><div class="value">${esc(v)}</div></div>`).join('')}</div></div>`;
   const taskPanels=renderTaskMiniTable('report_critical_path','Kritik Yol','Önce çözülmesi gereken bloklayıcı maddeler',workflow.critical_path,12)+renderTaskMiniTable('report_next_sprint','Sonraki Sprint','Uygulanabilir teknik ve içerik görevleri',workflow.next_sprint,18)+renderTaskMiniTable('report_quick_wins','Hızlı Kazanımlar','Düşük eforlu düzeltmeler',workflow.quick_wins,15)+renderTaskMiniTable('report_dev_tasks','Geliştirici Görevleri','Teknik uygulama görevleri',workflow.developer_tasks,20)+renderTaskMiniTable('report_content_tasks','İçerik Görevleri','Editöryal görevler',workflow.content_tasks,20);
   const filterButton=(key,label)=>`<button type="button" class="pill ${state.reportFilter===key?'active':''}" data-action="report-filter" data-key="${key}">${label} (${groups.filter(g=>key==='all'||groupType(g)===key).length})</button>`;
-  const listHtml=`${summary}<div class="toolbar u-mt-12">${filterButton('all','Tümü')}${filterButton('critical','Kritik')}${filterButton('warning','Uyarı')}${filterButton('manual_review','Manuel')}${filterButton('information','Bilgi')}${filterButton('measurement','Ölçüm')}</div>${historyCards}${historyPanel}${coverage}${priorityCards}${taskPanels}<div class="issue-list">${filtered.map((g,idx)=>{const type=groupType(g);return `<button type="button" class="issue-card ${idx===state.issueIndex?'active':''}" data-action="select-issue" data-index="${idx}"><div class="top"><div><div>${badgeForStatus(type)} <span class="mini">${esc(g.category)} / ${esc(g.section)}</span></div><h4>${esc(g.title)}</h4></div><div class="badge sev-unknown">${g.count} kayıt</div></div><p>${esc(g.sample_value||g.why_it_matters||'')}</p><div class="issue-policy-line"><span>${esc(g.score_family||'technical_seo')}</span><span>${esc(g.evidence_type||'deterministic')}</span><span>Ağırlık ${esc(g.score_weight??0)}</span></div></button>`;}).join('')}</div>`;
+  const listHtml=`<div class="toolbar">${filterButton('all','Tümü')}${filterButton('critical','Kritik')}${filterButton('warning','Uyarı')}${filterButton('manual_review','Manuel')}${filterButton('information','Bilgi')}${filterButton('measurement','Ölçüm')}</div><div class="issue-list">${filtered.map((g,idx)=>{const type=groupType(g);return `<button type="button" class="issue-card ${idx===state.issueIndex?'active':''}" data-action="select-issue" data-index="${idx}"><div class="top"><div><div>${badgeForStatus(type)} <span class="mini">${esc(secLabel(g.category))} / ${esc(secLabel(g.section))}</span></div><h4>${esc(g.title)}</h4></div><div class="badge sev-unknown">${g.count} kayıt</div></div><p>${esc(g.sample_value||g.why_it_matters||'')}</p><div class="issue-policy-line"><span>${esc(famLabel(g.score_family||'technical_seo'))}</span><span>${esc(evLabel(g.evidence_type||'deterministic'))}</span><span>Ağırlık ${esc(g.score_weight??0)}</span></div></button>`;}).join('')}</div>`;
   let detailHtml='<div class="detail"><div class="hero-empty">Seçili bulgu yok.</div></div>';
   if(selected){
     const type=groupType(selected);
-    detailHtml=`<div class="detail"><div class="meta">${badgeForStatus(type)}<span class="badge sev-unknown">${esc(selected.category)}</span><span class="badge sev-unknown">${esc(selected.section)}</span><span class="badge sev-unknown">${selected.count} kayıt</span></div><h3>${esc(selected.title)}</h3><div class="policy-facts"><div><b>Skor ailesi</b><span>${esc(selected.score_family||'-')}</span></div><div><b>Kanıt türü</b><span>${esc(selected.evidence_type||'-')}</span></div><div><b>Skor ağırlığı</b><span>${esc(selected.score_weight??0)}</span></div><div><b>Sonuç türü</b><span>${esc(type)}</span></div></div><div class="explain"><div class="callout"><strong>Neden önemli:</strong> ${esc(selected.why_it_matters)}</div><div class="callout"><strong>Politika / aksiyon:</strong> ${esc(selected.policy_action||selected.how_to_fix||'Bağlamıyla değerlendirin.')}</div>${selected.sample_value?`<div class="callout"><strong>Kanıt örneği:</strong> ${esc(selected.sample_value)}</div>`:''}</div>${renderTable('report_issue',selected.columns,selected.rows)}</div>`;
+    detailHtml=`<div class="detail"><div class="meta">${badgeForStatus(type)}<span class="badge sev-unknown">${esc(secLabel(selected.category))}</span><span class="badge sev-unknown">${esc(secLabel(selected.section))}</span><span class="badge sev-unknown">${selected.count} kayıt</span></div><h3>${esc(selected.title)}</h3><div class="policy-facts"><div><b>Skor ailesi</b><span>${esc(famLabel(selected.score_family))}</span></div><div><b>Kanıt türü</b><span>${esc(evLabel(selected.evidence_type))}</span></div><div><b>Skor ağırlığı</b><span>${esc(selected.score_weight??0)}</span></div><div><b>Sonuç türü</b><span>${esc(statusLabel(type))}</span></div></div><div class="explain"><div class="callout"><strong>Neden önemli:</strong> ${esc(selected.why_it_matters)}</div><div class="callout"><strong>Politika / aksiyon:</strong> ${esc(selected.policy_action||selected.how_to_fix||'Bağlamıyla değerlendirin.')}</div>${selected.sample_value?`<div class="callout"><strong>Kanıt örneği:</strong> ${esc(selected.sample_value)}</div>`:''}</div>${renderTable('report_issue',selected.columns,selected.rows)}</div>`;
   }
-  document.getElementById('reportContent').innerHTML=`<div class="split"><div>${listHtml}</div><div>${detailHtml}</div></div>`;
+  const _il=document.getElementById('issueListContent'); if(_il) _il.innerHTML=`<div class="split"><div>${listHtml}</div><div>${detailHtml}</div></div>`;
 }
-function setReportFilter(key){state.reportFilter=key; state.issueIndex=0; renderReport();}
-function selectIssue(idx){state.issueIndex=idx; renderReport();}
+function setReportFilter(key){state.reportFilter=key; state.issueIndex=0; renderIssueList();}
+function selectIssue(idx){state.issueIndex=idx; renderIssueList();}

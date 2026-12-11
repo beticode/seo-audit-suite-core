@@ -1,4 +1,14 @@
-# SEO Audit Core 1.3.2
+# SEO Audit Core 1.3.4
+
+## 1.3.4 — Kullanıcı odaklı menü
+
+Üst menü kullanıcının soru sırasına göre yeniden düzenlendi: **Özet** (durum ve en önemli 5 iş), **Yapılacaklar** (P0–P3 görev listesi; sorumlu, efor ve etki filtreleri, tamamlandı işareti), **Bulgular** (Teknik Denetim ve İçerik ve SEO tek sekmede, gruplu alt menüyle; bulgu listesi ve grafikler), **Sayfalar** (sayfa gezgini: bir sayfa seçince bütün bulguları), **Geçmiş ve Rapor** (yayın kararı, dışa aktarma, kontrol matrisi, trend, geçmiş taramalar). Projeler, Kuyruk, Site Index Debug ve IndexNow **Araçlar** menüsünde; Ayarlar ve Yardım sağ üstte simge olarak. Tarama bittikten sonra “Denetim Başlat” paneli gizlenir, “Yeni Denetim” ile açılır. Tablo araç çubuğundaki düğmeler “Dışa aktar” ve “Görünüm” menülerinde toplandı; kolon başlıkları ve alt menüler Türkçe.
+
+
+## 1.3.3 — Grafikler sayfası
+
+Üst menüye **Grafikler** sekmesi eklendi (Genel Bakış'ın yanında). Altı alt sayfa vardır: Genel bakış, Bulgular, Sayfalar, Performans, Trend, Güven & Teknik. Grafikler mevcut tarama verisinden çizilir; yeni bir tarama özelliği, harici kütüphane veya ağ çağrısı yoktur. Bütün grafikler inline SVG ya da CSS sınıflarıyla boyutlanan HTML'dir; CSP (`style-src 'self'`, `script-src 'self'`) enforce modunda da çalışır. Modül `static/assets/modules/charts.js` ve `charts.css` olarak yalnız sekme açıldığında yüklenir. Bulgular sayfasında bir soruna tıklayınca etkilenen kayıtlar açılır ve CSV olarak indirilebilir.
+
 
 SEO Audit Core; tarama, teknik SEO, içerik kalitesi, erişilebilirlik ve güvenlik kontrollerini yerel ortamda çalıştıran bir crawler ve denetim uygulamasıdır.
 
@@ -48,7 +58,7 @@ Aileler arasında sabit ağırlık uygulanmaz. Her skor kendi kontrol ailesi iç
 ## Hızlı başlangıç
 
 ```powershell
-cd C:\Users\kayar\Downloads\seo-audit-suite-core-1.3.2
+cd C:\Users\kayar\Downloads\seo-audit-suite-core-1.3.4
 & C:\Users\kayar\AppData\Local\Python\pythoncore-3.14-64\python.exe -m pip install -r requirements.txt
 & C:\Users\kayar\AppData\Local\Python\pythoncore-3.14-64\python.exe .\web_app.py
 ```

@@ -1,7 +1,7 @@
 {
   "product": "SEO Audit Core",
   "edition": "core",
-  "version": "1.3.2",
+  "version": "1.3.4",
   "base": "seo-audit-suite-llm-v2-stage61-webapp-split",
   "allowed_control_count": 103,
   "allowed_control_codes": [
@@ -123,9 +123,11 @@
     "live_status_same_process_registry": true,
     "capped_family_score_penalties": true,
     "semantic_status_colors": true,
-    "frontend_type_normalization": true
+    "frontend_type_normalization": true,
+    "charts_page": true,
+    "task_first_navigation": true
   },
-  "build_revision": "core-policy-v3.1-live-status-score-colors-render-hotfix-r2",
+  "build_revision": "core-policy-v3.1-live-status-score-colors-render-hotfix-r2+charts-1.3.3+nav-1.3.4",
   "fixes": [
     "Dört bağımsız skor: SEO ve İndeksleme, İçerik Kalitesi, Erişilebilirlik, Güvenlik ve Gizlilik.",
     "Kesin teknik bulgu, uyarı, bilgi, ölçüm, manuel inceleme ve kapalı kontrol ayrımı.",
@@ -137,7 +139,10 @@
     "Genel missing_schema ve analyzerı olmayan hayalet kontroller devre dışıdır.",
     "HowTo/FAQ kontrolleri Google rich-result garantisi vermez.",
     "IndexNow ayrı, isteğe bağlı ve açık kullanıcı eylemiyle çalışan URL bildirim aracıdır.",
-    "Frontend, repetition_reasons ve canlı log alanlarının metin/dizi varyasyonlarını güvenli biçimde normalize eder."
+    "Frontend, repetition_reasons ve canlı log alanlarının metin/dizi varyasyonlarını güvenli biçimde normalize eder.",
+    "1.3.3: Grafikler sekmesi (6 alt sayfa, inline SVG, CSP uyumlu, harici kütüphane yok).",
+    "1.3.3: /api/recovery/status 500 hatası düzeltildi.",
+    "1.3.4: Kullanıcı odaklı menü (Özet, Yapılacaklar, Bulgular, Sayfalar, Geçmiş ve Rapor, Araçlar)."
   ],
   "active_control_count": 98,
   "disabled_control_count": 5

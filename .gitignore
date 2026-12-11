@@ -43,3 +43,8 @@ data/jobs.db
 data/jobs.db-wal
 data/jobs.db-shm
 data/coverage/
+
+# Yerel calisma verisi (GitHub/Render'a gitmez)
+data/history/
+data/logs/
+.vscode/

@@ -1,8 +1,8 @@
 {
   "stage": "stage31-table-filtering-column-views",
-  "generated_at": "2026-07-21T18:50:39",
+  "generated_at": "2026-11-29T20:33:13",
   "summary": {
-    "score": 68,
+    "score": 84,
     "ok": false,
     "message": "Bazı table view markerları eksik."
   },
@@ -17,9 +17,10 @@
       "seoAuditTableHiddenColumns",
       "seoAuditTablePresets",
       "seoAuditTableSearch",
+      "seoAuditTableSort",
       "seoAuditTableViews"
     ],
-    "input_delegation": false,
+    "input_delegation": true,
     "change_delegation": true
   },
   "features": [
@@ -144,9 +145,9 @@
     {
       "code": "input_delegation",
       "title": "Arama input event delegation",
-      "status": "fail",
-      "severity": "error",
-      "detail": "Eksik."
+      "status": "pass",
+      "severity": "notice",
+      "detail": "Aktif."
     },
     {
       "code": "change_delegation",
@@ -160,30 +161,30 @@
     {
       "path": "static/assets/app.bundle.js",
       "exists": true,
-      "size_bytes": 345933,
-      "gzip_bytes": 88740,
-      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5"
+      "size_bytes": 367356,
+      "gzip_bytes": 95977,
+      "sha256": "4aed7056b2e392a303b89b1ff48e8503a28aa6402d7059d08094709d8e3c4001"
     },
     {
       "path": "static/assets/app.bundle.css",
       "exists": true,
-      "size_bytes": 54872,
-      "gzip_bytes": 11628,
-      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801"
+      "size_bytes": 57134,
+      "gzip_bytes": 12210,
+      "sha256": "45d59ac25606415b9f5f0437168c2636c38f4938008538046ffee6e4d3cb9cf1"
     },
     {
       "path": "templates/index.html",
       "exists": true,
-      "size_bytes": 12803,
-      "gzip_bytes": 3231,
-      "sha256": "b4ab9fe89078baca541662aaead6158b539de8680daca63f9272ef1d2455f0ef"
+      "size_bytes": 13383,
+      "gzip_bytes": 3383,
+      "sha256": "e726ed7e6729f71339f6ef4a8059e0149d92100ca737558cb65abf3747139688"
     },
     {
       "path": "static/assets/table-views-manifest.json",
       "exists": true,
-      "size_bytes": 4861,
+      "size_bytes": 4888,
       "gzip_bytes": 1252,
-      "sha256": "90795de9c513d18798f74513d04447f31365ab8842034afac1fbcdb3fc364bf5"
+      "sha256": "fb9bac00b63b8ceb88029f1e613c94061b7f53f5b7b47bbbfe9036a57ee805e6"
     }
   ],
   "storage_keys": [

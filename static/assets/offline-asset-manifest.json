@@ -1,28 +1,28 @@
 {
   "stage": "stage27-local-fonts-offline-assets",
-  "generated_at": 1784659844,
+  "generated_at": 1795973593,
   "offline_ready": true,
   "assets": {
     "css": {
       "exists": true,
       "path": "static/assets/app.bundle.css",
-      "size_bytes": 54872,
-      "sha256": "fc1326b1a4f3df8f0b47dccaf85b323be1946162df6ac22b48c5545b2f838801",
-      "modified_at": 1784659712.989
+      "size_bytes": 57134,
+      "sha256": "45d59ac25606415b9f5f0437168c2636c38f4938008538046ffee6e4d3cb9cf1",
+      "modified_at": 1795973592.7097478
     },
     "js": {
       "exists": true,
       "path": "static/assets/app.bundle.js",
-      "size_bytes": 345933,
-      "sha256": "28126a581d65763c468de24744baecf49109ed87b942a1c1b0e6be6e5ef069f5",
-      "modified_at": 1784659743.121699
+      "size_bytes": 367356,
+      "sha256": "4aed7056b2e392a303b89b1ff48e8503a28aa6402d7059d08094709d8e3c4001",
+      "modified_at": 1795973592.7089694
     },
     "frontend_manifest": {
       "exists": true,
       "path": "static/assets/asset-manifest.json",
-      "size_bytes": 784,
-      "sha256": "27d38a1ecbcf9c1336916dea93bc2b5ed8c925953e486707a66198498bb1a821",
-      "modified_at": 1784659844.2253597
+      "size_bytes": 789,
+      "sha256": "3241d3c6cdd02e2c77076dccbef136fb8f7dfdb12157a89ca2569cbc0878d9ab",
+      "modified_at": 1795973593.7642329
     }
   },
   "dependencies": {

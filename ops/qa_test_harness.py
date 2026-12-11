@@ -57,6 +57,8 @@ REQUIRED_FILES = [
     "static/assets/modules/control-registry.js",
     "static/assets/modules/depth-and-readiness.js",
     "static/assets/modules/depth-and-readiness.css",
+    "static/assets/modules/charts.js",
+    "static/assets/modules/charts.css",
     "static/assets/modules/route-core.js",
     "static/assets/modules/route-workflow.js",
     "static/assets/modules/route-admin.js",

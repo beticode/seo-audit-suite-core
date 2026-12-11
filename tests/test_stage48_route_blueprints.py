@@ -20,7 +20,7 @@ class CoreRouteBlueprintTests(unittest.TestCase):
         text=self.read('web_app.py')
         for token in ('create_audit_job_routes','create_qa_routes','create_recovery_routes','create_backup_routes'):
             self.assertIn(token,text)
-        self.assertIn('APP_VERSION = "1.3.2-core-policy-v3.1"',self.read('core/app_settings.py'))
+        self.assertIn('APP_VERSION = "1.3.4-core-policy-v3.1"',self.read('core/app_settings.py'))
 
     def test_audit_routes_are_not_inline(self):
         text=self.read('web_app.py')

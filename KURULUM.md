@@ -1,4 +1,4 @@
-# SEO Audit Core 1.3.2 Kurulumu
+# SEO Audit Core 1.3.4 Kurulumu
 
 ## Windows PowerShell
 
@@ -6,7 +6,7 @@
 2. Klasöre girin:
 
 ```powershell
-cd C:\Users\kayar\Downloads\seo-audit-suite-core-1.3.2
+cd C:\Users\kayar\Downloads\seo-audit-suite-core-1.3.4
 ```
 
 3. Bağımlılıkları kullandığınız Python yorumlayıcısıyla kurun:
@@ -29,7 +29,7 @@ http://127.0.0.1:5000
 
 ## Sürüm doğrulaması
 
-Arayüzde ve konsol çıktısında `SEO Audit Core 1.3.2` görünmelidir. Eski görünüm açılırsa farklı klasörden çalıştırıyorsunuz.
+Arayüzde ve konsol çıktısında `SEO Audit Core 1.3.4` görünmelidir. Eski görünüm açılırsa farklı klasörden çalıştırıyorsunuz.
 
 ## Port değiştirme
 

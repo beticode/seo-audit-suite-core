@@ -53,6 +53,33 @@ def _tag_text(tag: Any) -> str:
         return ""
 
 
+def form_control_has_label(control: Any, soup: BeautifulSoup) -> bool:
+    """True if a form control has an accessible name from a label-like source.
+
+    Accepted: non-empty aria-label, aria-labelledby pointing at text, <label for=id>
+    with text, an enclosing <label> that carries text (implicit label), or title.
+    """
+    if not isinstance(control, Tag):
+        return False
+    if (control.get("aria-label") or "").strip() or (control.get("title") or "").strip():
+        return True
+    labelledby = (control.get("aria-labelledby") or "").strip()
+    if labelledby:
+        for ref_id in re.split(r"\s+", labelledby):
+            ref = soup.find(id=ref_id)
+            if ref is not None and _tag_text(ref):
+                return True
+    cid = control.get("id")
+    if cid:
+        for lab in soup.find_all("label", attrs={"for": cid}):
+            if _tag_text(lab) or lab.find("img", alt=True):
+                return True
+    parent_label = control.find_parent("label")
+    if parent_label is not None and (_tag_text(parent_label) or parent_label.find("img", alt=True)):
+        return True
+    return False
+
+
 def accessible_name_for_tag(tag: Any, soup: BeautifulSoup) -> str:
     if not isinstance(tag, Tag):
         return ""
@@ -188,10 +215,7 @@ def analyze_accessibility_signals_from_soup(soup: BeautifulSoup) -> dict[str, An
         typ = (inp.get("type") or "").lower()
         if typ in {"hidden", "submit", "button", "reset"}:
             continue
-        iid = inp.get("id")
-        labelled = bool(inp.get("aria-label") or inp.get("aria-labelledby"))
-        if iid and soup.find("label", attrs={"for": iid}):
-            labelled = True
+        labelled = form_control_has_label(inp, soup)
         if not labelled:
             form_label_issues += 1
             if not (inp.get("placeholder") or "").strip():

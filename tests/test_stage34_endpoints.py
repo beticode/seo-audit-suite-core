@@ -13,7 +13,7 @@ class CoreEndpointTests(unittest.TestCase):
         resp=self.client.get('/api/health')
         self.assertEqual(resp.status_code,200)
         data=resp.get_json()
-        self.assertRegex(data['version'],r'^1\.3\.2-core-')
+        self.assertRegex(data['version'],r'^1\.3\.4-core-')
 
     def test_help_controls_is_core_filtered(self):
         resp=self.client.get('/api/help/controls')

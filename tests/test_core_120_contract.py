@@ -24,4 +24,4 @@ def test_inaccessible_target_short_circuits_extra_fetches():
 
 def test_version_is_120():
     settings=(ROOT/'core/app_settings.py').read_text(encoding='utf-8')
-    assert '1.3.2-core-policy-v3.1' in settings
+    assert '1.3.4-core-policy-v3.1' in settings

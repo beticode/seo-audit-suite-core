@@ -11,7 +11,7 @@ import os
 
 APP_TITLE = "SEO Audit Core"
 
-APP_VERSION = "1.3.2-core-policy-v3.1"
+APP_VERSION = "1.3.4-core-policy-v3.1"
 
 DEFAULT_TIMEOUT = 20
 

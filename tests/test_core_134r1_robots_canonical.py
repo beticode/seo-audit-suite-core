@@ -106,13 +106,16 @@ class CrawlRespectsRobotsAndCanonicalTest(unittest.TestCase):
 
     def test_disallowed_search_page_is_not_crawled(self):
         home = "<html><head><title>Ana</title></head><body><a href='/arama'>Ara</a><a href='/ekonomi'>E</a></body></html>"
-        page = "<html><head><title>E</title></head><body><h1>E</h1></body></html>"
-        worker = self._worker({"/": home, "/ekonomi": page, "/arama": page})
+        # /arama her sayfanın menüsünde: sayaç bağlantı sayısını değil benzersiz URL'yi saymalı
+        page = "<html><head><title>E</title></head><body><h1>E</h1><a href='/arama'>Ara</a><a href='/tuval'>T</a></body></html>"
+        worker = self._worker({"/": home, "/ekonomi": page, "/tuval": page, "/arama": page})
         _general, pages, _links, _images = worker._crawl()
         urls = [p.final_url for p in pages]
         self.assertNotIn(BASE + "arama", urls)
         self.assertIn(BASE + "ekonomi", urls)
+        self.assertIn(BASE + "tuval", urls)
         self.assertEqual(worker._stats_payload()["skipped_robots"], 1)
+        self.assertEqual(sum("Robots engeli" in line for line in worker.web_logs), 1)
 
     def test_self_canonical_noindex_is_not_flagged(self):
         home = (

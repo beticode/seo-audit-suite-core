@@ -306,6 +306,7 @@ class AuditWorker:
         self._stop_requested = False
         self.finished_at_ts: Optional[float] = None
         self.robot_parser: Optional[RobotFileParser] = None
+        self._robots_skipped_urls: set[str] = set()
         self.sitemap_page_urls: set[str] = set()
         self.sitemap_meta: dict[str, Any] = {}
         self.www_check: dict[str, Any] = {}
@@ -446,6 +447,20 @@ class AuditWorker:
             return self.robot_parser.can_fetch(DEFAULT_USER_AGENT, url)
         except Exception:
             return True
+
+    def _note_robots_skip(self, url: str, action: str) -> None:
+        """Robots ile engellenen URL'yi bir kez say ve bir kez günlüğe yaz.
+
+        Aynı engelli adrese (ör. her sayfanın menüsündeki /arama) birçok
+        sayfadan bağlantı verilir; sayaç bağlantı sayısını değil benzersiz URL
+        sayısını göstermelidir.
+        """
+        url = strip_fragment(url)
+        if url in self._robots_skipped_urls:
+            return
+        self._robots_skipped_urls.add(url)
+        self._stat("skipped_robots")
+        self._log(f"Robots engeli nedeniyle {action}: {url}")
 
     def _is_safe_target(self, url: str) -> tuple[bool, str]:
         return validate_url(url)
@@ -713,8 +728,7 @@ class AuditWorker:
                 seen.add(current)
                 continue
             if not self._allowed_by_robots(current):
-                self._stat("skipped_robots")
-                self._log(f"Robots engeli nedeniyle atlandı: {current}")
+                self._note_robots_skip(current, "atlandı")
                 seen.add(current)
                 continue
             seen.add(current)
@@ -804,8 +818,7 @@ class AuditWorker:
                             self._log(f"Güvensiz hedef atlandı: {nxt} ({safe_reason})", logging.WARNING)
                             continue
                         if not self._allowed_by_robots(nxt):
-                            self._stat("skipped_robots")
-                            self._log(f"Robots engeli nedeniyle kuyruğa alınmadı: {nxt}")
+                            self._note_robots_skip(nxt, "kuyruğa alınmadı")
                             continue
                         if len(queued) < max_queue_size:
                             queue.append((nxt, depth + 1, "link"))

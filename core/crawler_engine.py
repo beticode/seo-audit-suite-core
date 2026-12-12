@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Callable, Optional
-from urllib.parse import urljoin, urlparse
-from urllib.robotparser import RobotFileParser
+import re
+from urllib.parse import unquote, urljoin, urlparse
 
 try:
     import defusedxml.ElementTree as ET
@@ -142,15 +142,112 @@ def fetch_robots(final_url: str, *, safe_request_fn: SafeRequestFn, timeout: Any
         return "Yok", robots_url
 
 
-def load_robot_parser(robots_url: str, *, safe_request_fn: SafeRequestFn, timeout: Any) -> Optional[RobotFileParser]:
-    parser = RobotFileParser()
-    parser.set_url(robots_url)
+class RobotsRules:
+    """robots.txt matcher following RFC 9309 (Google's behaviour).
+
+    Python's ``urllib.robotparser`` applies the *first* matching line, does not
+    understand ``*`` / ``$`` wildcards and depends on interpreter-version
+    details. Joomla's default robots.txt starts with ``Allow: /*.css$`` style
+    lines, so results could differ between machines (e.g. ``Disallow: /arama``
+    was ignored on the hosted instance). This matcher instead:
+
+    * picks the group(s) whose user-agent token appears in our product token,
+      otherwise the ``*`` group(s) (several groups for the same agent merge);
+    * applies the *longest* matching rule; on a tie ``Allow`` wins;
+    * supports ``*`` (any sequence) and ``$`` (end of URL) in paths;
+    * ignores empty ``Disallow:`` lines and never blocks ``/robots.txt``.
+    """
+
+    def __init__(self, text: str = "") -> None:
+        self.groups: list[tuple[list[str], list[tuple[bool, str]]]] = []
+        self.sitemaps: list[str] = []
+        self.parse(text)
+
+    def parse(self, text: str) -> None:
+        self.groups = []
+        self.sitemaps = []
+        agents: list[str] = []
+        rules: list[tuple[bool, str]] = []
+        last_was_agent = False
+        for raw in (text or "").lstrip("﻿").splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if not line or ":" not in line:
+                continue
+            key, value = line.split(":", 1)
+            key = key.strip().lower()
+            value = value.strip()
+            if key in {"user-agent", "useragent"}:
+                if not last_was_agent and agents:
+                    self.groups.append((agents, rules))
+                    agents, rules = [], []
+                agents.append(value.lower())
+                last_was_agent = True
+                continue
+            last_was_agent = False
+            if key == "sitemap":
+                if value:
+                    self.sitemaps.append(value)
+                continue
+            if key in {"allow", "disallow"} and agents:
+                if key == "disallow" and not value:
+                    continue  # "Disallow:" boş = her şeye izin
+                rules.append((key == "allow", value))
+        if agents:
+            self.groups.append((agents, rules))
+
+    @property
+    def rule_count(self) -> int:
+        return sum(len(rules) for _agents, rules in self.groups)
+
+    def _rules_for(self, user_agent: str) -> list[tuple[bool, str]]:
+        product = (user_agent or "").lower()
+        specific: list[tuple[bool, str]] = []
+        wildcard: list[tuple[bool, str]] = []
+        for agents, rules in self.groups:
+            if any(a != "*" and a and a in product for a in agents):
+                specific.extend(rules)
+            elif "*" in agents:
+                wildcard.extend(rules)
+        return specific or wildcard
+
+    @staticmethod
+    def _normalize(value: str) -> str:
+        return unquote(value or "")
+
+    @classmethod
+    def _matches(cls, pattern: str, target: str) -> bool:
+        pattern = cls._normalize(pattern)
+        anchored = pattern.endswith("$")
+        if anchored:
+            pattern = pattern[:-1]
+        regex = "".join(".*" if ch == "*" else re.escape(ch) for ch in pattern)
+        return re.match(regex + ("$" if anchored else ""), target) is not None
+
+    def can_fetch(self, user_agent: str, url: str) -> bool:
+        parsed = urlparse(url)
+        target = self._normalize(parsed.path or "/")
+        if parsed.query:
+            target += "?" + self._normalize(parsed.query)
+        if target == "/robots.txt":
+            return True
+        best_len = -1
+        best_allow = True
+        for allow, pattern in self._rules_for(user_agent):
+            if not self._matches(pattern, target):
+                continue
+            length = len(pattern)
+            if length > best_len or (length == best_len and allow and not best_allow):
+                best_len = length
+                best_allow = allow
+        return best_allow
+
+
+def load_robot_parser(robots_url: str, *, safe_request_fn: SafeRequestFn, timeout: Any) -> Optional[RobotsRules]:
     try:
         response = safe_request_fn("GET", robots_url, timeout=timeout)
         if not response.ok:
             return None
-        parser.parse(response.text.splitlines())
-        return parser
+        return RobotsRules(response.text)
     except Exception:
         return None
 

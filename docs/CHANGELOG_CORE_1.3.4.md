@@ -15,3 +15,9 @@
 - Geçmiş listesinden açılan rapor ekranda görünmüyordu (`state.data` güncellenmiyordu).
 - Bulgu kartları dar alanda üst üste biniyordu (sabit buton yüksekliği).
 - Tablo araç çubuğunda arama kutusu, sıralama listesi ve kolon seçimi hiç çalışmıyordu (olay dinleyicisi yoktu). Artık çalışıyor; sayısal kolonlar sayı olarak sıralanıyor (ör. Kelime, Yanıt), sıralama tercihi tarayıcıda saklanıyor.
+
+## Revizyon 1 (12.12.2026) — kayaramazan.com denetiminde bulunan araç hataları
+- **robots.txt artık RFC 9309'a göre uygulanıyor.** Python'un `urllib.robotparser`'ı yerine kendi eşleştiricimiz (`core.crawler_engine.RobotsRules`) kullanılıyor: en uzun eşleşen kural geçerli, eşitlikte Allow kazanır, `*` ve `$` joker karakterleri destekleniyor, BOM ve yorum satırları sorun çıkarmıyor. Joomla'nın `Allow: /*.css$` ile başlayan robots.txt'sinde `Disallow: /arama` yok sayılıp `/arama` taranıyordu; artık atlanıyor ve "Robots nedeniyle atlanan URL'ler" sayısına ekleniyor.
+- Tarama günlüğüne robots.txt durumu yazılıyor ("robots.txt kuralları yüklendi: N kural" / "robots.txt okunamadı").
+- **"Canonical hedefi noindex" kendine canonical veren sayfalarda tetiklenmiyor.** Kendini canonical gösteren bir noindex sayfa (ör. arama sayfası) çelişki değildir; bu kayıt tek kritik bulgu olduğunda yayın kararını yanlışlıkla "Yayına hazır değil"e düşürüyordu. Başka bir URL'nin noindex hedefe canonical vermesi hâlâ raporlanır.
+- Testler: `tests/test_core_134r1_robots_canonical.py`.

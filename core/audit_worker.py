@@ -664,6 +664,11 @@ class AuditWorker:
 
         general.robots_txt, general.robots_url = self._fetch_robots(final_url)
         self.robot_parser = self._load_robot_parser(general.robots_url) if self.respect_robots else None
+        if self.respect_robots:
+            if self.robot_parser is None:
+                self._log("robots.txt okunamadı; robots kuralı uygulanmadan taranacak.", logging.WARNING)
+            else:
+                self._log(f"robots.txt kuralları yüklendi: {getattr(self.robot_parser, 'rule_count', '?')} kural.")
         if self.scope_mode == "single":
             general.sitemap_status = "Tek sayfa modunda atlandı"
             general.sitemap_urls = []
@@ -994,7 +999,10 @@ class AuditWorker:
                 target = page_map.get(strip_fragment(p.canonical_target_url))
                 if target:
                     p.canonical_target_status = target.status_code
-                    p.canonical_target_noindex = target.indexable == 'noindex'
+                    # Kendine canonical veren noindex sayfa çelişki değildir (ör. /arama);
+                    # yalnız başka bir URL'ye canonical verilip o hedef noindex ise raporlanır.
+                    is_self = strip_fragment(p.canonical_target_url) == strip_fragment(p.final_url or p.url)
+                    p.canonical_target_noindex = (not is_self) and target.indexable == 'noindex'
         for p in pages:
             if not p.canonical_target_url:
                 continue

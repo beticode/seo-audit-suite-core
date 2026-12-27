@@ -196,7 +196,7 @@ CONTROL_POLICY_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "title_content_mismatch": {
         "result_type": "manual_review", "score_family": "content_quality", "score_weight": 0.0,
-        "action": "Jaccard sonucu semantik anlamı ölçmez; yalnız editöryal inceleme sinyali olarak kullanın.",
+        "action": "Title kelimelerinin içerikte geçip geçmediğini manuel kontrol edin; eş anlamlılar tanınmaz.",
     },
     "keyword_stuffing_risk": {
         "result_type": "manual_review", "score_family": "content_quality", "score_weight": 0.0,

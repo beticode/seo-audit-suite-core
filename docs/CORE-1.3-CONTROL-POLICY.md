@@ -81,7 +81,7 @@ Bu belge, tanımlı 103 kontrolün yeni sonuç sınıfını, skor ailesini, kan�
 | 45 | `meta_too_long` | Meta description çok uzun | Evet | Ölçüm | İçerik Kalitesi | Hesaplanan ölçüm | 0.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 46 | `duplicate_h1` | Duplicate H1 | Evet | Ölçüm | İçerik Kalitesi | Hesaplanan ölçüm | 0.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 47 | `title_h1_mismatch` | Title ve H1 uyumu zayıf | Evet | Manuel İnceleme | İçerik Kalitesi | Kural tabanlı tahmin | 0.0 | Düşük sözcük örtüşmesini eş anlamlılar ve sayfa bağlamıyla manuel kontrol edin. |
-| 48 | `title_content_mismatch` | Title ve içerik uyumu zayıf | Evet | Manuel İnceleme | İçerik Kalitesi | Kural tabanlı tahmin | 0.0 | Jaccard sonucu semantik anlamı ölçmez; yalnız editöryal inceleme sinyali olarak kullanın. |
+| 48 | `title_content_mismatch` | Title ve içerik uyumu zayıf | Evet | Manuel İnceleme | İçerik Kalitesi | Kural tabanlı tahmin | 0.0 | Title kelimelerinin içerikte geçip geçmediğini manuel kontrol edin; eş anlamlılar tanınmaz. |
 | 49 | `keyword_stuffing_risk` | Keyword stuffing riski | Evet | Manuel İnceleme | İçerik Kalitesi | Kural tabanlı tahmin | 0.0 | Yoğunluk yüzdesi yerine art arda tekrar, n-gram ve alan bazlı birikimi inceleyin. |
 | 50 | `missing_lang_attr` | HTML lang eksik | Evet | Uyarı | Erişilebilirlik | Kesin teknik kanıt | 3.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 51 | `invalid_hreflang` | Geçersiz hreflang kodu | Evet | Uyarı | SEO ve İndeksleme | Kesin teknik kanıt | 3.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
@@ -130,7 +130,7 @@ Bu belge, tanımlı 103 kontrolün yeni sonuç sınıfını, skor ailesini, kan�
 | 94 | `stale_publish_age` | Eski tarihli içerik | Evet | Ölçüm | İçerik Kalitesi | Hesaplanan ölçüm | 0.0 | İçerik yaşını yalnız sorgunun tazelik ihtiyacı ve doğrulukla birlikte değerlendirin. |
 | 95 | `site_access` | Site erişim sorunu | Evet | Kritik | SEO ve İndeksleme | Kesin teknik kanıt | 8.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 96 | `security_headers_missing` | Güvenlik header eksikleri | Evet | Uyarı | Güvenlik ve Gizlilik | Kesin teknik kanıt | 2.0 | Eksik güvenlik başlıklarını güvenlik skoru kapsamında düzeltin; saf SEO skoru etkilenmez. |
-| 97 | `security_csp_weak` | CSP eksik veya zayıf | Evet | Uyarı | Güvenlik ve Gizlilik | Kesin teknik kanıt | 3.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
+| 97 | `security_csp_weak` | CSP zayıf | Evet | Uyarı | Güvenlik ve Gizlilik | Kesin teknik kanıt | 3.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 98 | `security_external_sri_missing` | Harici kaynaklarda SRI eksik | Evet | Manuel İnceleme | Güvenlik ve Gizlilik | Kural tabanlı tahmin | 0.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 99 | `privacy_policy_signals_missing` | Gizlilik/çerez politikası sinyalleri zayıf | Evet | Manuel İnceleme | Güvenlik ve Gizlilik | Kural tabanlı tahmin | 0.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |
 | 100 | `crawl_fetch_errors` | Crawler erişim/fetch hataları | Evet | Kritik | SEO ve İndeksleme | Kesin teknik kanıt | 8.0 | Bulguyu kanıtı ve sayfa bağlamıyla birlikte değerlendirin. |

@@ -22,3 +22,12 @@
 - Tarama günlüğüne robots.txt durumu yazılıyor ("robots.txt kuralları yüklendi: N kural" / "robots.txt okunamadı").
 - **"Canonical hedefi noindex" kendine canonical veren sayfalarda tetiklenmiyor.** Kendini canonical gösteren bir noindex sayfa (ör. arama sayfası) çelişki değildir; bu kayıt tek kritik bulgu olduğunda yayın kararını yanlışlıkla "Yayına hazır değil"e düşürüyordu. Başka bir URL'nin noindex hedefe canonical vermesi hâlâ raporlanır.
 - Testler: `tests/test_core_134r1_robots_canonical.py`.
+
+## Revizyon 2 (27.12.2026) — yanlış ve tekrarlı uyarılar
+- **Eksik CSP tek bulgu.** Aynı eksik üç ayrı iş olarak yazılıyordu (ikisi P1). Artık CSP yoksa yalnız "CSP eksik" (P3), CSP varsa ve gevşekse yalnız "CSP zayıf" çıkar; "Güvenlik header eksikleri" CSP dışındaki başlıklar içindir. CSP yalnız meta etiketindeyse de var sayılır. Bu değişiklik CSP'si olmayan sitelerde sağlık skorunu yükseltir; eski taramalarla karşılaştırırken dikkate alın.
+- **Title ve açıklama uzunluğu gerçek piksel genişliğiyle.** Title 20 px, açıklama 14 px Arial genişlik tablosuyla hesaplanır (sınır 600 / 960 px); karakter sayısı artık "çok uzun" kararı vermez.
+- **Title çok kısa:** "Vernik | Site Adı" gibi, H1 ile aynı kısa konu adları işaretlenmez.
+- **Title–H1 ve title–içerik:** Jaccard yerine site adı hariç ortak kelime oranı (eşik 0,5; Türkçe ekler tanınır). İçerik uzadıkça oran düşmez.
+- **Yayın tarihi eksik:** yalnız makale sayfalarında; `<article>` kartları olan ana sayfa işaretlenmez.
+- **Yapılacaklar ekranı:** manuel inceleme tablosunda etkilenen sayfalar açılır listede; tüm sayfaları etkileyen güvenlik bulgusu "46 kayıt" yerine "site geneli (46 sayfa)".
+- Testler: `tests/test_core_134r2_reporting.py`.

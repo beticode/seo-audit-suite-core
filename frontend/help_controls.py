@@ -151,7 +151,7 @@ def build_help_payload(app_version: str) -> dict[str, Any]:
         "groups": HELP_CONTROL_GROUPS,
         "usage_modes": [
             {"name": "Hızlı denetim", "description": "Yerel crawler ile temel teknik SEO, içerik, erişilebilirlik ve güvenlik sinyallerini dört ayrı skor halinde üretir."},
-            {"name": "Yayın öncesi içerik kontrolü", "description": "Kesin arızaları önerilerden ayırır; kelime sayısı, Jaccard ve okunabilirliği ölçüm/manuel inceleme olarak gösterir."},
+            {"name": "Yayın öncesi içerik kontrolü", "description": "Kesin arızaları önerilerden ayırır; kelime sayısı, kelime örtüşmesi ve okunabilirliği ölçüm/manuel inceleme olarak gösterir."},
             {"name": "Opsiyonel IndexNow", "description": "Açık kullanıcı işlemiyle URL değişikliklerini bildirir; gönderim tarama veya indeksleme garantisi değildir."},
         ],
     }

@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 from core.audit_models import PageResult
 from analyzers.content_quality_analyzer import classify_source_url, cleaned_text_from_node, compute_readability_tr, count_sentences, count_structured_citations, detect_manual_joomla_body_fields, detect_vf_component_signals, find_article_body_node, find_main_content_node, first_paragraph_quality, has_source_section, node_html_text, tokenize_words
-from analyzers.technical_seo_analyzer import jaccard_similarity
+from analyzers.technical_seo_analyzer import title_content_coverage, title_h1_overlap
 from services.url_safety import strip_fragment
 
 LLM_PAGE_TEXT_LIMIT = 12000
@@ -259,8 +259,8 @@ def apply_content_quality_and_trust_signals(
     page.page_type, page.page_type_confidence, page.content_word_floor = classify_page_type(page, soup, final_url)
     page.thin_content_level = thin_content_label(page.word_count_main)
     page.low_content_signal = 0 < page.word_count_main < page.content_word_floor
-    page.h1_title_similarity = jaccard_similarity(page.first_h1, page.title)
-    page.title_content_similarity = jaccard_similarity(page.title, main_text[:4000])
+    page.h1_title_similarity = title_h1_overlap(page.title, page.first_h1)
+    page.title_content_similarity = title_content_coverage(page.title, main_text[:4000])
 
     repetition_score, repetition_reasons, repeated_phrase, density_pct = analyze_repetition_patterns(
         main_text, soup, target_keywords

@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlparse, urlunparse
 from bs4 import BeautifulSoup, Tag
 
 from core.audit_models import PageResult
-from analyzers.technical_seo_analyzer import approximate_pixel_width, is_valid_hreflang, trim_to_pixel
+from analyzers.technical_seo_analyzer import META_FONT_PX, TITLE_FONT_PX, approximate_pixel_width, is_title_too_short, is_valid_hreflang, trim_to_pixel
 from services.url_safety import strip_fragment
 
 LANG_PATH_RE = re.compile(r"/(tr|en|de|fr|es|ar|ru|it|pt|nl|pl|fa|uk|ja|zh|ko)(/|$)", re.I)
@@ -73,14 +73,13 @@ def apply_head_onpage_signals(
     page.meta_description_length = len(page.meta_description)
     page.meta_keyword_hits = keyword_hits_fn(page.meta_description)
 
-    page.title_pixel_width = approximate_pixel_width(page.title)
-    page.meta_pixel_width = approximate_pixel_width(page.meta_description)
-    page.serp_title_preview = trim_to_pixel(page.title, 600)
-    page.serp_meta_preview = trim_to_pixel(page.meta_description, 960)
-    page.title_too_short = bool(page.title) and page.title_length < 30
-    page.title_too_long = page.title_length > 60 or page.title_pixel_width > 600
+    page.title_pixel_width = approximate_pixel_width(page.title, TITLE_FONT_PX)
+    page.meta_pixel_width = approximate_pixel_width(page.meta_description, META_FONT_PX)
+    page.serp_title_preview = trim_to_pixel(page.title, 600, TITLE_FONT_PX)
+    page.serp_meta_preview = trim_to_pixel(page.meta_description, 960, META_FONT_PX)
+    page.title_too_long = page.title_pixel_width > 600
     page.meta_too_short = bool(page.meta_description) and page.meta_description_length < 70
-    page.meta_too_long = page.meta_description_length > 160 or page.meta_pixel_width > 960
+    page.meta_too_long = page.meta_pixel_width > 960
 
     path = urlparse(final_url).path or ""
     page.uppercase_url = path != path.lower()
@@ -90,6 +89,7 @@ def apply_head_onpage_signals(
     h1_tags = soup.find_all("h1")
     h2_tags = soup.find_all("h2")
     page.first_h1 = h1_tags[0].get_text(" ", strip=True) if h1_tags else ""
+    page.title_too_short = is_title_too_short(page.title, page.first_h1)
     page.first_h2 = h2_tags[0].get_text(" ", strip=True) if h2_tags else ""
     for level in range(1, 7):
         setattr(page, f"h{level}_count", len(soup.find_all(f"h{level}")))

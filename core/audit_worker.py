@@ -116,6 +116,15 @@ def is_non_html_resource(page: PageResult) -> bool:
     return True
 
 
+def is_article_page(page: PageResult) -> bool:
+    """Makale schema'sı olan ya da makale olarak sınıflanan sayfa; <article> kartlı liste ve ana sayfa değil."""
+    types = {t.strip().lower() for t in re.split(r"[,|]", page.schema_types or "")}
+    if types & {"article", "blogposting", "newsarticle", "techarticle", "scholarlyarticle"}:
+        return True
+    is_home = (urlparse(page.final_url or page.url or "").path or "/").strip("/") in {"", "index.php", "index.html"}
+    return bool(page.article_found) and page.page_type == "article" and not is_home
+
+
 class AuditWorker:
     def __init__(self, config: AuditConfig):
         self.config = config
@@ -1405,16 +1414,21 @@ class AuditWorker:
                 "Önce HSTS, CSP, X-Content-Type-Options, frame-ancestors/X-Frame-Options, Referrer-Policy ve çerez bayraklarını düzelt; tracker/consent akışını KVKK/GDPR uyumlu hale getir.",
                 ["URL", "Score", "Missing", "Summary"], security_low_rows,
             ))
-            missing_header_rows = [{"URL": p.final_url, "Missing": p.security_missing_headers or "-", "Server": p.server_header or "-", "X-Powered-By": p.powered_by_header or "-"} for p in pages if "html" in (p.content_type or "") and p.security_missing_header_count > 0]
+            # CSP'nin kendi kontrolü var (missing_csp); burada tekrar sayılmaz.
+            missing_header_rows = []
+            for p in pages:
+                missing = [h for h in (p.security_missing_headers or "").split(", ") if h and h != "CSP"]
+                if missing and "html" in (p.content_type or ""):
+                    missing_header_rows.append({"URL": p.final_url, "Missing": ", ".join(missing), "Server": p.server_header or "-", "X-Powered-By": p.powered_by_header or "-"})
             add(build_issue_group(
                 "security_headers_missing", "warning", "Pagespeed", "Security", "Güvenlik header eksikleri",
-                "HSTS, CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy ve frame korumaları modern tarayıcı güvenlik sınırlarını güçlendirir.",
+                "HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy ve frame korumaları modern tarayıcı güvenlik sınırlarını güçlendirir.",
                 "Sunucu veya CDN seviyesinde eksik header'ları ekle; Joomla/PHP tarafında çakışan header üretimini sadeleştir.",
                 ["URL", "Missing", "Server", "X-Powered-By"], missing_header_rows,
             ))
-            weak_csp_rows = [{"URL": p.final_url, "CSP": "var" if p.csp_found or p.csp_meta_found else "yok", "unsafe-inline": p.csp_unsafe_inline, "unsafe-eval": p.csp_unsafe_eval, "frame-ancestors": not p.csp_missing_frame_ancestors} for p in pages if "html" in (p.content_type or "") and (not (p.csp_found or p.csp_meta_found) or p.csp_unsafe_inline or p.csp_unsafe_eval or p.csp_missing_frame_ancestors)]
+            weak_csp_rows = [{"URL": p.final_url, "CSP": "var", "unsafe-inline": p.csp_unsafe_inline, "unsafe-eval": p.csp_unsafe_eval, "frame-ancestors": not p.csp_missing_frame_ancestors} for p in pages if "html" in (p.content_type or "") and (p.csp_found or p.csp_meta_found) and (p.csp_unsafe_inline or p.csp_unsafe_eval or p.csp_missing_frame_ancestors)]
             add(build_issue_group(
-                "security_csp_weak", "warning", "Pagespeed", "Security", "CSP eksik veya zayıf",
+                "security_csp_weak", "warning", "Pagespeed", "Security", "CSP zayıf",
                 "Content-Security-Policy XSS, clickjacking ve veri sızıntısı risklerini azaltır; unsafe-inline/eval politikayı zayıflatır.",
                 "Report-Only ile başlayıp script-src/style-src/img-src/connect-src/default-src ve frame-ancestors kurallarını kademeli sıkılaştır.",
                 ["URL", "CSP", "unsafe-inline", "unsafe-eval", "frame-ancestors"], weak_csp_rows,
@@ -1601,20 +1615,20 @@ class AuditWorker:
         ))
         meta_long_rows = [{"URL": p.final_url, "Meta": p.meta_description or "-", "Karakter": p.meta_description_length, "Piksel": p.meta_pixel_width, "SERP Önizleme": p.serp_meta_preview or "-"} for p in pages if p.meta_too_long]
         add(build_issue_group(
-            "meta_too_long", "notice", "SEO", "On-Page", "Meta description çok uzun", "Aşırı uzun meta description SERP'te kesilebilir.", "Ana mesajı ilk 140-155 karaktere sığdır.", ["URL", "Meta", "Karakter", "Piksel", "SERP Önizleme"], meta_long_rows
+            "meta_too_long", "notice", "SEO", "On-Page", "Meta description çok uzun", "Aşırı uzun meta description SERP'te kesilebilir.", "Ana mesajı başa al; açıklama 960 pikseli (yaklaşık 150-160 karakter) geçmesin.", ["URL", "Meta", "Karakter", "Piksel", "SERP Önizleme"], meta_long_rows
         ))
         h1_counter = Counter([p.first_h1 for p in pages if p.first_h1])
         dup_h1_rows = [{"URL": p.final_url, "H1": p.first_h1, "Grup Boyutu": h1_counter[p.first_h1], "Title": p.title or "-"} for p in pages if p.first_h1 and h1_counter[p.first_h1] > 1]
         add(build_issue_group(
             "duplicate_h1", "notice", "SEO", "On-Page", "Tekrarlanan H1", "Aynı H1 birden fazla sayfada kullanıldığında konu ayrımı zayıflar.", "Her sayfanın H1'ını o URL'nin niyetine göre özgünleştir.", ["URL", "H1", "Grup Boyutu", "Title"], dup_h1_rows
         ))
-        title_h1_rows = [{"URL": p.final_url, "Title": p.title or "-", "H1": p.first_h1 or "-", "Benzerlik": round(p.h1_title_similarity, 2)} for p in pages if p.title and p.first_h1 and p.h1_title_similarity < 0.25]
+        title_h1_rows = [{"URL": p.final_url, "Title": p.title or "-", "H1": p.first_h1 or "-", "Benzerlik": round(p.h1_title_similarity, 2)} for p in pages if p.title and p.first_h1 and p.h1_title_similarity < 0.5]
         add(build_issue_group(
-            "title_h1_mismatch", "notice", "SEO", "On-Page", "Title ve H1 sözcük örtüşmesi düşük", "Jaccard benzerliği semantik anlamı ölçmez; eş anlamlı ifadeler yanlış pozitif üretebilir.", "Title ve H1'in aynı kullanıcı niyetini karşılayıp karşılamadığını manuel olarak incele.", ["URL", "Title", "H1", "Benzerlik"], title_h1_rows
+            "title_h1_mismatch", "notice", "SEO", "On-Page", "Title ve H1 sözcük örtüşmesi düşük", "Site adı çıkarıldıktan sonra title ile H1 kelimelerinin yarıdan azı ortak. Eş anlamlılar tanınmaz.", "Title ve H1'in aynı kullanıcı niyetini karşılayıp karşılamadığını manuel olarak incele.", ["URL", "Title", "H1", "Benzerlik"], title_h1_rows
         ))
-        title_content_rows = [{"URL": p.final_url, "Title": p.title or "-", "Ana Kelime": p.word_count_main, "Benzerlik": round(p.title_content_similarity, 2)} for p in pages if p.title and p.word_count_main >= 100 and p.title_content_similarity < 0.12]
+        title_content_rows = [{"URL": p.final_url, "Title": p.title or "-", "Ana Kelime": p.word_count_main, "Benzerlik": round(p.title_content_similarity, 2)} for p in pages if p.title and p.word_count_main >= 100 and p.title_content_similarity < 0.5]
         add(build_issue_group(
-            "title_content_mismatch", "notice", "SEO", "Content", "Title ve içerik sözcük örtüşmesi düşük", "Jaccard benzerliği eş anlamlıları ve semantik yakınlığı ölçmez; sonuç yalnız editöryal inceleme sinyalidir.", "Title ve ana içeriğin aynı niyeti karşılayıp karşılamadığını manuel olarak incele.", ["URL", "Title", "Ana Kelime", "Benzerlik"], title_content_rows
+            "title_content_mismatch", "notice", "SEO", "Content", "Title ve içerik sözcük örtüşmesi düşük", "Title kelimelerinin yarıdan azı ana içerikte geçiyor. Eş anlamlılar tanınmaz; yalnız editöryal inceleme sinyalidir.", "Title ve ana içeriğin aynı niyeti karşılayıp karşılamadığını manuel olarak incele.", ["URL", "Title", "Ana Kelime", "Benzerlik"], title_content_rows
         ))
         stuffing_rows = [{"URL": p.final_url, "Title": p.title or "-", "Tekrar Skoru": p.repetition_risk_score, "Tekrarlanan İfade": p.repeated_phrase or "-", "Neden": p.repetition_reasons or "-", "Yoğunluk Ölçümü %": p.keyword_density_pct, "Ana Kelime": p.word_count_main} for p in pages if p.keyword_stuffing_risk]
         add(build_issue_group(
@@ -1724,7 +1738,7 @@ class AuditWorker:
         add(build_issue_group(
             "missing_hsts", "warning", "Pagespeed", "Security", "HSTS eksik", "HTTPS kullanımında HSTS ek güvenlik ve yönlendirme kararlılığı sağlar.", "Strict-Transport-Security header'ını dikkatli max-age ile etkinleştir.", ["URL", "Title"], header_rows
         ))
-        csp_rows = [{"URL": p.final_url, "Title": p.title or '-'} for p in pages if not p.csp_found]
+        csp_rows = [{"URL": p.final_url, "Title": p.title or '-'} for p in pages if not (p.csp_found or p.csp_meta_found)]
         add(build_issue_group(
             "missing_csp", "notice", "Pagespeed", "Security", "CSP eksik", "Content-Security-Policy XSS yüzeyini azaltmada önemli bir katmandır.", "Kaynak politikanıza uygun bir CSP tanımlayın.", ["URL", "Title"], csp_rows
         ))
@@ -1886,7 +1900,7 @@ class AuditWorker:
         add(build_issue_group(
             "font_woff2_missing", "notice", "Pagespeed", "Fonts", "WOFF2 font bulunmuyor", "Daha modern font formatı eksikliği gereksiz byte maliyetine yol açabilir.", "Uygun fontları WOFF2 formatında servis etmeyi değerlendir.", ["URL", "Title", "Font Files", "WOFF2"], no_woff2_rows
         ))
-        publish_missing_rows = [{"URL": p.final_url, "Title": p.title or '-', "Schema Types": p.schema_types or '-', "Article": 'Evet' if p.article_found else 'Hayır'} for p in pages if (p.article_found or 'article' in (p.schema_types or '').lower()) and not p.publish_meta_found]
+        publish_missing_rows = [{"URL": p.final_url, "Title": p.title or '-', "Schema Types": p.schema_types or '-', "Article": 'Evet' if p.article_found else 'Hayır'} for p in pages if is_article_page(p) and not p.publish_meta_found]
         add(build_issue_group(
             "publish_date_missing", "notice", "SEO", "Freshness", "Yayın / güncelleme tarihi sinyali eksik", "Makale türü sayfalarda tarih sinyalleri güncellik ve şeffaflık için önemlidir.", "datePublished/dateModified veya görünür time etiketi ekle.", ["URL", "Title", "Schema Types", "Article"], publish_missing_rows
         ))
